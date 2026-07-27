@@ -1,0 +1,178 @@
+import type { Metadata } from "next";
+import AnimatedHeroImage from "@/components/ui/AnimatedHeroImage";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import SectionLabel from "@/components/ui/SectionLabel";
+import { AnimatedSection, AnimatedGroup, AnimatedItem } from "@/components/ui/AnimatedSection";
+
+export const metadata: Metadata = {
+  title: "DXコンサルティング",
+  description:
+    "業務フロー改善・AI活用・クラウド導入・業務自動化を伴走型でサポート。IT担当者がいない不動産会社・中小企業のDX推進をワンストップで支援します。",
+};
+
+const pains = [
+  "業務がExcelと紙に依存している",
+  "属人化していてノウハウが引き継げない",
+  "DXを始めたいが何から手をつければいいか分からない",
+  "導入したシステムが使われていない",
+  "IT担当者がいないのに相談できる先がない",
+  "コンサルに頼んだが実装まで対応してもらえなかった",
+];
+
+const serviceItems = [
+  {
+    title: "業務改善コンサルティング",
+    body: "現状の業務フローを可視化し、非効率な部分を特定。最適な改善策を設計します。",
+  },
+  {
+    title: "DX推進支援",
+    body: "ロードマップ策定から各種ツール選定・導入まで、DX推進の全工程を支援します。",
+  },
+  {
+    title: "AI活用支援",
+    body: "生成AI・業務特化AIの活用を検討・導入。社内への浸透まで伴走します。",
+  },
+  {
+    title: "クラウド導入・業務自動化",
+    body: "クラウドサービスの選定・導入・業務連携。RPAや自動化による作業削減を実現します。",
+  },
+];
+
+const steps = [
+  { label: "ヒアリング・課題分析", desc: "現場の課題を丁寧にヒアリングし、根本原因を特定します。" },
+  { label: "改善提案・ロードマップ設計", desc: "優先度と実現可能性を考慮した改善計画を提案します。" },
+  { label: "ツール選定・実装支援", desc: "最適なツールを選定し、導入から定着まで支援します。" },
+  { label: "運用定着・伴走改善", desc: "導入後も継続的にモニタリングし、改善を重ねます。" },
+];
+
+export default function DxConsultingPage() {
+  return (
+    <>
+      {/* Hero */}
+      <section className="pt-40 pb-20 bg-navy text-white overflow-hidden relative min-h-[560px] flex items-end">
+        <div className="absolute inset-0 overflow-hidden">
+          <AnimatedHeroImage src="/dx-consulting-bg.webp" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy/92 via-navy/70 to-navy/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent" />
+        </div>
+
+        <div className="container-base relative z-10 pb-4">
+          <AnimatedSection>
+            <SectionLabel>DX Consulting</SectionLabel>
+          </AnimatedSection>
+          <AnimatedSection delay={0.1}>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mt-2 max-w-2xl">
+              業務の課題を、
+              <br />
+              ITで解決する。
+            </h1>
+          </AnimatedSection>
+          <AnimatedSection delay={0.2}>
+            <p className="text-white/70 text-lg leading-relaxed mt-6 max-w-xl">
+              IT担当者がいなくても大丈夫です。現場を理解したコンサルタントが伴走します。
+            </p>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Pain points */}
+      <section className="section-padding bg-bg-light">
+        <div className="container-base">
+          <AnimatedSection>
+            <SectionLabel>こんなお悩みはありませんか？</SectionLabel>
+            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">
+              多くの企業が抱える、業務の課題。
+            </h2>
+          </AnimatedSection>
+          <AnimatedGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {pains.map((pain) => (
+              <AnimatedItem
+                key={pain}
+                className="bg-white rounded-card p-6 border border-border-base flex items-start gap-3"
+              >
+                <CheckCircle2 size={18} className="text-emerald shrink-0 mt-0.5" />
+                <p className="text-navy text-sm font-medium leading-relaxed">{pain}</p>
+              </AnimatedItem>
+            ))}
+          </AnimatedGroup>
+          <AnimatedSection delay={0.2}>
+            <p className="text-emerald font-medium text-base mt-8 text-center">
+              Ekusidは、これらすべての課題に対応できます。
+            </p>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Service Details */}
+      <section className="section-padding bg-white">
+        <div className="container-base">
+          <AnimatedSection>
+            <SectionLabel>提供サービス</SectionLabel>
+            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">4つの支援領域</h2>
+          </AnimatedSection>
+          <AnimatedGroup className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {serviceItems.map((item, i) => (
+              <AnimatedItem
+                key={item.title}
+                className="bg-bg-light rounded-card p-8 border border-border-base"
+              >
+                <span className="text-emerald text-xs font-bold tracking-widest">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-navy font-bold text-lg mt-3 mb-3">{item.title}</h3>
+                <p className="text-text-gray text-sm leading-relaxed">{item.body}</p>
+              </AnimatedItem>
+            ))}
+          </AnimatedGroup>
+        </div>
+      </section>
+
+      {/* How We Work */}
+      <section className="section-padding bg-bg-light">
+        <div className="container-base">
+          <AnimatedSection>
+            <SectionLabel>How We Work</SectionLabel>
+            <h2 className="text-3xl font-bold text-navy mt-2 mb-12">支援の流れ</h2>
+          </AnimatedSection>
+          <div className="space-y-6">
+            {steps.map((step, i) => (
+              <AnimatedSection key={step.label} delay={i * 0.08}>
+                <div className="flex items-start gap-6">
+                  <div className="w-10 h-10 rounded-full bg-navy text-white flex items-center justify-center shrink-0 font-bold text-sm">
+                    {i + 1}
+                  </div>
+                  <div className="bg-white rounded-card p-6 flex-1 border border-border-base">
+                    <p className="text-navy font-bold text-base mb-1">{step.label}</p>
+                    <p className="text-text-gray text-sm leading-relaxed">{step.desc}</p>
+                  </div>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 bg-navy text-center">
+        <div className="container-base">
+          <AnimatedSection>
+            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
+              まずは現状をお聞かせください。
+            </h2>
+            <p className="text-white/60 mb-8">
+              課題が明確でなくても構いません。お話を伺うことから始めます。
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-emerald text-white text-sm font-medium rounded-btn hover:bg-emerald-light transition-all duration-300 hover:-translate-y-0.5 group"
+            >
+              無料相談はこちら
+              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </AnimatedSection>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,125 @@
+import type { Metadata } from "next";
+import SectionLabel from "@/components/ui/SectionLabel";
+import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import ContactForm from "@/components/forms/ContactForm";
+import { Clock, CheckCircle2, ArrowRight, Mail } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "お問い合わせ",
+  description:
+    "合同会社EkusidへのDXコンサルティング・Webマーケティングに関するお問い合わせはこちら。まずは30分の無料相談から。",
+};
+
+const freeConsultPoints = [
+  "現状の課題をヒアリングします",
+  "具体的な改善案をその場でご提案",
+  "費用・進め方の目安をお伝えします",
+  "契約・営業一切なし、完全無料",
+];
+
+export default function ContactPage() {
+  return (
+    <>
+      {/* Hero */}
+      <section className="pt-40 pb-16 bg-white">
+        <div className="container-base">
+          <AnimatedSection>
+            <SectionLabel>Contact</SectionLabel>
+          </AnimatedSection>
+          <AnimatedSection delay={0.1}>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mt-2">
+              お問い合わせ
+            </h1>
+          </AnimatedSection>
+          <AnimatedSection delay={0.2}>
+            <p className="text-text-gray text-lg leading-relaxed mt-6 max-w-xl">
+              課題が明確でなくても構いません。
+              <br />
+              現状をお聞かせいただくことから始めます。
+            </p>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Free Consultation CTA */}
+      <section className="pb-10 bg-white">
+        <div className="container-base max-w-2xl">
+          <AnimatedSection>
+            <div className="relative rounded-card border-2 border-emerald bg-emerald/5 p-8 lg:p-10 overflow-hidden">
+              {/* Badge */}
+              <span className="absolute top-5 right-5 text-[10px] font-bold text-white bg-emerald px-3 py-1 rounded-full tracking-wider uppercase">
+                無料
+              </span>
+
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-emerald/15 flex items-center justify-center shrink-0">
+                  <Clock size={20} className="text-emerald" />
+                </div>
+                <div>
+                  <p className="text-emerald text-xs font-medium tracking-widest uppercase">
+                    Recommended
+                  </p>
+                  <h2 className="text-xl font-bold text-navy">まずは30分・無料相談</h2>
+                </div>
+              </div>
+
+              <p className="text-text-gray text-sm leading-relaxed mb-6">
+                「何から始めればいいかわからない」「本当に改善できるか不安」——そんな方こそ、まず話してみてください。
+                代表の橘が直接お話をお伺いし、現状に合った具体的なアドバイスをその場でお伝えします。
+              </p>
+
+              <ul className="space-y-2.5 mb-8">
+                {freeConsultPoints.map((point) => (
+                  <li key={point} className="flex items-center gap-2.5 text-sm text-navy">
+                    <CheckCircle2 size={16} className="text-emerald shrink-0" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Email address display */}
+              <div className="flex items-center gap-3 mb-5 p-4 bg-white rounded-xl border border-emerald/30">
+                <Mail size={16} className="text-emerald shrink-0" />
+                <span className="text-navy font-medium text-sm select-all">
+                  info@ekusid.co.jp
+                </span>
+                <span className="text-text-gray text-xs ml-auto">(準備中)</span>
+              </div>
+
+              <p className="text-text-gray text-xs leading-relaxed mb-5">
+                件名に「<span className="font-medium text-navy">30分無料相談希望</span>」とご記入の上、
+                お名前・会社名・ご希望の日時候補（2〜3つ）をお送りください。
+                <br />
+                通常2営業日以内にご返信いたします。
+              </p>
+
+              <a
+                href="mailto:info@ekusid.co.jp?subject=30分無料相談のご希望&body=お名前：%0A会社名：%0Aご相談内容：%0Aご希望の日時（候補を2〜3つ）："
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald text-white text-sm font-medium rounded-btn hover:bg-emerald-light transition-all duration-300 hover:-translate-y-0.5 hover:shadow-btn group"
+              >
+                メールアプリで申し込む
+                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+              </a>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Divider */}
+      <div className="container-base max-w-2xl pb-4">
+        <div className="flex items-center gap-4">
+          <div className="flex-1 h-px bg-border-base" />
+          <span className="text-text-gray text-xs tracking-widest">または詳細をフォームで送る</span>
+          <div className="flex-1 h-px bg-border-base" />
+        </div>
+      </div>
+
+      {/* Form */}
+      <section className="pt-6 pb-32 bg-white">
+        <div className="container-base max-w-2xl">
+          <ContactForm />
+        </div>
+      </section>
+    </>
+  );
+}
