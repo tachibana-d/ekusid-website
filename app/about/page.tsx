@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   title: "会社概要",
   description:
     "合同会社Ekusidの会社概要。代表 橘大輔が率いる、不動産業界の知見とITを融合したDXパートナー。",
+  openGraph: {
+    title: "会社概要 | Ekusid",
+    description: "合同会社Ekusidの会社概要。代表 橘大輔が率いる、不動産業界の知見とITを融合したDXパートナー。",
+    url: "https://ekusid.co.jp/about",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "合同会社Ekusid" }],
+  },
 };
 
 const companyInfo = [

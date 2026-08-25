@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   title: "ブログ",
   description:
     "DX・業務改善・Webマーケティング・不動産×ITに関するお役立ち情報を発信しています。",
+  openGraph: {
+    title: "ブログ | Ekusid",
+    description: "DX・業務改善・Webマーケティング・不動産×ITに関するお役立ち情報を発信しています。",
+    url: "https://ekusid.co.jp/blog",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "合同会社Ekusid" }],
+  },
 };
 
 const categories = ["すべて", "DX・業務改善", "Webマーケティング", "不動産×IT"];

@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   title: "Webマーケティング",
   description:
     "Webサイト制作からSEO・AIO対策、AI相談ページ導入、質問ログ分析まで。Webを成長し続ける営業資産へ進化させます。",
+  openGraph: {
+    title: "Webマーケティング | Ekusid",
+    description: "Webサイト制作からSEO・AIO対策、AI相談ページ導入、質問ログ分析まで。Webを成長し続ける営業資産へ進化させます。",
+    url: "https://ekusid.co.jp/services/web-marketing",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "合同会社Ekusid" }],
+  },
 };
 
 const pains = [

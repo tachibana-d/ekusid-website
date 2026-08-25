@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   title: "DXコンサルティング",
   description:
     "業務フロー改善・AI活用・クラウド導入・業務自動化を伴走型でサポート。IT担当者がいない不動産会社・中小企業のDX推進をワンストップで支援します。",
+  openGraph: {
+    title: "DXコンサルティング | Ekusid",
+    description: "業務フロー改善・AI活用・クラウド導入・業務自動化を伴走型でサポート。IT担当者がいない不動産会社・中小企業のDX推進をワンストップで支援します。",
+    url: "https://ekusid.co.jp/services/dx-consulting",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "合同会社Ekusid" }],
+  },
 };
 
 const pains = [

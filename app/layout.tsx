@@ -33,12 +33,21 @@ export const metadata: Metadata = {
     title: "合同会社Ekusid | 不動産×DX×Webマーケティング",
     description:
       "Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。業務改善からAI活用、Webサイト制作・SEO・AIO対策まで一貫して支援します。",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "合同会社Ekusid | 不動産×DX×Webマーケティング",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "合同会社Ekusid | 不動産×DX×Webマーケティング",
     description:
       "Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。",
+    images: ["/opengraph-image"],
   },
 };
 
