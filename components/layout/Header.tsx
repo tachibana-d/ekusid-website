@@ -14,7 +14,6 @@ const navLinks = [
 // Pages with a dark hero — header text is white when transparent
 const DARK_HERO_PATHS = [
   "/",
-  "/about",
   "/services/dx-consulting",
   "/services/web-marketing",
 ];
