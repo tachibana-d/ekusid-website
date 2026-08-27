@@ -69,20 +69,35 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-navy overflow-hidden relative">
-        {/* Mobile: spacer for fixed header (64px). Desktop: image goes full-bleed under header */}
-        <div className="h-16 lg:hidden" />
-
-        {/* Top gradient — keeps transparent header readable on desktop */}
-        <div className="hidden lg:block absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-navy/70 to-transparent pointer-events-none z-10" />
-
-        {/* Image — natural 1920×1280 (3:2) always fully visible */}
-        <div className="relative w-full aspect-[3/2] overflow-hidden">
-          <AnimatedHeroImage src="/about-bg-new.png" alwaysContain />
+      <section className="relative overflow-hidden min-h-[560px] lg:min-h-[640px] flex items-end bg-white">
+        {/* Background image */}
+        <div className="absolute inset-0">
+          <AnimatedHeroImage src="/about-bg-new.png" />
+          {/* Gradient overlays */}
+          <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/20 to-transparent" />
         </div>
 
-        {/* SEO heading (visually hidden) */}
-        <h1 className="sr-only">ITで、企業を進化させる。</h1>
+        {/* Text content */}
+        <div className="relative z-10 container-base pb-16 pt-40">
+          <AnimatedSection>
+            <SectionLabel>About Ekusid</SectionLabel>
+          </AnimatedSection>
+          <AnimatedSection delay={0.1}>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mt-3 max-w-xl">
+              ITで、企業を
+              <br />
+              進化させる。
+            </h1>
+          </AnimatedSection>
+          <AnimatedSection delay={0.2}>
+            <p className="text-text-gray text-lg leading-relaxed mt-6 max-w-md">
+              不動産業界の現場を知るプロが、
+              <br />
+              テクノロジーで課題を解決します。
+            </p>
+          </AnimatedSection>
+        </div>
       </section>
 
       {/* Mission / Vision / Value */}
