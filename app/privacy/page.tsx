@@ -39,7 +39,7 @@ const sections = [
   },
   {
     title: "9. お問い合わせ",
-    body: "個人情報に関するお問い合わせは、以下の窓口までご連絡ください。\n\n株式会社Ekusid\n代表社員：橘 大輔\nEmail：info@ekusid.co.jp（準備中）",
+    body: "個人情報に関するお問い合わせは、以下の窓口までご連絡ください。\n\n株式会社Ekusid\n代表取締役：橘 大輔\nEmail：info@ekusid.co.jp（準備中）",
   },
 ];
 

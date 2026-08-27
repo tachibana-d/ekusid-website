@@ -62,7 +62,7 @@ export default function Footer() {
             © {new Date().getFullYear()} 合同会社Ekusid. All rights reserved.
           </p>
           <p className="text-white/30 text-xs">
-            代表社員 橘 大輔
+            代表取締役 橘 大輔
           </p>
         </div>
       </div>
