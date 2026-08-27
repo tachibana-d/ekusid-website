@@ -78,7 +78,7 @@ export default function AboutPage() {
 
         {/* Image — natural 1920×1280 (3:2) always fully visible */}
         <div className="relative w-full aspect-[3/2] overflow-hidden">
-          <AnimatedHeroImage src="/about-bg.webp" alwaysContain />
+          <AnimatedHeroImage src="/about-bg-new.png" alwaysContain />
         </div>
 
         {/* SEO heading (visually hidden) */}
