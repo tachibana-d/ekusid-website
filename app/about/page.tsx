@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const companyInfo = [
   { label: "社名", value: "株式会社Ekusid" },
-  { label: "代表社員", value: "橘 大輔（Daisuke Tachibana）" },
+  { label: "代表取締役", value: "橘 大輔（Daisuke Tachibana）" },
   { label: "事業内容", value: "DXコンサルティング、Webマーケティング" },
   { label: "所在地", value: "（準備中）" },
   { label: "設立", value: "（準備中）" },
@@ -78,7 +78,7 @@ export default function AboutPage() {
 
         {/* Image — natural 1920×1280 (3:2) always fully visible */}
         <div className="relative w-full aspect-[3/2] overflow-hidden">
-          <AnimatedHeroImage src="/about-bg-original.webp" alwaysContain />
+          <AnimatedHeroImage src="/about-bg.webp" alwaysContain />
         </div>
 
         {/* SEO heading (visually hidden) */}
