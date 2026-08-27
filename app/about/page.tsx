@@ -69,22 +69,19 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden min-h-[560px] lg:min-h-[640px] flex items-end bg-white">
-        {/* Background image */}
-        <div className="absolute inset-0">
+      <section className="pt-40 pb-20 bg-white overflow-hidden relative min-h-[560px]">
+        <div className="absolute inset-0 overflow-hidden">
           <AnimatedHeroImage src="/about-bg-new.png" />
-          {/* Gradient overlays */}
-          <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/40 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/75 via-white/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/30 to-transparent" />
         </div>
 
-        {/* Text content */}
-        <div className="relative z-10 container-base pb-16 pt-40">
+        <div className="container-base relative z-10">
           <AnimatedSection>
             <SectionLabel>About Ekusid</SectionLabel>
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mt-3 max-w-xl">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mt-2 max-w-xl">
               ITで、企業を
               <br />
               進化させる。
