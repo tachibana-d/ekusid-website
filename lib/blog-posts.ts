@@ -202,8 +202,6 @@ export const posts: Post[] = [
       },
     ],
   },
-];
-
   {
     slug: "chatgpt-real-estate-practical-use",
     category: "不動産×IT",
