@@ -20,7 +20,7 @@ const noto = Noto_Sans_JP({
 export const metadata: Metadata = {
   metadataBase: new URL("https://ekusid.co.jp"),
   title: {
-    default: "合同会社Ekusid | 不動産×DX×Webマーケティング",
+    default: "株式会社Ekusid | 不動産×DX×Webマーケティング",
     template: "%s | Ekusid",
   },
   description:
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ja_JP",
-    siteName: "合同会社Ekusid",
+    siteName: "株式会社Ekusid",
     url: "https://ekusid.co.jp",
-    title: "合同会社Ekusid | 不動産×DX×Webマーケティング",
+    title: "株式会社Ekusid | 不動産×DX×Webマーケティング",
     description:
       "Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。業務改善からAI活用、Webサイト制作・SEO・AIO対策まで一貫して支援します。",
     images: [
@@ -38,13 +38,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "合同会社Ekusid | 不動産×DX×Webマーケティング",
+        alt: "株式会社Ekusid | 不動産×DX×Webマーケティング",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "合同会社Ekusid | 不動産×DX×Webマーケティング",
+    title: "株式会社Ekusid | 不動産×DX×Webマーケティング",
     description:
       "Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。",
     images: ["/opengraph-image"],

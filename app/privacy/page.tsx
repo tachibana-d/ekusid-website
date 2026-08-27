@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: "1. 個人情報の収集について",
-    body: "合同会社Ekusid（以下「当社」）は、お問い合わせフォームなどを通じて、お名前・会社名・メールアドレス・電話番号等の個人情報をご提供いただく場合があります。",
+    body: "株式会社Ekusid（以下「当社」）は、お問い合わせフォームなどを通じて、お名前・会社名・メールアドレス・電話番号等の個人情報をご提供いただく場合があります。",
   },
   {
     title: "2. 個人情報の利用目的",
@@ -39,7 +39,7 @@ const sections = [
   },
   {
     title: "9. お問い合わせ",
-    body: "個人情報に関するお問い合わせは、以下の窓口までご連絡ください。\n\n合同会社Ekusid\n代表社員：橘 大輔\nEmail：info@ekusid.co.jp（準備中）",
+    body: "個人情報に関するお問い合わせは、以下の窓口までご連絡ください。\n\n株式会社Ekusid\n代表社員：橘 大輔\nEmail：info@ekusid.co.jp（準備中）",
   },
 ];
 
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
     <section className="pt-40 pb-32 bg-white">
       <div className="container-base max-w-3xl">
         <h1 className="text-4xl font-bold text-navy mb-2">プライバシーポリシー</h1>
-        <p className="text-text-gray text-sm mb-12">制定日：2026年7月　合同会社Ekusid</p>
+        <p className="text-text-gray text-sm mb-12">制定日：2026年7月　株式会社Ekusid</p>
 
         <div className="space-y-10">
           {sections.map((s) => (

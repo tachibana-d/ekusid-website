@@ -111,7 +111,7 @@ export default function BlogPostPage({ params }: Props) {
               <div>
                 <p className="text-navy font-bold text-sm">橘 大輔</p>
                 <p className="text-text-gray text-xs mt-0.5">
-                  代表社員 / 合同会社Ekusid｜宅地建物取引士・賃貸不動産経営管理士・2級FP技能士
+                  代表社員 / 株式会社Ekusid｜宅地建物取引士・賃貸不動産経営管理士・2級FP技能士
                 </p>
               </div>
             </div>

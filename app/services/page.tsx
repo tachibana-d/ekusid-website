@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: "サービス | Ekusid",
     description: "EkusidのDXコンサルティングとWebマーケティングサービス。業務改善からAI活用、SEO・AIO対策まで一貫して支援します。",
     url: "https://ekusid.co.jp/services",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "合同会社Ekusid" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
   },
 };
 

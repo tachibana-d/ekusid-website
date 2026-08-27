@@ -8,17 +8,17 @@ import { ArrowRight, Award, TrendingUp, Building2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "会社概要",
   description:
-    "合同会社Ekusidの会社概要。代表 橘大輔が率いる、不動産業界の知見とITを融合したDXパートナー。",
+    "株式会社Ekusidの会社概要。代表 橘大輔が率いる、不動産業界の知見とITを融合したDXパートナー。",
   openGraph: {
     title: "会社概要 | Ekusid",
-    description: "合同会社Ekusidの会社概要。代表 橘大輔が率いる、不動産業界の知見とITを融合したDXパートナー。",
+    description: "株式会社Ekusidの会社概要。代表 橘大輔が率いる、不動産業界の知見とITを融合したDXパートナー。",
     url: "https://ekusid.co.jp/about",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "合同会社Ekusid" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
   },
 };
 
 const companyInfo = [
-  { label: "社名", value: "合同会社Ekusid" },
+  { label: "社名", value: "株式会社Ekusid" },
   { label: "代表社員", value: "橘 大輔（Daisuke Tachibana）" },
   { label: "事業内容", value: "DXコンサルティング、Webマーケティング" },
   { label: "所在地", value: "（準備中）" },
@@ -127,7 +127,7 @@ export default function AboutPage() {
                     Representative
                   </p>
                   <h3 className="text-2xl font-bold text-navy mb-0.5">橘 大輔</h3>
-                  <p className="text-text-gray text-sm mb-5">Daisuke Tachibana — 代表社員 / 合同会社Ekusid</p>
+                  <p className="text-text-gray text-sm mb-5">Daisuke Tachibana — 代表社員 / 株式会社Ekusid</p>
                   {/* License badges */}
                   <div className="flex flex-wrap justify-center sm:justify-start gap-2">
                     {licenses.map((l) => (
@@ -231,7 +231,7 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <p className="text-navy font-bold text-base">橘 大輔</p>
-                    <p className="text-text-gray text-sm">代表社員 / 合同会社Ekusid</p>
+                    <p className="text-text-gray text-sm">代表社員 / 株式会社Ekusid</p>
                   </div>
                 </div>
               </div>

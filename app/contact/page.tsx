@@ -7,12 +7,12 @@ import { Clock, CheckCircle2, ArrowRight, Mail } from "lucide-react";
 export const metadata: Metadata = {
   title: "お問い合わせ",
   description:
-    "合同会社EkusidへのDXコンサルティング・Webマーケティングに関するお問い合わせはこちら。まずは30分の無料相談から。",
+    "株式会社EkusidへのDXコンサルティング・Webマーケティングに関するお問い合わせはこちら。まずは30分の無料相談から。",
   openGraph: {
     title: "お問い合わせ | Ekusid",
-    description: "合同会社EkusidへのDXコンサルティング・Webマーケティングに関するお問い合わせはこちら。まずは30分の無料相談から。",
+    description: "株式会社EkusidへのDXコンサルティング・Webマーケティングに関するお問い合わせはこちら。まずは30分の無料相談から。",
     url: "https://ekusid.co.jp/contact",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "合同会社Ekusid" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
   },
 };
 

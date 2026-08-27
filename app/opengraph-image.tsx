@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "合同会社Ekusid | 不動産×DX×Webマーケティング";
+export const alt = "株式会社Ekusid | 不動産×DX×Webマーケティング";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
