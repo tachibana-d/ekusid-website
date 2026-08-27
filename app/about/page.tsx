@@ -127,7 +127,7 @@ export default function AboutPage() {
                     Representative
                   </p>
                   <h3 className="text-2xl font-bold text-navy mb-0.5">橘 大輔</h3>
-                  <p className="text-text-gray text-sm mb-5">Daisuke Tachibana — 代表社員 / 株式会社Ekusid</p>
+                  <p className="text-text-gray text-sm mb-5">Daisuke Tachibana — 代表取締役 / 株式会社Ekusid</p>
                   {/* License badges */}
                   <div className="flex flex-wrap justify-center sm:justify-start gap-2">
                     {licenses.map((l) => (
@@ -231,7 +231,7 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <p className="text-navy font-bold text-base">橘 大輔</p>
-                    <p className="text-text-gray text-sm">代表社員 / 株式会社Ekusid</p>
+                    <p className="text-text-gray text-sm">代表取締役 / 株式会社Ekusid</p>
                   </div>
                 </div>
               </div>
