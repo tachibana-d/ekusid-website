@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import SectionLabel from "@/components/ui/SectionLabel";
+import BlogArticleImage from "@/components/ui/BlogArticleImage";
 import { AnimatedSection, AnimatedGroup, AnimatedItem } from "@/components/ui/AnimatedSection";
 
 export const metadata: Metadata = {
@@ -75,12 +76,6 @@ const posts = [
   },
 ];
 
-const categoryColors: Record<string, string> = {
-  "DX・業務改善": "bg-navy/5 text-navy",
-  "Webマーケティング": "bg-emerald/10 text-emerald",
-  "不動産×IT": "bg-amber-50 text-amber-700",
-};
-
 export default function BlogPage() {
   return (
     <>
@@ -134,12 +129,7 @@ export default function BlogPage() {
                   href={`/blog/${post.slug}`}
                   className="group flex flex-col bg-white rounded-card border border-border-base hover:border-emerald hover:shadow-card-hover transition-all duration-300 overflow-hidden h-full"
                 >
-                  {/* Thumbnail placeholder */}
-                  <div className="h-44 bg-gradient-to-br from-navy/5 to-emerald/5 flex items-center justify-center">
-                    <span className={`text-xs font-medium px-3 py-1.5 rounded-full ${categoryColors[post.category] ?? "bg-bg-light text-navy"}`}>
-                      {post.category}
-                    </span>
-                  </div>
+                  <BlogArticleImage slug={post.slug} />
 
                   <div className="p-6 flex flex-col flex-1">
                     <h2 className="text-navy font-bold text-base leading-snug mb-3 group-hover:text-emerald transition-colors line-clamp-2">

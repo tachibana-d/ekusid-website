@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock, ArrowRight } from "lucide-react";
 import { getPostBySlug, getAllSlugs, posts } from "@/lib/blog-posts";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import BlogArticleImage from "@/components/ui/BlogArticleImage";
 
 type Props = { params: { slug: string } };
 
@@ -80,6 +81,7 @@ export default function BlogPostPage({ params }: Props) {
       {/* Article body */}
       <section className="pb-20 bg-white">
         <div className="container-base max-w-3xl">
+          <BlogArticleImage slug={post.slug} detail />
           <AnimatedSection delay={0.2}>
             {/* Lead paragraph */}
             <p className="text-text-gray text-lg leading-[1.9] mb-10 pb-10 border-b border-border-base font-medium">
