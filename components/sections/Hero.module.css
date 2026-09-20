@@ -1,0 +1,61 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  animation: drift 24s ease-in-out infinite alternate;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image: linear-gradient(#12b88644 1px, transparent 1px), linear-gradient(90deg, #12b88644 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(transparent, black 30%, transparent 85%);
+}
+
+.scan {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 49.8%, #12b88688 50%, transparent 50.2%);
+  animation: scan 12s ease-in-out infinite;
+  opacity: 0;
+}
+
+.glow {
+  position: absolute;
+  inset: 5% -10% 20% 35%;
+  background: radial-gradient(ellipse, #12b88630, transparent 65%);
+  animation: glow 10s ease-in-out infinite alternate;
+}
+
+.paused *, .paused {
+  animation-play-state: paused !important;
+}
+
+@keyframes drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-45%); opacity: 0; }
+  25%, 65% { opacity: 0.35; }
+  100% { transform: translateY(45%); opacity: 0; }
+}
+
+@keyframes glow {
+  from { transform: translate3d(-3%, 0, 0); opacity: 0.4; }
+  to { transform: translate3d(3%, -3%, 0); opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation: none !important; }
+  .scan { display: none; }
+}
