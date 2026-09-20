@@ -53,9 +53,9 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="text-white/70 text-base lg:text-lg leading-relaxed mb-7"
         >
-          業務改善とWeb戦略を通じて
+          Codexを活かした業務改善とWeb戦略で
           <br />
-            不動産会社の成長に伴走する、DXパートナー。
+          不動産会社の成長に伴走する、DXパートナー。
         </motion.p>
 
         {/* CTAs */}

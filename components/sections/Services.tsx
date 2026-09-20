@@ -9,10 +9,10 @@ const services = [
   {
     icon: BarChart3,
     title: "DXコンサルティング",
-    lead: "業務の非効率、属人化、IT活用の遅れ——現場を理解したうえで最適な仕組みを設計します。",
+    lead: "不動産の現場課題を、Codexを活かして改善。業務の可視化・定型作業の自動化から、使い方の研修・実運用まで伴走します。",
     items: ["現状診断・DXロードマップ", "システム選定・導入", "AI活用・業務プロセス改善", "社員研修・定着支援"],
     href: "/services/dx-consulting",
-    accent: "課題整理から定着まで",
+    accent: "Codex活用型の伴走支援",
   },
   {
     icon: Globe,

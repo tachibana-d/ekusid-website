@@ -52,6 +52,13 @@ const steps = [
   { label: "運用定着・伴走改善", desc: "導入後も継続的にモニタリングし、改善を重ねます。" },
 ];
 
+const codexSupport = [
+  { title: "現場の作業を、改善の仕組みへ", body: "業務の可視化、定型作業の自動化、資料・文章作成、情報整理。Codexを活用し、日々の作業を見直すところから始めます。" },
+  { title: "使い方から、実運用まで伴走", body: "Codexの使い方を伝え、現場の業務に合わせて活用方法を設計。担当者が日々の仕事で使えるよう、研修と運用定着を支援します。" },
+  { title: "不動産の現場理解を、改善に活かす", body: "不動産営業で培った現場理解をもとに、課題を具体的な言葉に整理。Codexを使って検証・改善を重ね、業務に合う仕組みを共に育てます。" },
+  { title: "専門パートナーと支える実装体制", body: "Ekusidが課題整理・設計・活用定着を担当。専門的な実装は提携IT企業・外部パートナーと連携し、実運用につなげます。" },
+];
+
 export default function DxConsultingPage() {
   return (
     <>
@@ -76,7 +83,7 @@ export default function DxConsultingPage() {
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
             <p className="text-white/70 text-lg leading-relaxed mt-6 max-w-xl">
-              不動産の現場を知る代表が、業務の可視化からシステム導入・社員研修・定着まで伴走します。
+              不動産の現場理解とCodexの活用を掛け合わせ、課題整理から使い方の研修・実運用まで伴走します。
             </p>
           </AnimatedSection>
         </div>
@@ -126,6 +133,27 @@ export default function DxConsultingPage() {
                 <span className="text-emerald text-xs font-bold tracking-widest">
                   {String(i + 1).padStart(2, "0")}
                 </span>
+                <h3 className="text-navy font-bold text-lg mt-3 mb-3">{item.title}</h3>
+                <p className="text-text-gray text-sm leading-relaxed">{item.body}</p>
+              </AnimatedItem>
+            ))}
+          </AnimatedGroup>
+        </div>
+      </section>
+
+      <section className="section-padding bg-white">
+        <div className="container-base">
+          <AnimatedSection>
+            <SectionLabel>Codex-powered Support</SectionLabel>
+            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">Codex活用型の伴走支援</h2>
+            <p className="text-text-gray text-base leading-relaxed mb-8">
+              現場の課題を整理し、Codexを活かして検証・改善する。使い方を伝えるところから、実際の業務で活用できる状態まで共に取り組みます。
+            </p>
+          </AnimatedSection>
+          <AnimatedGroup className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {codexSupport.map((item, i) => (
+              <AnimatedItem key={item.title} className="bg-bg-light rounded-card p-8 border border-border-base">
+                <span className="text-emerald text-xs font-bold tracking-widest">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="text-navy font-bold text-lg mt-3 mb-3">{item.title}</h3>
                 <p className="text-text-gray text-sm leading-relaxed">{item.body}</p>
               </AnimatedItem>
