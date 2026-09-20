@@ -37,13 +37,11 @@ export default function Hero() {
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-[38px] lg:text-[68px] xl:text-[80px] font-bold text-white leading-[1.1] tracking-tight mb-4"
+          className="text-[clamp(24px,7vw,38px)] lg:text-[68px] xl:text-[80px] font-bold text-white leading-[1.1] tracking-tight mb-4"
         >
-          不動産に、
+          「ITを導入する」から、
           <br />
-          <span className="text-emerald">IT</span>という
-          <br />
-          新しい価値を。
+          「ITを<span className="text-emerald">成果につなげる</span>」へ。
         </motion.h1>
 
         {/* Subtext */}

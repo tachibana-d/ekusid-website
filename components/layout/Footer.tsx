@@ -27,7 +27,7 @@ export default function Footer() {
               <span className="w-1.5 h-1.5 rounded-full bg-emerald" />
             </Link>
             <p className="text-white/60 text-sm leading-relaxed">
-              不動産に、<br />ITという新しい価値を。
+              「ITを導入する」から、<br />「ITを成果につなげる」へ。
             </p>
             <p className="text-white/40 text-xs mt-4 leading-relaxed">
               DXコンサルティングとWebマーケティングで<br />
