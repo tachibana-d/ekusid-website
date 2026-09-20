@@ -33,13 +33,13 @@ export default function About() {
 
             <AnimatedSection delay={0.2}>
               <p className="text-text-gray text-base leading-[1.9] mb-4">
-                Ekusidは、不動産業界で培った業務知見と最新のIT技術を融合し、
-                企業の業務改善と集客を同時に支援するDXパートナーです。
+                Ekusidは、首都圏の中小不動産会社に特化したDXパートナーです。
+                従業員5〜30名規模の仲介・管理会社を中心に、業務改善とWeb集客を支援します。
               </p>
               <p className="text-text-gray text-base leading-[1.9] mb-8">
                 ツールを入れることがゴールではありません。
-                お客様の課題を理解し、最適な仕組みを設計し、
-                成果へとつながる変化を共に創ります。
+                課題整理から実行、社員研修、現場への定着まで伴走。
+                専門的な実装は提携IT企業・外部パートナーと連携して進めます。
               </p>
             </AnimatedSection>
 

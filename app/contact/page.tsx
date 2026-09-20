@@ -87,9 +87,9 @@ export default function ContactPage() {
               <div className="flex items-center gap-3 mb-5 p-4 bg-white rounded-xl border border-emerald/30">
                 <Mail size={16} className="text-emerald shrink-0" />
                 <span className="text-navy font-medium text-sm select-all">
-                  info@ekusid.co.jp
+                  tachibana_d@ekusid.com
                 </span>
-                <span className="text-text-gray text-xs ml-auto">(準備中)</span>
+                <span className="text-text-gray text-xs ml-auto">相談窓口</span>
               </div>
 
               <p className="text-text-gray text-xs leading-relaxed mb-5">
@@ -100,7 +100,7 @@ export default function ContactPage() {
               </p>
 
               <a
-                href="mailto:info@ekusid.co.jp?subject=30分無料相談のご希望&body=お名前：%0A会社名：%0Aご相談内容：%0Aご希望の日時（候補を2〜3つ）："
+                href="mailto:tachibana_d@ekusid.com?subject=30分無料相談のご希望&body=お名前：%0A会社名：%0Aご相談内容：%0Aご希望の日時（候補を2〜3つ）："
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald text-white text-sm font-medium rounded-btn hover:bg-emerald-light transition-all duration-300 hover:-translate-y-0.5 hover:shadow-btn group"
               >
                 メールアプリで申し込む

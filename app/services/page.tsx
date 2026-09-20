@@ -7,10 +7,10 @@ import { AnimatedSection } from "@/components/ui/AnimatedSection";
 export const metadata: Metadata = {
   title: "サービス",
   description:
-    "EkusidのDXコンサルティングとWebマーケティングサービス。業務改善からAI活用、SEO・AIO対策まで一貫して支援します。",
+    "首都圏の中小不動産会社に特化したDX・Webマーケティング支援。業務改善から集客・研修・定着まで伴走。月額顧問は15万円から。",
   openGraph: {
     title: "サービス | Ekusid",
-    description: "EkusidのDXコンサルティングとWebマーケティングサービス。業務改善からAI活用、SEO・AIO対策まで一貫して支援します。",
+    description: "首都圏の中小不動産会社に特化したDX・Webマーケティング支援。業務改善から集客・研修・定着まで伴走。月額顧問は15万円から。",
     url: "https://ekusid.co.jp/services",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
   },
@@ -22,16 +22,16 @@ const services = [
     number: "01",
     title: "DXコンサルティング",
     lead: "業務の課題を、ITで解決する。",
-    body: "IT担当者がいなくても大丈夫です。不動産業界の業務を理解したコンサルタントが、課題の発見から仕組みの設計・実装・改善まで、長期的に伴走します。",
+    body: "不動産会社の課題整理・設計・活用定着をEkusidが担当。専門実装は提携IT企業・外部パートナーと連携し、導入後の運用まで伴走します。",
     items: [
-      "業務改善コンサルティング",
-      "DX推進支援",
+      "現状診断",
+      "DXロードマップ",
       "AI活用支援",
-      "クラウド導入",
-      "業務フロー改善",
-      "業務自動化",
-      "IT導入支援",
-      "伴走型コンサルティング",
+      "CRM・MA導入",
+      "業務プロセス改善",
+      "業務標準化",
+      "社員研修",
+      "運用定着支援",
     ],
     href: "/services/dx-consulting",
     color: "bg-navy",
@@ -41,20 +41,27 @@ const services = [
     number: "02",
     title: "Webマーケティング",
     lead: "Webサイトを、成長する営業資産へ。",
-    body: "制作して終わりではありません。SEO・AIO・AI相談ページ・質問ログ分析を組み合わせ、継続的に成果を高めるマーケティング基盤を構築します。",
+    body: "Webサイト・SEO・広告・SNSを組み合わせ、不動産会社の集客とブランディングを支援。月次レポートと改善提案を標準提供します。",
     items: [
       "コーポレートサイト制作",
       "LP制作",
-      "SEO対策・AIO対策",
+      "SEO・記事制作",
       "UI/UX改善・LPO",
       "CRO・CTA改善",
-      "AI相談ページ導入",
-      "質問ログ分析",
-      "Web改善コンサルティング",
+      "Google・Meta広告",
+      "SNS・ブランド支援",
+      "月次分析・改善提案",
     ],
     href: "/services/web-marketing",
     color: "bg-emerald",
   },
+];
+
+const plans = [
+  { title: "DX Advisory", price: "月額15万円〜", body: "月1回の定例、課題整理、DX相談・改善提案。まずDXに取り組みたい小規模企業向け。" },
+  { title: "DX Consulting", price: "月額25万円〜", body: "月2回の定例、業務分析、ロードマップ策定、システム選定・進捗管理。改善を具体的に進めたい企業向け。" },
+  { title: "DX Growth", price: "月額35万円〜", body: "Web集客、営業DX、KPI設計、施策実行支援。業務改善と売上向上を同時に目指す企業向け。" },
+  { title: "DX Partner", price: "月額50万円〜", body: "複数プロジェクトの管理、導入、Web施策、社員教育。推進役として本格的なDXに伴走します。" },
 ];
 
 export default function ServicesPage() {
@@ -76,7 +83,7 @@ export default function ServicesPage() {
           <AnimatedSection delay={0.2}>
             <p className="text-text-gray text-lg leading-relaxed mt-6 max-w-xl">
               DXコンサルティングとWebマーケティングの2軸で、
-              企業の業務と集客を同時に改善します。
+              首都圏の中小不動産会社の業務と集客を同時に改善します。
             </p>
           </AnimatedSection>
         </div>
@@ -125,6 +132,33 @@ export default function ServicesPage() {
               </AnimatedSection>
             );
           })}
+        </div>
+      </section>
+      <section className="section-padding bg-bg-light">
+        <div className="container-base">
+          <AnimatedSection>
+            <SectionLabel>Support Plans</SectionLabel>
+            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">月額顧問プラン</h2>
+          </AnimatedSection>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {plans.map((plan, i) => (
+              <AnimatedSection key={plan.title} delay={i * 0.1}>
+                <div className="bg-white rounded-card p-8 h-full border border-border-base">
+                  <h3 className="text-navy font-bold text-lg mb-3">{plan.title}</h3>
+                  <p className="text-emerald font-medium text-base mb-4">{plan.price}</p>
+                  <p className="text-text-gray text-sm leading-relaxed">{plan.body}</p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+          <p className="text-text-gray text-sm leading-relaxed mt-6">
+            支援範囲・費用は課題に合わせて個別にお見積もりします。システム利用料・広告費・制作費・外部委託費等は別途。税の取り扱いはお見積書で明示します。
+            個別プロジェクトやオンライン・対面の社員研修にも対応。専門実装は提携IT企業・外部パートナーと連携します。
+          </p>
+          <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-navy text-white text-sm font-medium rounded-btn hover:bg-navy-light transition-all duration-300 hover:-translate-y-0.5 group">
+            支援プランを相談する
+            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
       </section>
     </>

@@ -55,7 +55,7 @@ export default function Hero() {
         >
           業務改善とWeb戦略を通じて
           <br />
-          企業の成長を支援する、DXパートナー。
+            不動産会社の成長に伴走する、DXパートナー。
         </motion.p>
 
         {/* CTAs */}

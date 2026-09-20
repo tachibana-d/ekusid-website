@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | Ekusid",
   },
   description:
-    "Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。業務改善からAI活用、Webサイト制作・SEO・AIO対策まで一貫して支援します。",
+    "Ekusidは首都圏の中小不動産会社に特化したDXパートナー。業務改善・システム導入・社員研修からWebサイト・SEO・広告・SNSまで、実行と定着に伴走します。",
   openGraph: {
     type: "website",
     locale: "ja_JP",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     url: "https://ekusid.co.jp",
     title: "株式会社Ekusid | 不動産×DX×Webマーケティング",
     description:
-      "Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。業務改善からAI活用、Webサイト制作・SEO・AIO対策まで一貫して支援します。",
+      "Ekusidは首都圏の中小不動産会社に特化したDXパートナー。業務改善・システム導入・社員研修からWebサイト・SEO・広告・SNSまで、実行と定着に伴走します。",
     images: [
       {
         url: "/opengraph-image",

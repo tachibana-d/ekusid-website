@@ -8,6 +8,6 @@ export default function Image() {
   return buildOgImage({
     label: "WEB MARKETING",
     title: "集客を仕組み化し、\n成果へつなげる。",
-    description: "SEO・AIO対策からWebサイト制作まで、不動産業界に精通したWebマーケティング支援。",
+    description: "サイト・SEO・広告・SNSを一貫支援。月次レポートと改善提案で不動産会社の集客に伴走。",
   });
 }

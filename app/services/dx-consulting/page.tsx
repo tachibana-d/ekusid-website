@@ -28,20 +28,20 @@ const pains = [
 
 const serviceItems = [
   {
-    title: "業務改善コンサルティング",
-    body: "現状の業務フローを可視化し、非効率な部分を特定。最適な改善策を設計します。",
+    title: "現状診断・DXロードマップ策定",
+    body: "仲介・管理業務のフローを可視化し、現状を診断。優先順位を付けた改善ロードマップを作成します。",
   },
   {
-    title: "DX推進支援",
-    body: "ロードマップ策定から各種ツール選定・導入まで、DX推進の全工程を支援します。",
+    title: "システム導入支援",
+    body: "不動産管理システム・CRM・MAの選定、設定、定着を支援。専門的な実装は提携IT企業・外部パートナーと連携します。",
   },
   {
-    title: "AI活用支援",
-    body: "生成AI・業務特化AIの活用を検討・導入。社内への浸透まで伴走します。",
+    title: "業務プロセス改善・AI活用",
+    body: "手作業や属人化を見直し、業務を標準化。CodexなどのAI活用も含め、情報整理・資料作成・定型業務の効率化を支援します。",
   },
   {
-    title: "クラウド導入・業務自動化",
-    body: "クラウドサービスの選定・導入・業務連携。RPAや自動化による作業削減を実現します。",
+    title: "社員研修・定着支援",
+    body: "ツールやAIの使い方を現場に合わせて伝え、運用トレーニングとマニュアル整備を支援。導入後も継続的に改善します。",
   },
 ];
 
@@ -76,7 +76,7 @@ export default function DxConsultingPage() {
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
             <p className="text-white/70 text-lg leading-relaxed mt-6 max-w-xl">
-              IT担当者がいなくても大丈夫です。現場を理解したコンサルタントが伴走します。
+              不動産の現場を知る代表が、業務の可視化からシステム導入・社員研修・定着まで伴走します。
             </p>
           </AnimatedSection>
         </div>
@@ -104,7 +104,7 @@ export default function DxConsultingPage() {
           </AnimatedGroup>
           <AnimatedSection delay={0.2}>
             <p className="text-emerald font-medium text-base mt-8 text-center">
-              Ekusidは、これらすべての課題に対応できます。
+              現場の優先順位を整理し、実行できる改善から共に進めます。
             </p>
           </AnimatedSection>
         </div>

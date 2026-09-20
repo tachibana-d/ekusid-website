@@ -8,10 +8,10 @@ import { AnimatedSection, AnimatedGroup, AnimatedItem } from "@/components/ui/An
 export const metadata: Metadata = {
   title: "Webマーケティング",
   description:
-    "Webサイト制作からSEO・AIO対策、AI相談ページ導入、質問ログ分析まで。Webを成長し続ける営業資産へ進化させます。",
+    "不動産会社のWebサイト制作・SEO・広告運用・SNSを一貫支援。月次レポートと改善提案で集客・ブランディングを支えます。",
   openGraph: {
     title: "Webマーケティング | Ekusid",
-    description: "Webサイト制作からSEO・AIO対策、AI相談ページ導入、質問ログ分析まで。Webを成長し続ける営業資産へ進化させます。",
+    description: "不動産会社のWebサイト制作・SEO・広告運用・SNSを一貫支援。月次レポートと改善提案で集客・ブランディングを支えます。",
     url: "https://ekusid.co.jp/services/web-marketing",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
   },
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 
 const pains = [
   "Webサイトを作ったが問い合わせが来ない",
-  "GoogleのSEOだけでは限界を感じる",
-  "AIで検索する人が増えてきた（AIO対策を知りたい）",
+  "紹介や飛び込み以外の集客を育てたい",
+  "SNSを始めたいが発信内容が決まらない",
   "広告を出しても費用対効果が分からない",
   "Web担当者がおらず継続的な改善ができていない",
   "サイトがあるのに「見てもらえていない」と感じる",
@@ -28,39 +28,39 @@ const pains = [
 
 const serviceItems = [
   {
-    category: "Webサイト制作",
-    items: ["コーポレートサイト制作", "サービスサイト制作", "LP制作", "サイトリニューアル"],
+    category: "Webサイト制作・改善",
+    items: ["不動産会社のサイト制作", "LP制作・リニューアル", "UI/UX改善", "問い合わせ導線・CV改善"],
   },
   {
-    category: "SEO・AIO対策",
-    items: ["SEO対策", "AIO（AI Optimization）対策", "コンテンツ設計", "アクセス解析"],
+    category: "SEO・コンテンツ戦略",
+    items: ["キーワード選定", "記事制作・コンテンツ設計", "SEO内部対策", "検索流入の分析・改善"],
   },
   {
-    category: "AI相談ページ（cross連携）",
-    items: ["AI相談ページ導入支援", "質問ログ分析", "FAQ改善", "CV改善"],
+    category: "Web広告運用",
+    items: ["Google・Meta広告", "広告戦略・ターゲット設計", "LP・広告訴求の改善", "費用対効果の分析"],
   },
   {
-    category: "Web改善",
-    items: ["UI/UX改善", "LPO・CRO", "CTA改善", "Web改善コンサルティング"],
+    category: "SNS・ブランディング",
+    items: ["Instagram・Xの活用", "YouTube・TikTokの活用", "発信テーマ・コンテンツ設計", "認知拡大・ファンづくり"],
   },
 ];
 
 const aiFeatures = [
   {
-    title: "「読むサイト」から「相談できるサイト」へ",
-    body: "訪問者がサービス内容、料金、導入条件についてAIへ質問できるようになります。",
+    title: "月次レポートで現状を共有",
+    body: "アクセス・問い合わせ・広告成果を整理。施策の状況と改善すべき課題を分かりやすく報告します。",
   },
   {
-    title: "質問ログで訪問者の疑問を可視化",
-    body: "「何を理解できなかったのか」「どこで迷ったのか」を把握し、改善施策へ反映します。",
+    title: "改善提案から実行まで伴走",
+    body: "サイト・記事・広告・SNSを横断して優先順位を決め、次月の施策と改善につなげます。",
   },
   {
-    title: "継続的なWeb改善サイクル",
-    body: "FAQ・LP・CTA・AIOコンテンツ・CV改善を質問ログデータをもとに継続改善します。",
+    title: "集客と営業DXをつなぐ",
+    body: "問い合わせ獲得後の対応や顧客管理まで見据え、Web施策と業務改善を一体で支援します。",
   },
 ];
 
-const flowSteps = ["制作", "SEO/AIO", "AI相談ページ", "質問ログ分析", "改善"];
+const flowSteps = ["戦略設計", "制作・発信", "SEO・広告", "効果測定", "改善"];
 
 export default function WebMarketingPage() {
   return (
@@ -85,7 +85,7 @@ export default function WebMarketingPage() {
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
             <p className="text-white/80 text-lg leading-relaxed mt-6 max-w-xl">
-              制作して終わりではありません。成果が出続ける仕組みを構築します。
+              不動産会社のサイト・SEO・広告・SNSを一貫支援。月次の分析と改善で、集客の仕組みを育てます。
             </p>
           </AnimatedSection>
         </div>
@@ -177,13 +177,13 @@ export default function WebMarketingPage() {
       <section className="section-padding bg-navy text-white">
         <div className="container-base">
           <AnimatedSection>
-            <SectionLabel>AI × Web</SectionLabel>
+            <SectionLabel>Monthly Support</SectionLabel>
             <h2 className="text-3xl font-bold text-white mt-2 mb-4">
-              AI相談ページで、Webを進化させる。
+              月次の分析と改善で、Webを育てる。
             </h2>
             <p className="text-white/60 text-sm leading-relaxed mb-10 max-w-xl">
-              crossと連携し、既存サイトへJavaScriptを設置するだけで
-              企業サイト内に公式AI相談ページを構築できます。
+              月次レポートと改善提案を標準提供。
+              不動産会社の現場に合わせ、集客から営業・顧客対応まで継続的に支援します。
             </p>
           </AnimatedSection>
           <AnimatedGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
