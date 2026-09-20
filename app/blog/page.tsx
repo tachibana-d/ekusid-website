@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import SectionLabel from "@/components/ui/SectionLabel";
 import BlogArticleImage from "@/components/ui/BlogArticleImage";
-import { AnimatedSection, AnimatedGroup, AnimatedItem } from "@/components/ui/AnimatedSection";
+import { AnimatedSection } from "@/components/ui/AnimatedSection";
 
 export const metadata: Metadata = {
   title: "ブログ",
@@ -133,9 +133,9 @@ export default function BlogPage({ searchParams }: { searchParams: { category?: 
       <section className="section-padding bg-bg-light">
         <div className="container-base">
           <p role="status" className="text-text-gray text-sm mb-6">{selectedCategory}：{filteredPosts.length}件の記事</p>
-          <AnimatedGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPosts.map((post) => (
-              <AnimatedItem key={post.slug}>
+              <div key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
                   className="group flex flex-col bg-white rounded-card border border-border-base hover:border-emerald hover:shadow-card-hover transition-all duration-300 overflow-hidden h-full"
@@ -164,9 +164,9 @@ export default function BlogPage({ searchParams }: { searchParams: { category?: 
                     </div>
                   </div>
                 </Link>
-              </AnimatedItem>
+              </div>
             ))}
-          </AnimatedGroup>
+          </div>
 
           {/* Coming Soon note */}
           <AnimatedSection delay={0.3}>
