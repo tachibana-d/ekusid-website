@@ -76,7 +76,14 @@ const posts = [
   },
 ];
 
-export default function BlogPage() {
+export default function BlogPage({ searchParams }: { searchParams: { category?: string | string[] } }) {
+  const requestedCategory = searchParams.category;
+  const selectedCategory = typeof requestedCategory === "string" && categories.includes(requestedCategory)
+    ? requestedCategory
+    : "すべて";
+  const filteredPosts = selectedCategory === "すべて"
+    ? posts
+    : posts.filter((post) => post.category === selectedCategory);
   return (
     <>
       {/* Hero */}
@@ -102,28 +109,32 @@ export default function BlogPage() {
       {/* Category Filter */}
       <section className="pb-4 bg-white sticky top-16 lg:top-20 z-40 border-b border-border-base">
         <div className="container-base">
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-            {categories.map((cat, i) => (
-              <button
+          <nav aria-label="ブログのカテゴリ" className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+            {categories.map((cat) => (
+              <Link
                 key={cat}
-                className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 ${
-                  i === 0
+                href={cat === "すべて" ? "/blog" : `/blog?category=${encodeURIComponent(cat)}`}
+                scroll={false}
+                aria-current={selectedCategory === cat ? "page" : undefined}
+                className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald focus-visible:outline-offset-2 ${
+                  selectedCategory === cat
                     ? "bg-navy text-white"
                     : "bg-bg-light text-text-gray hover:bg-navy/5 hover:text-navy"
                 }`}
               >
                 {cat}
-              </button>
+              </Link>
             ))}
-          </div>
+          </nav>
         </div>
       </section>
 
       {/* Posts Grid */}
       <section className="section-padding bg-bg-light">
         <div className="container-base">
+          <p role="status" className="text-text-gray text-sm mb-6">{selectedCategory}：{filteredPosts.length}件の記事</p>
           <AnimatedGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {posts.map((post) => (
+            {filteredPosts.map((post) => (
               <AnimatedItem key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
