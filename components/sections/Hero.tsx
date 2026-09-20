@@ -1,28 +1,37 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
-  const [paused, setPaused] = useState(false);
   const reducedMotion = useReducedMotion();
   return (
     <section className="relative min-h-[100svh] flex flex-col justify-end bg-navy overflow-hidden">
-      <div aria-hidden="true" className={`${styles.scene} ${paused ? styles.paused : ""}`}>
+      <div aria-hidden="true" className={styles.scene}>
         <div className={styles.photo}>
           <Image src="/hero-realestate.webp" alt="" fill priority sizes="100vw" className="object-cover object-[60%_center]" />
         </div>
         <div className={styles.glow} />
         <div className={styles.grid} />
         <div className={styles.scan} />
+        <svg className={styles.circuits} viewBox="0 0 1200 800" fill="none" preserveAspectRatio="xMidYMid slice">
+          {["M660 80V200L760 300H1100", "M1200 140H970L860 250V470", "M1180 580H1030L930 480H760"].map((path, i) => (
+            <g key={path}>
+              <path d={path} stroke="currentColor" strokeOpacity="0.18" />
+              <path d={path} pathLength="100" className={styles.signal} style={{ animationDelay: `${i * -3}s` }} />
+            </g>
+          ))}
+          <g className={styles.nodes}>
+            <circle cx="760" cy="300" r="4" />
+            <circle cx="860" cy="250" r="4" />
+            <circle cx="930" cy="480" r="4" />
+          </g>
+        </svg>
+        <div className={styles.rings}><span /><span /></div>
       </div>
-      <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)} className="absolute right-6 top-24 z-20 rounded-btn border border-white/30 bg-navy/70 px-4 py-3 text-xs text-white hover:bg-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald motion-reduce:hidden">
-        {paused ? "背景の動きを再開" : "背景の動きを停止"}
-      </button>
 
       {/* Top gradient — header readability (desktop) */}
       <div className="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-navy/70 to-transparent pointer-events-none z-10" />
