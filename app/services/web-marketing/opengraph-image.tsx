@@ -2,12 +2,12 @@ export { ogSize as size, ogContentType as contentType } from "@/lib/og-image";
 import { buildOgImage } from "@/lib/og-image";
 
 export const runtime = "edge";
-export const alt = "Webマーケティング | Ekusid";
+export const alt = "集客・マーケティング支援 | Ekusid";
 
 export default function Image() {
   return buildOgImage({
-    label: "WEB MARKETING",
-    title: "集客を仕組み化し、\n成果へつなげる。",
-    description: "サイト・SEO・広告・SNSを一貫支援。月次レポートと改善提案で不動産会社の集客に伴走。",
+    label: "MARKETING SUPPORT",
+    title: "集客から契約まで、\n導線をつなぐ。",
+    description: "SNS・サイト・広告から問い合わせ後の顧客対応まで、一気通貫で支援します。",
   });
 }

@@ -6,13 +6,13 @@ const contactSchema = z.object({
   company: z.string().min(1).max(100),
   email: z.string().email(),
   phone: z.string().optional(),
-  type: z.enum(["dx-consulting", "web-marketing", "other"]),
+  type: z.enum(["codex-consulting", "marketing-support", "other"]),
   message: z.string().min(10).max(2000),
 });
 
 const typeLabels: Record<string, string> = {
-  "dx-consulting": "DXコンサルティング",
-  "web-marketing": "Webマーケティング",
+  "codex-consulting": "Code X導入・活用コンサルティング",
+  "marketing-support": "集客・マーケティング支援",
   "other": "その他",
 };
 

@@ -20,33 +20,33 @@ const noto = Noto_Sans_JP({
 export const metadata: Metadata = {
   metadataBase: new URL("https://ekusid.co.jp"),
   title: {
-    default: "株式会社Ekusid | 不動産×DX×Webマーケティング",
+    default: "株式会社Ekusid | 不動産会社向けCode X導入・活用コンサルティング",
     template: "%s | Ekusid",
   },
   description:
-    "Ekusidは首都圏の中小不動産会社に特化したDXパートナー。業務改善・システム導入・社員研修からWebサイト・SEO・広告・SNSまで、実行と定着に伴走します。",
+    "Ekusidは不動産会社の実務を理解し、Code X・AIを業務に組み込む導入・活用コンサルティング会社です。業務効率化と集客を導入から定着まで伴走します。",
   openGraph: {
     type: "website",
     locale: "ja_JP",
     siteName: "株式会社Ekusid",
     url: "https://ekusid.co.jp",
-    title: "株式会社Ekusid | 不動産×DX×Webマーケティング",
+    title: "株式会社Ekusid | 不動産会社向けCode X導入・活用コンサルティング",
     description:
-      "Ekusidは首都圏の中小不動産会社に特化したDXパートナー。業務改善・システム導入・社員研修からWebサイト・SEO・広告・SNSまで、実行と定着に伴走します。",
+      "Ekusidは不動産会社の実務を理解し、Code X・AIを業務に組み込む導入・活用コンサルティング会社です。業務効率化と集客を導入から定着まで伴走します。",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "株式会社Ekusid | 不動産×DX×Webマーケティング",
+        alt: "株式会社Ekusid | 不動産会社向けCode X導入・活用コンサルティング",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "株式会社Ekusid | 不動産×DX×Webマーケティング",
+    title: "株式会社Ekusid | 不動産会社向けCode X導入・活用コンサルティング",
     description:
-      "Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。",
+      "Ekusidは、不動産会社の業務にCode X・AIを組み込み、集客から契約までの改善を支援します。",
     images: ["/opengraph-image"],
   },
 };

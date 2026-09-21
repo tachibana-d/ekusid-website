@@ -8,8 +8,8 @@ type FormState = "idle" | "loading" | "success" | "error";
 
 const inquiryTypes = [
   { value: "", label: "選択してください" },
-  { value: "dx-consulting", label: "DXコンサルティング" },
-  { value: "web-marketing", label: "Webマーケティング" },
+  { value: "codex-consulting", label: "Code X導入・活用コンサルティング" },
+  { value: "marketing-support", label: "集客・マーケティング支援" },
   { value: "other", label: "その他" },
 ];
 

@@ -8,19 +8,19 @@ import { AnimatedSection, AnimatedGroup, AnimatedHoverCard } from "@/components/
 const services = [
   {
     icon: BarChart3,
-    title: "DXコンサルティング",
-    lead: "不動産の現場課題を、Codexを活かして改善。業務の可視化・定型作業の自動化から、使い方の研修・実運用まで伴走します。",
-    items: ["現状診断・DXロードマップ", "システム選定・導入", "AI活用・業務プロセス改善", "社員研修・定着支援"],
+    title: "業務効率化・コスト削減支援",
+    lead: "不動産の現場にCode X・AIを組み込み、定型業務の効率化から研修・運用定着まで伴走します。",
+    items: ["問い合わせ対応・物件提案", "資料・初期費用概算", "契約書類の作成補助", "研修・運用定着"],
     href: "/services/dx-consulting",
-    accent: "Codex活用型の伴走支援",
+    accent: "Code X導入・活用",
   },
   {
     icon: Globe,
-    title: "Webマーケティング",
-    lead: "不動産会社の集客とブランディングを支援。サイト制作・SEO・広告・SNSを組み合わせ、月次レポートと改善提案で成果を追求します。",
-    items: ["Webサイト制作・改善", "SEO・コンテンツ戦略", "Web広告運用", "SNS・ブランディング"],
+    title: "集客・マーケティング支援",
+    lead: "SNS・Webサイト・広告を活用し、集客から問い合わせ後の顧客対応まで一気通貫で整えます。",
+    items: ["SNS・コンテンツ企画", "Webサイト・LP改善", "Google・Meta広告", "問い合わせ導線設計"],
     href: "/services/web-marketing",
-    accent: "集客から改善まで",
+    accent: "集客から契約まで",
   },
 ];
 
@@ -36,7 +36,7 @@ export default function Services() {
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <h2 className="text-4xl lg:text-5xl font-bold text-navy leading-tight tracking-tight mt-2">
-              課題の分析から、成果の実現まで。
+              不動産会社の業務に、Code Xを組み込む。
             </h2>
           </AnimatedSection>
         </div>

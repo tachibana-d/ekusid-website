@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const footerLinks = {
   サービス: [
-    { href: "/services/dx-consulting", label: "DXコンサルティング" },
-    { href: "/services/web-marketing", label: "Webマーケティング" },
+    { href: "/services/dx-consulting", label: "Code X導入・活用支援" },
+    { href: "/services/web-marketing", label: "集客・マーケティング支援" },
   ],
   会社情報: [
     { href: "/about", label: "会社概要" },
@@ -30,8 +30,8 @@ export default function Footer() {
               「ITを導入する」から、<br />「ITを成果につなげる」へ。
             </p>
             <p className="text-white/40 text-xs mt-4 leading-relaxed">
-              DXコンサルティングとWebマーケティングで<br />
-              企業の成長を支援するパートナー。
+              Code X・AIを不動産業務に組み込み、<br />
+              集客から契約まで伴走するパートナー。
             </p>
           </div>
 
@@ -59,7 +59,7 @@ export default function Footer() {
 
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-white/40 text-xs">
-            © {new Date().getFullYear()} 合同会社Ekusid. All rights reserved.
+            © {new Date().getFullYear()} 株式会社Ekusid. All rights reserved.
           </p>
           <p className="text-white/30 text-xs">
             代表取締役 橘 大輔
