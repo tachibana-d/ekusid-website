@@ -8,10 +8,10 @@ import { ArrowRight, Award, TrendingUp, Building2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "会社概要",
   description:
-    "株式会社Ekusidの会社概要。代表 橘大輔が率いる、不動産業界の知見とITを融合したDXパートナー。",
+    "株式会社Ekusidの会社概要。不動産会社向けCode X導入・活用コンサルティングを通じ、業務効率化と集客を支援します。",
   openGraph: {
     title: "会社概要 | Ekusid",
-    description: "株式会社Ekusidの会社概要。代表 橘大輔が率いる、不動産業界の知見とITを融合したDXパートナー。",
+    description: "株式会社Ekusidの会社概要。不動産会社向けCode X導入・活用コンサルティングを通じ、業務効率化と集客を支援します。",
     url: "https://ekusid.co.jp/about",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const companyInfo = [
   { label: "社名", value: "株式会社Ekusid（エクシード）" },
   { label: "代表取締役", value: "橘 大輔（Daisuke Tachibana）" },
-  { label: "事業内容", value: "不動産業界特化のDXコンサルティング・Webマーケティング支援" },
+  { label: "事業内容", value: "不動産会社向けCode X導入・活用コンサルティング" },
   { label: "所在地", value: "神奈川県横浜市中区" },
   { label: "設立", value: "2025年10月10日" },
   { label: "資本金", value: "100万円" },
@@ -31,7 +31,7 @@ const companyInfo = [
 const values = [
   {
     title: "Mission",
-    body: "不動産業界のDXとWebマーケティングを通じ、企業の持続的成長と顧客体験の向上を実現する。",
+    body: "不動産会社の実務にCode X・AIを組み込み、業務効率化と集客・マーケティングを通じて持続的な成長を支援する。",
   },
   {
     title: "Vision",
@@ -206,7 +206,7 @@ export default function AboutPage() {
                     <strong>ITは手段です。目的は、企業が本来の仕事に集中し、成長できる環境をつくること。</strong>
                   </p>
                   <p>
-                    その想いから、2026年にEkusidを創業しました。不動産会社の業務改善とWeb集客を両輪に、提案だけで終わるのではなく、実行・社員研修・運用定着まで伴走します。
+                    その想いから、2026年にEkusidを創業しました。Code X・AIによる業務効率化と集客・マーケティングを一気通貫で支援し、提案だけで終わるのではなく、実行・社員研修・運用定着まで伴走します。
                   </p>
                 </div>
 

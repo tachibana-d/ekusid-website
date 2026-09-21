@@ -7,10 +7,10 @@ import { AnimatedSection } from "@/components/ui/AnimatedSection";
 export const metadata: Metadata = {
   title: "サービス",
   description:
-    "首都圏の中小不動産会社に特化したDX・Webマーケティング支援。業務改善から集客・研修・定着まで伴走。月額顧問は15万円から。",
+    "不動産会社向けCode X導入・活用コンサルティング。業務効率化・コスト削減と集客・マーケティングを、導入から運用定着まで伴走します。",
   openGraph: {
     title: "サービス | Ekusid",
-    description: "首都圏の中小不動産会社に特化したDX・Webマーケティング支援。業務改善から集客・研修・定着まで伴走。月額顧問は15万円から。",
+    description: "不動産会社向けCode X導入・活用コンサルティング。業務効率化・コスト削減と集客・マーケティングを、導入から運用定着まで伴走します。",
     url: "https://ekusid.co.jp/services",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
   },
@@ -20,16 +20,16 @@ const services = [
   {
     icon: BarChart3,
     number: "01",
-    title: "DXコンサルティング",
-    lead: "業務の課題を、ITで解決する。",
-    body: "Codexを活用し、業務の可視化・定型作業の自動化・資料作成・情報整理を支援。使い方の研修から実運用までEkusidが伴走し、専門実装は提携IT企業・外部パートナーと連携します。",
+    title: "業務効率化・コスト削減支援",
+    lead: "日々の業務にCode X・AIを組み込み、現場の時間を取り戻す。",
+    body: "問い合わせ返信、物件提案、初期費用概算、資料作成、情報抽出、契約書類の作成補助などを支援。最終確認は人が行う前提で、研修から実運用まで伴走します。",
     items: [
-      "現状診断",
-      "DXロードマップ",
-      "Codex活用支援",
-      "CRM・MA導入",
-      "業務プロセス改善",
-      "業務標準化",
+      "業務フロー可視化",
+      "Code X活用設計",
+      "定型作業の自動化",
+      "物件・顧客情報整理",
+      "資料・文章作成",
+      "契約書類の作成補助",
       "社員研修",
       "運用定着支援",
     ],
@@ -39,17 +39,17 @@ const services = [
   {
     icon: Globe,
     number: "02",
-    title: "Webマーケティング",
-    lead: "Webサイトを、成長する営業資産へ。",
-    body: "Webサイト・SEO・広告・SNSを組み合わせ、不動産会社の集客とブランディングを支援。月次レポートと改善提案を標準提供します。",
+    title: "集客・マーケティング支援",
+    lead: "集客から問い合わせ後の対応、契約までの導線を整える。",
+    body: "SNS、Webサイト、LP、Google・Meta広告などを組み合わせ、広告・LP・問い合わせ・追客の流れを設計。増えた問い合わせを効率的に処理する業務改善にもつなげます。",
     items: [
-      "コーポレートサイト制作",
-      "LP制作",
-      "SEO・記事制作",
-      "UI/UX改善・LPO",
-      "CRO・CTA改善",
+      "SNS企画・コンテンツ制作",
+      "Webサイト・LP制作改善",
+      "SEO・AI検索対応",
+      "UI/UX・導線改善",
       "Google・Meta広告",
-      "SNS・ブランド支援",
+      "問い合わせ後の追客設計",
+      "Instagram・TikTok・YouTube",
       "月次分析・改善提案",
     ],
     href: "/services/web-marketing",
@@ -58,10 +58,10 @@ const services = [
 ];
 
 const plans = [
-  { title: "DX Advisory", price: "月額15万円〜", body: "月1回の定例、課題整理、DX相談・改善提案。まずDXに取り組みたい小規模企業向け。" },
-  { title: "DX Consulting", price: "月額25万円〜", body: "月2回の定例、業務分析、ロードマップ策定、システム選定・進捗管理。改善を具体的に進めたい企業向け。" },
-  { title: "DX Growth", price: "月額35万円〜", body: "Web集客、営業DX、KPI設計、施策実行支援。業務改善と売上向上を同時に目指す企業向け。" },
-  { title: "DX Partner", price: "月額50万円〜", body: "複数プロジェクトの管理、導入、Web施策、社員教育。推進役として本格的なDXに伴走します。" },
+  { title: "Code X Advisory", price: "月額15万円〜", body: "月1回の定例、業務課題の整理、Code X活用相談・改善提案。まず小さく始めたい企業向け。" },
+  { title: "Code X Consulting", price: "月額25万円〜", body: "業務分析、活用設計、ツール選定、研修・運用定着まで。改善を具体的に進めたい企業向け。" },
+  { title: "Code X Growth", price: "月額35万円〜", body: "業務効率化に加え、SNS・サイト・広告による集客と問い合わせ後の対応改善を支援。" },
+  { title: "Code X Partner", price: "月額50万円〜", body: "集客から契約までの業務を横断し、複数施策の管理、導入、社員教育、継続改善に伴走します。" },
 ];
 
 export default function ServicesPage() {
@@ -82,8 +82,8 @@ export default function ServicesPage() {
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
             <p className="text-text-gray text-lg leading-relaxed mt-6 max-w-xl">
-              DXコンサルティングとWebマーケティングの2軸で、
-              首都圏の中小不動産会社の業務と集客を同時に改善します。
+              不動産会社向けCode X導入・活用コンサルティングとして、
+              業務効率化と集客・マーケティングを一気通貫で支援します。
             </p>
           </AnimatedSection>
         </div>

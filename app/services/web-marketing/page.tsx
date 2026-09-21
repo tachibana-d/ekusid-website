@@ -6,24 +6,24 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import { AnimatedSection, AnimatedGroup, AnimatedItem } from "@/components/ui/AnimatedSection";
 
 export const metadata: Metadata = {
-  title: "Webマーケティング",
+  title: "集客・マーケティング支援",
   description:
-    "不動産会社のWebサイト制作・SEO・広告運用・SNSを一貫支援。月次レポートと改善提案で集客・ブランディングを支えます。",
+    "Code X導入・活用コンサルティングの集客領域として、SNS・Webサイト・広告から問い合わせ後の顧客対応まで支援します。",
   openGraph: {
-    title: "Webマーケティング | Ekusid",
-    description: "不動産会社のWebサイト制作・SEO・広告運用・SNSを一貫支援。月次レポートと改善提案で集客・ブランディングを支えます。",
+    title: "集客・マーケティング支援 | Ekusid",
+    description: "Code X導入・活用コンサルティングの集客領域として、SNS・Webサイト・広告から問い合わせ後の顧客対応まで支援します。",
     url: "https://ekusid.co.jp/services/web-marketing",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
   },
 };
 
 const pains = [
-  "Webサイトを作ったが問い合わせが来ない",
+  "Webサイトを作ったが問い合わせにつながらない",
   "紹介や飛び込み以外の集客を育てたい",
   "SNSを始めたいが発信内容が決まらない",
   "広告を出しても費用対効果が分からない",
   "Web担当者がおらず継続的な改善ができていない",
-  "サイトがあるのに「見てもらえていない」と感じる",
+  "問い合わせ後の追客や顧客対応まで整えられていない",
 ];
 
 const serviceItems = [
@@ -60,7 +60,7 @@ const aiFeatures = [
   },
 ];
 
-const flowSteps = ["戦略設計", "制作・発信", "SEO・広告", "効果測定", "改善"];
+const flowSteps = ["集客設計", "制作・発信", "広告・SNS", "問い合わせ", "追客・改善"];
 
 export default function WebMarketingPage() {
   return (
@@ -74,18 +74,18 @@ export default function WebMarketingPage() {
         </div>
         <div className="container-base relative z-10 pb-4">
           <AnimatedSection>
-            <SectionLabel>Web Marketing</SectionLabel>
+            <SectionLabel>Marketing Support</SectionLabel>
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mt-2 max-w-2xl">
-              Webサイトを、
+              集客から契約まで、
               <br />
-              成長する営業資産へ。
+              導線をつなぐ。
             </h1>
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
             <p className="text-white/80 text-lg leading-relaxed mt-6 max-w-xl">
-              不動産会社のサイト・SEO・広告・SNSを一貫支援。月次の分析と改善で、集客の仕組みを育てます。
+              Code X導入・活用支援の集客領域として、広告・SNS・サイトから問い合わせ後の顧客対応まで一気通貫で整えます。
             </p>
           </AnimatedSection>
         </div>
@@ -119,7 +119,7 @@ export default function WebMarketingPage() {
         <div className="container-base">
           <AnimatedSection>
             <SectionLabel>Service Flow</SectionLabel>
-            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">成長するWebの仕組み</h2>
+            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">集客から問い合わせ後までの導線</h2>
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <div className="flex flex-wrap items-center justify-center gap-3 p-8 bg-bg-light rounded-card border border-border-base">
@@ -177,13 +177,12 @@ export default function WebMarketingPage() {
       <section className="section-padding bg-navy text-white">
         <div className="container-base">
           <AnimatedSection>
-            <SectionLabel>Monthly Support</SectionLabel>
+            <SectionLabel>Code X Growth Support</SectionLabel>
             <h2 className="text-3xl font-bold text-white mt-2 mb-4">
-              月次の分析と改善で、Webを育てる。
+              集客と顧客対応を、業務改善につなげる。
             </h2>
             <p className="text-white/60 text-sm leading-relaxed mb-10 max-w-xl">
-              月次レポートと改善提案を標準提供。
-              不動産会社の現場に合わせ、集客から営業・顧客対応まで継続的に支援します。
+              月次レポートと改善提案を通じ、集客施策だけでなく、増えた問い合わせをどう処理し、追客し、契約につなげるかまで継続的に支援します。
             </p>
           </AnimatedSection>
           <AnimatedGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -208,10 +207,10 @@ export default function WebMarketingPage() {
         <div className="container-base">
           <AnimatedSection>
             <h2 className="text-3xl lg:text-4xl font-bold text-navy mb-4">
-              Webを成長資産へ変えませんか？
+              集客から契約まで、仕組みを整えませんか？
             </h2>
             <p className="text-text-gray mb-8">
-              まずはWebサイトの現状をお聞かせください。
+              まずは不動産業務と集客の現状をお聞かせください。
             </p>
             <Link
               href="/contact"

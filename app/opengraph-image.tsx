@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "株式会社Ekusid | 不動産×DX×Webマーケティング";
+export const alt = "株式会社Ekusid | 不動産会社向けCode X導入・活用コンサルティング";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -60,16 +60,12 @@ export default function Image() {
 
         {/* Tagline */}
         <div style={{ fontSize: 28, fontWeight: 700, color: "rgba(255,255,255,0.75)", lineHeight: 1.5, marginBottom: 48, display: "flex", gap: 12 }}>
-          Real Estate
-          <span style={{ color: "rgba(255,255,255,0.35)" }}>×</span>
-          DX
-          <span style={{ color: "rgba(255,255,255,0.35)" }}>×</span>
-          Web Marketing
+          Real Estate × Code X Consulting
         </div>
 
         {/* Company name */}
         <div style={{ fontSize: 18, color: "rgba(255,255,255,0.45)", display: "flex" }}>
-          株式会社Ekusid
+          株式会社Ekusid | 業務効率化・集客支援
         </div>
 
         {/* Bottom URL */}

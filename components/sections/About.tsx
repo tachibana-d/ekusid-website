@@ -7,9 +7,9 @@ import { AnimatedSection, AnimatedGroup, fadeUp } from "@/components/ui/Animated
 import { motion } from "framer-motion";
 
 const pillars = [
-  { label: "不動産業界", sub: "深い業務知識" },
-  { label: "DX支援", sub: "課題〜実装まで" },
-  { label: "Webマーケ", sub: "集客から改善まで" },
+  { label: "Code X導入", sub: "業務に組み込む設計" },
+  { label: "業務効率化", sub: "集客から契約まで" },
+  { label: "集客支援", sub: "問い合わせ後も改善" },
 ];
 
 export default function About() {
@@ -33,12 +33,12 @@ export default function About() {
 
             <AnimatedSection delay={0.2}>
               <p className="text-text-gray text-base leading-[1.9] mb-4">
-                Ekusidは、首都圏の中小不動産会社に特化したDXパートナーです。
-                従業員5〜30名規模の仲介・管理会社を中心に、業務改善とWeb集客を支援します。
+                Ekusidは、不動産会社向けCode X導入・活用コンサルティングを行う会社です。
+                現場の業務を理解し、業務効率化と集客・マーケティングを一つの流れで支援します。
               </p>
               <p className="text-text-gray text-base leading-[1.9] mb-8">
                 ツールを入れることがゴールではありません。
-                課題整理から実行、社員研修、現場への定着まで伴走。
+                集客、問い合わせ、物件提案、契約までの業務にCode X・AIを組み込み、課題整理から実行、社員研修、現場への定着まで伴走。
                 専門的な実装は提携IT企業・外部パートナーと連携して進めます。
               </p>
             </AnimatedSection>
@@ -87,7 +87,7 @@ export default function About() {
 
                 <div className="mt-10 pt-8 border-t border-border-base">
                   <p className="text-navy font-bold text-lg">
-                    三位一体の支援で
+                    一気通貫の支援で
                     <br />
                     <span className="text-emerald">事業成長</span>を実現
                   </p>

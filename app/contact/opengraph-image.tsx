@@ -8,6 +8,6 @@ export default function Image() {
   return buildOgImage({
     label: "CONTACT",
     title: "まずはお気軽に\nご相談ください。",
-    description: "DXコンサルティング・Webマーケティングのご相談はこちらから。",
+    description: "Code X導入・活用、業務効率化、集客・マーケティングのご相談はこちらから。",
   });
 }
