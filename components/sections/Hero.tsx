@@ -43,7 +43,7 @@ export default function Hero() {
       <div className="relative z-20 w-full px-6 pb-12 pt-44 lg:container-base lg:pb-20 lg:px-10">
         {/* Eyebrow */}
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+          initial={reducedMotion ? false : { opacity: 1, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="flex items-center gap-3 mb-5"
@@ -56,7 +56,7 @@ export default function Hero() {
 
         {/* Headline */}
         <motion.h1
-          initial={reducedMotion ? false : { opacity: 0, y: 32 }}
+          initial={reducedMotion ? false : { opacity: 1, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="text-[clamp(24px,7vw,38px)] lg:text-[68px] xl:text-[80px] font-bold text-white leading-[1.1] tracking-tight mb-4"
@@ -68,7 +68,7 @@ export default function Hero() {
 
         {/* Subtext */}
         <motion.p
-          initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+          initial={reducedMotion ? false : { opacity: 1, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="text-white/70 text-base lg:text-lg leading-relaxed mb-7"
@@ -80,7 +80,7 @@ export default function Hero() {
 
         {/* CTAs */}
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+          initial={reducedMotion ? false : { opacity: 1, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-wrap gap-3"
