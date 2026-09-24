@@ -81,7 +81,7 @@ export default function Header() {
                 : "bg-navy text-white hover:bg-navy-light hover:shadow-btn"
             }`}
           >
-            お問い合わせ
+            無料相談
           </Link>
         </nav>
 
@@ -99,7 +99,7 @@ export default function Header() {
       {menuOpen && (
         <div className="lg:hidden max-h-[calc(100svh-4rem)] overflow-y-auto bg-white border-t border-border-base">
           <nav className="container-base py-4 sm:py-6 flex flex-col gap-1">
-            {[...navLinks, { href: "/contact", label: "お問い合わせ" }].map((link) => (
+            {[...navLinks, { href: "/contact", label: "無料相談" }].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

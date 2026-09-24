@@ -99,7 +99,7 @@ export default function Hero() {
             href="/contact"
             className="inline-flex items-center gap-2 px-6 py-3.5 border border-white/50 text-white text-sm font-medium rounded-btn hover:bg-white/10 hover:border-white transition-all duration-300 hover:-translate-y-0.5"
           >
-            お問い合わせ
+            無料相談
           </Link>
         </motion.div>
       </div>

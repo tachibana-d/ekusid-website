@@ -236,7 +236,7 @@ export default function AboutPage() {
               href="/contact"
               className="inline-flex items-center gap-2 px-8 py-4 bg-emerald text-white text-sm font-medium rounded-btn hover:bg-emerald-light transition-all duration-300 hover:-translate-y-0.5 group"
             >
-              お問い合わせはこちら
+              無料相談はこちら
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </AnimatedSection>

@@ -30,7 +30,7 @@ export default function ContactCta() {
               href="/contact"
               className="inline-flex items-center gap-2 px-8 py-4 bg-navy text-white text-sm font-medium rounded-btn hover:bg-navy-light transition-all duration-300 hover:-translate-y-0.5 hover:shadow-btn group"
             >
-              お問い合わせはこちら
+              30分無料相談はこちら
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </AnimatedSection>
