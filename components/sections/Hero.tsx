@@ -17,6 +17,9 @@ export default function Hero() {
         <div className={styles.glow} />
         <div className={styles.grid} />
         <div className={styles.scan} />
+        <div className={styles.dataFlow}>
+          {Array.from({ length: 6 }, (_, index) => <span key={index} />)}
+        </div>
         <svg className={styles.circuits} viewBox="0 0 1200 800" fill="none" preserveAspectRatio="xMidYMid slice">
           {["M660 80V200L760 300H1100", "M1200 140H970L860 250V470", "M1180 580H1030L930 480H760"].map((path, i) => (
             <g key={path}>
@@ -63,7 +66,7 @@ export default function Hero() {
         >
           「ITを導入する」から、
           <br />
-          「ITを<span className="text-emerald">成果につなげる</span>」へ。
+          「ITを<span className={styles.highlight}>成果につなげる</span>」へ。
         </motion.h1>
 
         {/* Subtext */}

@@ -28,6 +28,45 @@
   opacity: 0;
 }
 
+.dataFlow {
+  position: absolute;
+  top: 13%;
+  right: 7%;
+  width: min(38vw, 520px);
+  height: 42%;
+  opacity: 0.72;
+}
+
+.dataFlow::before,
+.dataFlow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #7fe8cf80 18%, #7fe8cf50 72%, transparent);
+}
+
+.dataFlow::before { top: 34%; transform: rotate(-14deg); }
+.dataFlow::after { top: 68%; transform: rotate(9deg); }
+
+.dataFlow span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #baf8e9;
+  box-shadow: 0 0 12px #12b886, 0 0 24px #12b88680;
+  animation: packet 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.dataFlow span:nth-child(1) { top: 30%; animation-delay: -1s; }
+.dataFlow span:nth-child(2) { top: 33%; animation-delay: -4s; }
+.dataFlow span:nth-child(3) { top: 64%; animation-delay: -2s; }
+.dataFlow span:nth-child(4) { top: 68%; animation-delay: -5.5s; }
+.dataFlow span:nth-child(5) { top: 66%; animation-delay: -3.5s; }
+.dataFlow span:nth-child(6) { top: 31%; animation-delay: -6.5s; }
+
 .glow {
   position: absolute;
   inset: 5% -10% 20% 35%;
@@ -75,6 +114,16 @@
 
 .rings span:nth-child(2) { animation-delay: -6s; }
 
+.highlight {
+  color: #12b886;
+  background: linear-gradient(105deg, #12b886 38%, #e4fff8 50%, #12b886 62%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textScan 7s ease-in-out infinite;
+}
+
 @keyframes signal {
   from { stroke-dashoffset: 100; opacity: 0.6; }
   to { stroke-dashoffset: 0; opacity: 0.6; }
@@ -107,8 +156,20 @@
   to { transform: translate3d(3%, -3%, 0); opacity: 0.85; }
 }
 
+@keyframes packet {
+  0% { left: 2%; opacity: 0; transform: scale(0.45); }
+  12% { opacity: 0.95; transform: scale(1); }
+  82% { opacity: 0.75; transform: scale(0.8); }
+  100% { left: 98%; opacity: 0; transform: scale(0.35); }
+}
+
+@keyframes textScan {
+  0%, 32% { background-position: 100% 0; }
+  55%, 100% { background-position: -120% 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scene * { animation: none !important; }
-  .scan, .signal, .rings { display: none; }
+  .scan, .signal, .rings, .dataFlow { display: none; }
   .nodes { opacity: 0.3; }
 }
