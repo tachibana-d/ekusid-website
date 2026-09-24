@@ -22,7 +22,7 @@ const companyInfo = [
   { label: "代表取締役", value: "橘 大輔（Daisuke Tachibana）" },
   { label: "事業内容", value: "不動産会社向けCode X導入・活用コンサルティング" },
   { label: "所在地", value: "神奈川県横浜市中区" },
-  { label: "設立", value: "2025年10月10日" },
+  { label: "設立", value: "2025年10月23日" },
   { label: "資本金", value: "100万円" },
   { label: "対応エリア", value: "東京都・神奈川県を中心とした首都圏" },
   { label: "URL", value: "ekusid.com" },
