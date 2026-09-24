@@ -24,7 +24,7 @@ export default function About() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.1}>
-              <h2 className="text-4xl lg:text-5xl font-bold text-navy leading-tight tracking-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-tight tracking-tight mb-6">
                 ITを導入するのではなく、
                 <br />
                 企業を進化させる。
@@ -60,7 +60,7 @@ export default function About() {
           {/* Right: Visual */}
           <AnimatedSection delay={0.15}>
             <div className="relative">
-              <div className="bg-bg-light rounded-card p-10 lg:p-12">
+              <div className="bg-bg-light rounded-card p-6 sm:p-10 lg:p-12">
                 <p className="text-text-gray text-xs tracking-[0.15em] uppercase mb-8">
                   三位一体の支援
                 </p>

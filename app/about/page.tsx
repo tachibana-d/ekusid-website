@@ -98,7 +98,7 @@ export default function AboutPage() {
             <div className="flex justify-center mb-2">
               <SectionLabel>Representative</SectionLabel>
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold text-navy text-center mt-2 mb-14">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy text-center mt-2 mb-10 sm:mb-14">
               代表者プロフィール
             </h2>
           </AnimatedSection>
@@ -106,7 +106,7 @@ export default function AboutPage() {
           <div className="max-w-4xl mx-auto">
             {/* Profile header */}
             <AnimatedSection delay={0.1}>
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-8 mb-12 p-10 bg-bg-light rounded-card border border-border-base">
+              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 mb-10 sm:mb-12 p-6 sm:p-10 bg-bg-light rounded-card border border-border-base">
                 <div className="shrink-0 w-24 h-24 rounded-full bg-navy flex items-center justify-center">
                   <span className="text-white font-bold text-3xl">橘</span>
                 </div>
@@ -162,17 +162,17 @@ export default function AboutPage() {
           </AnimatedSection>
 
           <AnimatedSection delay={0.1}>
-            <table className="w-full">
+            <table className="w-full table-fixed">
               <tbody>
                 {companyInfo.map((row, i) => (
                   <tr
                     key={row.label}
                     className={`border-b border-border-base ${i === 0 ? "border-t" : ""}`}
                   >
-                    <th className="text-left py-5 pr-8 text-text-gray text-sm font-medium w-36 shrink-0">
+                    <th className="text-left align-top py-4 sm:py-5 pr-4 sm:pr-8 text-text-gray text-xs sm:text-sm font-medium w-28 sm:w-36">
                       {row.label}
                     </th>
-                    <td className="py-5 text-navy text-sm font-medium">{row.value}</td>
+                    <td className="py-4 sm:py-5 text-navy text-sm font-medium break-words">{row.value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -191,7 +191,7 @@ export default function AboutPage() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.1}>
-              <div className="bg-bg-light rounded-card p-10 lg:p-12 border border-border-base">
+              <div className="bg-bg-light rounded-card p-6 sm:p-10 lg:p-12 border border-border-base">
                 <div className="space-y-5 text-text-gray text-base leading-[1.9] mb-10">
                   <p>
                     私がこの会社を立ち上げた背景には、不動産業界で感じた「もったいなさ」があります。

@@ -68,13 +68,13 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-40 pb-20 bg-white">
+      <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 bg-white">
         <div className="container-base">
           <AnimatedSection>
             <SectionLabel>Services</SectionLabel>
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
-            <h1 className="text-5xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mt-2 max-w-2xl">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mt-2 max-w-2xl">
               課題の分析から、
               <br />
               成果の実現まで。
@@ -98,18 +98,18 @@ export default function ServicesPage() {
               <AnimatedSection key={service.title} delay={i * 0.1}>
                 <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 rounded-card border border-border-base overflow-hidden hover:shadow-card-hover transition-shadow duration-300">
                   {/* Left accent panel */}
-                  <div className={`${service.color} lg:col-span-1 p-8 flex flex-col justify-between min-h-[200px] lg:min-h-auto`}>
+                  <div className={`${service.color} lg:col-span-1 p-6 sm:p-8 flex flex-col justify-between min-h-[160px] sm:min-h-[200px] lg:min-h-auto`}>
                     <span className="text-white/30 text-4xl font-bold">{service.number}</span>
                     <Icon size={32} className="text-white/80" />
                   </div>
 
                   {/* Content */}
-                  <div className="lg:col-span-4 p-8 lg:p-10 bg-white">
-                    <h2 className="text-2xl font-bold text-navy mb-2">{service.title}</h2>
+                  <div className="lg:col-span-4 p-6 sm:p-8 lg:p-10 bg-white">
+                    <h2 className="text-xl sm:text-2xl font-bold text-navy mb-2">{service.title}</h2>
                     <p className="text-emerald text-sm font-medium mb-4">{service.lead}</p>
                     <p className="text-text-gray text-sm leading-relaxed mb-6">{service.body}</p>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8">
+                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-4 gap-2 mb-8">
                       {service.items.map((item) => (
                         <span
                           key={item}
@@ -143,7 +143,7 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {plans.map((plan, i) => (
               <AnimatedSection key={plan.title} delay={i * 0.1}>
-                <div className="bg-white rounded-card p-8 h-full border border-border-base">
+                <div className="bg-white rounded-card p-6 sm:p-8 h-full border border-border-base">
                   <h3 className="text-navy font-bold text-lg mb-3">{plan.title}</h3>
                   <p className="text-emerald font-medium text-base mb-4">{plan.price}</p>
                   <p className="text-text-gray text-sm leading-relaxed">{plan.body}</p>

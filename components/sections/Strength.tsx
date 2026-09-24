@@ -42,7 +42,7 @@ export default function Strength() {
             </div>
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
-            <h2 className="text-4xl lg:text-5xl font-bold text-navy leading-tight tracking-tight mt-2">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-tight tracking-tight mt-2">
               Ekusidが選ばれる
               <br />
               4つの理由。
@@ -56,7 +56,7 @@ export default function Strength() {
             return (
               <AnimatedItem
                 key={s.number}
-                className="group relative bg-bg-light rounded-card p-7 hover:bg-navy transition-all duration-300 cursor-default overflow-hidden"
+                className="group relative bg-bg-light rounded-card p-6 sm:p-7 hover:bg-navy transition-all duration-300 cursor-default overflow-hidden"
               >
                 <div className="flex items-start justify-between mb-6">
                   <span className="text-[11px] font-bold text-navy/25 group-hover:text-white/25 tracking-widest transition-colors duration-300">

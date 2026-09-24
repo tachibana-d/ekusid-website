@@ -51,7 +51,7 @@ export default function ContactPage() {
       <section className="pb-10 bg-white">
         <div className="container-base max-w-2xl">
           <AnimatedSection>
-            <div className="relative rounded-card border-2 border-emerald bg-emerald/5 p-8 lg:p-10 overflow-hidden">
+            <div className="relative rounded-card border-2 border-emerald bg-emerald/5 p-6 sm:p-8 lg:p-10 overflow-hidden">
               {/* Badge */}
               <span className="absolute top-5 right-5 text-[10px] font-bold text-white bg-emerald px-3 py-1 rounded-full tracking-wider uppercase">
                 無料
@@ -84,12 +84,12 @@ export default function ContactPage() {
               </ul>
 
               {/* Email address display */}
-              <div className="flex items-center gap-3 mb-5 p-4 bg-white rounded-xl border border-emerald/30">
+              <div className="flex flex-wrap items-center gap-3 mb-5 p-4 bg-white rounded-xl border border-emerald/30">
                 <Mail size={16} className="text-emerald shrink-0" />
-                <span className="text-navy font-medium text-sm select-all">
+                <span className="text-navy font-medium text-sm select-all break-all">
                   tachibana_d@ekusid.com
                 </span>
-                <span className="text-text-gray text-xs ml-auto">相談窓口</span>
+                <span className="text-text-gray text-xs sm:ml-auto">相談窓口</span>
               </div>
 
               <p className="text-text-gray text-xs leading-relaxed mb-5">

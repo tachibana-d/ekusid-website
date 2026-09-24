@@ -87,13 +87,13 @@ export default function BlogPage({ searchParams }: { searchParams: { category?: 
   return (
     <>
       {/* Hero */}
-      <section className="pt-40 pb-20 bg-white">
+      <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 bg-white">
         <div className="container-base">
           <AnimatedSection>
             <SectionLabel>Blog</SectionLabel>
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
-            <h1 className="text-5xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mt-2">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mt-2">
               お役立ち情報
             </h1>
           </AnimatedSection>

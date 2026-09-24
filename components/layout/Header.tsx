@@ -97,8 +97,8 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="lg:hidden bg-white border-t border-border-base">
-          <nav className="container-base py-6 flex flex-col gap-1">
+        <div className="lg:hidden max-h-[calc(100svh-4rem)] overflow-y-auto bg-white border-t border-border-base">
+          <nav className="container-base py-4 sm:py-6 flex flex-col gap-1">
             {[...navLinks, { href: "/contact", label: "お問い合わせ" }].map((link) => (
               <Link
                 key={link.href}

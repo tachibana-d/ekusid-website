@@ -38,7 +38,7 @@ export default function Message() {
         </AnimatedSection>
 
         <AnimatedSection delay={0.15}>
-          <h2 className="text-4xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-8">
+          <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-8">
             企業が成長するために、
             <br />
             テクノロジーをもっと身近に。

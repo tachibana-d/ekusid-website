@@ -35,7 +35,7 @@ export default function Services() {
             </div>
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
-            <h2 className="text-4xl lg:text-5xl font-bold text-navy leading-tight tracking-tight mt-2">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-tight tracking-tight mt-2">
               不動産会社の業務に、Code Xを組み込む。
             </h2>
           </AnimatedSection>
@@ -47,7 +47,7 @@ export default function Services() {
             return (
               <AnimatedHoverCard
                 key={service.title}
-                className="group bg-white rounded-card p-8 lg:p-10 border border-border-base hover:border-emerald hover:shadow-card-hover transition-all duration-300 cursor-pointer"
+                className="group bg-white rounded-card p-6 sm:p-8 lg:p-10 border border-border-base hover:border-emerald hover:shadow-card-hover transition-all duration-300 cursor-pointer"
               >
                 <div className="flex items-start justify-between mb-6">
                   <div className="w-12 h-12 rounded-xl bg-navy/5 flex items-center justify-center group-hover:bg-emerald/10 transition-colors duration-300">
