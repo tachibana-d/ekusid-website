@@ -23,6 +23,29 @@ const freeConsultPoints = [
   "契約・営業一切なし、完全無料",
 ];
 
+const faqs = [
+  {
+    question: "ITに詳しくなくても相談できますか？",
+    answer: "はい。専門用語を前提にせず、現在の業務の流れやお困りごとをお聞きしながら、必要な改善方法を一緒に整理します。",
+  },
+  {
+    question: "どのような不動産会社が対象ですか？",
+    answer: "規模や業態を問わず、業務効率化や集客、問い合わせ対応に課題を感じている不動産会社が対象です。まずは現状をお聞かせください。",
+  },
+  {
+    question: "契約書や重要事項説明書をAIが自動作成しますか？",
+    answer: "AIによる完全自動作成ではありません。情報整理・転記・下書き作成を補助し、最終的な確認と判断は必ず人が行う前提で支援します。",
+  },
+  {
+    question: "最初にどの業務から改善できますか？",
+    answer: "問い合わせ返信、物件提案、初期費用概算、資料作成など、頻度が高く効果を確認しやすい業務から始めることができます。",
+  },
+  {
+    question: "相談だけでも大丈夫ですか？",
+    answer: "もちろんです。課題がまだ明確でない段階でも構いません。現状を整理し、必要な取り組みや進め方の目安をお伝えします。",
+  },
+];
+
 export default function ContactPage() {
   return (
     <>
@@ -106,6 +129,39 @@ export default function ContactPage() {
                 メールアプリで申し込む
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
               </a>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 sm:py-20 bg-bg-light">
+        <div className="container-base max-w-2xl">
+          <AnimatedSection>
+            <div className="text-center mb-10">
+              <SectionLabel>FAQ</SectionLabel>
+              <h2 className="text-3xl sm:text-4xl font-bold text-navy leading-tight tracking-tight mt-2">
+                よくあるご質問
+              </h2>
+              <p className="text-text-gray text-sm leading-relaxed mt-4">
+                ご相談前に気になる点をご確認いただけます。
+              </p>
+            </div>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.1}>
+            <div className="space-y-3">
+              {faqs.map((faq) => (
+                <details key={faq.question} className="group bg-white rounded-card border border-border-base">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-medium text-navy [&::-webkit-details-marker]:hidden">
+                    <span>{faq.question}</span>
+                    <span className="text-emerald text-xl leading-none transition-transform duration-200 group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="border-t border-border-base px-5 py-4 text-sm leading-relaxed text-text-gray">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
             </div>
           </AnimatedSection>
         </div>

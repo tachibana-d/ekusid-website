@@ -48,12 +48,15 @@ export default function ContactForm() {
             <div className="w-6 h-6 rounded-full bg-emerald" />
           </div>
           <h2 className="text-2xl font-bold text-navy mb-3">
-            お問い合わせありがとうございます。
+            ご相談を受け付けました。
           </h2>
           <p className="text-text-gray leading-relaxed">
-            2営業日以内にご連絡いたします。
+            内容を確認のうえ、通常2営業日以内にご返信いたします。
             <br />
-            しばらくお待ちください。
+            返信が届かない場合は、迷惑メールフォルダもご確認ください。
+          </p>
+          <p className="mt-5 text-xs leading-relaxed text-text-gray">
+            お急ぎの場合は、<a href="mailto:tachibana_d@ekusid.com" className="text-navy underline hover:text-emerald transition-colors">tachibana_d@ekusid.com</a> までご連絡ください。
           </p>
         </div>
       </AnimatedSection>
