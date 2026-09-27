@@ -108,13 +108,13 @@ export default function AboutPage() {
             {/* Profile header */}
             <AnimatedSection delay={0.1}>
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 mb-10 sm:mb-12 p-6 sm:p-10 bg-bg-light rounded-card border border-border-base">
-                <div className="shrink-0 w-32 h-48 overflow-hidden rounded-card bg-white border border-border-base">
+                <div className="shrink-0 w-32 h-32 overflow-hidden rounded-full bg-white border border-border-base">
                   <Image
                     src="/representative-profile.jpg"
                     alt="代表取締役 橘大輔"
                     width={2432}
                     height={3648}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <div className="text-center sm:text-left">
