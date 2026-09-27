@@ -155,7 +155,7 @@ export default function ServicesPage() {
             支援範囲・費用は課題に合わせて個別にお見積もりします。システム利用料・広告費・制作費・外部委託費等は別途。税の取り扱いはお見積書で明示します。
             個別プロジェクトやオンライン・対面の社員研修にも対応。専門実装は提携IT企業・外部パートナーと連携します。
           </p>
-          <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-navy text-white text-sm font-medium rounded-btn hover:bg-navy-light transition-all duration-300 hover:-translate-y-0.5 group">
+          <Link href="/contact" className="mt-5 inline-flex items-center gap-2 px-6 py-3 bg-navy text-white text-sm font-medium rounded-btn hover:bg-navy-light transition-all duration-300 hover:-translate-y-0.5 group">
             支援プランを相談する
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
           </Link>
