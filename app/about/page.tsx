@@ -114,7 +114,7 @@ export default function AboutPage() {
                     alt="代表取締役 橘大輔"
                     width={2432}
                     height={3648}
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-[center_25%]"
                   />
                 </div>
                 <div className="text-center sm:text-left">
