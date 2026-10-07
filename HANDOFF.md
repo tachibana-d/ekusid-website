@@ -72,7 +72,7 @@ Code Xの使い方を教えるだけではなく、業務診断、導入設計�
 
 `.codex-build/`、`output/`、`tmp/`は`.gitignore`で除外されています。上記の未追跡ファイルは削除せず、旧版・中間素材として保留しています。
 
-今回の6つのcommitはローカルGitに保存済みですが、upstream未設定で、GitHubへpushされていません。
+移行準備で作成したcommit群はローカルGitに保存済みですが、upstream未設定で、GitHubへpushされていません。
 
 ## 5. 未完了タスク
 
@@ -132,10 +132,11 @@ Google Slidesの変更履歴、複製、バックアップを重視し、修正�
 
 既存remoteは削除・変更・上書きしません。
 
-事業計画書関連の初回バックアップコミットはf426681です。今回の6つのcommitはローカルで作成済みですが、まだGitHubへ保存されていません。
+事業計画書関連の初回バックアップコミットはf426681です。移行準備で作成したcommit群はローカルで作成済みですが、まだGitHubへ保存されていません。
 
 ### 直近の重要コミット
 
+- e553e46: docs: refresh handoff after local commits
 - c0b6d1d: docs: align Claude Code and Codex handoff state
 - 0229009: docs: update business plan and company profile assets
 - 0b0a8b1: feat: update SUUMO response AI demo
@@ -266,4 +267,4 @@ Google Slidesの変更履歴、複製、バックアップを重視し、修正�
 8. 用途別remoteへは、必要なcommitだけを分離してpushする
 9. GitHub上でcommit、branch、ファイル一覧を確認する
 
-この時点では6つのcommitがローカルに存在し、pushは未実施です。
+この時点では移行準備のcommit群がローカルに存在し、pushは未実施です。
