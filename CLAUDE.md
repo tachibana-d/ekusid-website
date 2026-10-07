@@ -10,7 +10,7 @@
 - 代表取締役: 橘 大輔
 - 事業: 不動産会社向け Code X 導入・活用コンサルティング
 
-「合同会社Ekusid」は過去の案・古い情報です。現在の会社情報として採用・再出力しないでください。AGENTS.md、DESIGN_SPEC.md等に残る古い表記は、ユーザー確認なしに一括修正せず、必要な修正箇所を先に報告してください。
+「合同会社Ekusid」は過去の案・古い情報です。現在の会社情報として採用・再出力しないでください。過去の設計資料や会話記録に旧表記がある場合も、現在情報と混同せず、必要に応じてユーザー確認のうえ修正してください。
 
 作業開始時には必ずHANDOFF.mdを読み、記載された2026年10月7日時点の状態を実際のGit状態と照合してください。
 
@@ -63,7 +63,7 @@ APIキー、アクセストークン、パスワード、秘密鍵、サービ�
 - OPENAI_MODEL
 - RESEND_API_KEY
 
-値そのものは回答・ログ・commitに含めないでください。.envは現在明示的にignoreされていません。.env.local等のlocal環境ファイルもcommitしないでください。
+値そのものは回答・ログ・commitに含めないでください。.env、.env.local等のlocal環境ファイルはcommitしないでください。
 
 ## 6. 技術ルール
 
@@ -137,9 +137,9 @@ Google SlidesはChromeの別タブではなく、利用可能なin-app browser�
 - data/: SUUMO抽出データ
 - scripts/: 創業計画書PDF、PPTX、会社概要素材の生成
 - output/: 生成済みPDF、PPTX、デモ素材
-- DESIGN_SPEC.md: 旧設計書。古い会社形態を含むため最新情報と照合する
-- AGENTS.md: 既存ルール。古い会社形態を含む
-- HANDOFF.md: CodexからClaude Codeへ移行する2026年10月7日時点の状態記録
+- DESIGN_SPEC.md: 現行デザイン・会社情報の設計資料
+- AGENTS.md: Codexを含む開発ルール
+- HANDOFF.md: Claude CodeとCodexへ共有する2026年10月7日時点の状態記録
 
 ## 11. 完了基準
 

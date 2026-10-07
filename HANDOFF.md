@@ -1,7 +1,9 @@
 # Ekusid プロジェクト引き継ぎ書
 
 作成日: 2026-10-07
-目的: CodexからClaude Codeへ移行するための状態記録
+目的: Claude Codeをメイン、Codexをサブの開発・レビュー環境として併用するための状態記録
+
+更新基準日: 2026-10-07
 
 ## 1. 正式な会社情報
 
@@ -11,7 +13,7 @@
 - 設立登記予定日: 2026年10月23日
 - 事業: 不動産会社向け Code X 導入・活用コンサルティング
 
-「合同会社Ekusid」は過去の案・古い情報であり、現在の正式情報ではありません。AGENTS.md、DESIGN_SPEC.md等に残る表記は未修正で、後日安全に確認・修正する対象です。
+「合同会社Ekusid」は過去の案・古い情報であり、現在の正式情報ではありません。CLAUDE.mdとHANDOFF.mdでは、この旧表記を過去情報として説明するためにのみ使用します。
 
 ## 2. プロジェクトの目的
 
@@ -55,55 +57,36 @@ Code Xの使い方を教えるだけではなく、業務診断、導入設計�
 
 ## 4. 現在作業中の内容
 
-現在の作業ツリーには、次の既存変更が残っています。作成時点ではいずれも未commitです。
-
-変更済み:
-
-- CLAUDE.md
-- app/about/page.tsx
-- app/layout.tsx
-- app/suumo/page.tsx
-- cashflow-slide.svg
-- components/suumo-response/SuumoResponseDemo.tsx
-- components/suumo/SuumoTestPanel.tsx
+現在の作業ツリーには、今回の5つのcommitに含めなかった未追跡ファイルだけが残っています。
 
 未追跡:
 
-- HANDOFF.md
-- .codex-build/
 - app/api/suumo-response-before/
 - app/suumo-response-before/
 - cashflow-slide-current.svg
-- components/layout/SiteChrome.tsx
 - components/suumo-response-before/
-- data/
 - lib/suumo-response-before/
-- output/
 - public/ekusid-qr.png
 - public/ekusid-qr.svg
-- scripts/create_company_profile.html
-- scripts/create_company_profile_pdf.py
-- scripts/qr-ekusid.png
-- tmp/
-- 会社HP_QRコード.png
 - 会社HP_QRコード.svg
 
-上記はGitHubへ保存済みとは限りません。特に今回のCLAUDE.md、HANDOFF.md、未commitの変更、未追跡ファイルは、現在のGitHubバックアップに含まれていません。
+`.codex-build/`、`output/`、`tmp/`は`.gitignore`で除外されています。上記の未追跡ファイルは削除せず、旧版・中間素材として保留しています。
+
+今回の5つのcommitはローカルGitに保存済みですが、upstream未設定で、GitHubへpushされていません。
 
 ## 5. 未完了タスク
 
-- 未コミット変更をWebサイト、SUUMO、事業計画書素材、生成物に分類する。
-- 秘密情報を確認してからcommit対象を決める。
-- npm run lintを実行する。
-- npm run buildを実行する。
+- 未追跡の旧版SUUMOコード、資金繰り別案、QR素材の保管方針を決める。
+- npm run lintは実行済みで成功。npm run buildはGoogle Fonts取得失敗のため未完了。
 - SiteChrome導入後の全ページ、レスポンシブ、Header/Footer、問い合わせ導線を確認する。
 - SUUMOデモの新旧ページ、APIルート、3物件表示、画像API、確認モーダルを確認する。
 - SUUMO旧版コード、旧版データ、output、tmp、.codex-buildの整理方針を決める。
 - 生成物をGit管理するか、再生成用ソースだけを管理するか決める。
-- 株式会社 / 合同会社の古い表記を、安全な範囲で確認・修正する。
+- Claude Code用と会社用Codex用の共同運用手順を確定する。
 - 最新Google Slidesと旧デッキの版を整理する。
 - 市場規模ページの国土交通省資料について、正式URL・該当ページ・面談用説明を整理する。
-- 現行サイト、事業計画書、創業計画書PDFの会社情報を突合する。
+- 現行サイト、事業計画書、創業計画書PDFの会社情報を継続的に突合する。
+- originへプロジェクト全体を保存するbranchと、用途別backup remoteへ保存する範囲をユーザー確認後に決める。
 
 自動testスクリプトはありません。主な検証手段はlint、build、目視確認です。
 
@@ -137,7 +120,7 @@ Google Slidesの変更履歴、複製、バックアップを重視し、修正�
 
 - repository: /Users/tachibanadaisuke/works/ekusid
 - current branch: codex/profile-photo-pure-white
-- HEAD: ce7cc14 fix: restore page flow and space support CTA
+- HEAD: 0229009 docs: update business plan and company profile assets
 - upstream: 設定されていない
 
 ### Remote
@@ -149,10 +132,16 @@ Google Slidesの変更履歴、複製、バックアップを重視し、修正�
 
 既存remoteは削除・変更・上書きしません。
 
-事業計画書関連の初回バックアップコミットはf426681です。ただし、現在の未commit変更、未追跡ファイル、今回作成したCLAUDE.mdとHANDOFF.mdがGitHubへ保存されたことを意味しません。
+事業計画書関連の初回バックアップコミットはf426681です。今回の5つのcommitはローカルで作成済みですが、まだGitHubへ保存されていません。
 
 ### 直近の重要コミット
 
+- 0229009: docs: update business plan and company profile assets
+- 0b0a8b1: feat: update SUUMO response AI demo
+- ec1f74a: feat: update SUUMO listing preparation demo
+- 155bd0c: feat: update corporate site layout and company profile
+- b570690: docs: update company legal name to 株式会社Ekusid
+- ec6cb23: docs: prepare project handoff for Claude Code
 - ce7cc14: fix: restore page flow and space support CTA
 - 44cc5fb: style: add spacing above support plan CTA
 - 5f4fd5d: style: use pure white portrait background
@@ -180,8 +169,7 @@ Google Slidesの変更履歴、複製、バックアップを重視し、修正�
 
 .gitignoreの状態:
 
-- .env.local、.env*.localはignore対象
-- .envは現在明示的にignoreされていない
+- .env、.env.local、.env*.localはignore対象
 - *.pemはignore対象
 - .vercelはignore対象
 
@@ -234,8 +222,8 @@ Google Slidesの変更履歴、複製、バックアップを重視し、修正�
 - revenue-chart-corrected.svg: 売上グラフ修正版
 - revenue-chart-updated.svg / .png: 売上グラフ更新版
 - 会社HP_QRコード.svg / .png: 会社HP用QR素材
-- DESIGN_SPEC.md: 旧設計書
-- AGENTS.md: 既存指示ファイル
+- DESIGN_SPEC.md: 現行デザイン・会社情報の設計資料
+- AGENTS.md: Codexを含む開発ルール
 - CLAUDE.md: Claude Code恒常ルール
 - HANDOFF.md: この移行時点の状態記録
 
@@ -254,20 +242,27 @@ Google Slidesの変更履歴、複製、バックアップを重視し、修正�
 - 既存変更や未追跡ファイルをユーザー確認なしに削除しない。
 - 完成PDFより、再生成・再編集に必要なソースと素材を優先してバックアップする。
 
-## 12. 次に行うGit操作
+## 12. Claude Code・Codex共同運用
+
+- Claude Codeを実装の主体、Codexをレビュー・検証の補助として扱う。
+- 同じbranch・同じファイルを同時に編集しない。
+- 作業開始時に担当環境、対象ファイル、目的、完了条件を記録する。
+- 作業中は他環境で同じファイルを変更せず、完了後にcommit hashと検証結果を共有する。
+- 別環境が作業を引き継ぐ際は、まず`git status --short --branch`、`git log --oneline -10`、`git diff`、`git remote -v`を確認する。
+- Google Slidesはin-app browserの最新版デッキを基準にし、変更履歴・複製・バックアップを維持する。
+
+## 13. 次に行うGit操作
 
 移行前に次の順で確認してください。
 
 1. git status --short --branch
-2. git diff
-3. git diff --check
-4. 秘密情報スキャン
-5. Webサイト、SUUMO、事業計画書素材、生成物を分類
-6. 不要な一時ファイルを削除する場合はユーザー確認を取る
-7. 明示的なファイル指定でstage
-8. git diff --cached --name-only
-9. git diff --cached --check
-10. ユーザー確認後にcommit
-11. ユーザーが指定した場合のみbusiness-plan-backup等へpush
+2. git log --oneline -10
+3. git diff
+4. git diff --check
+5. 秘密情報スキャン
+6. 未追跡の旧版素材を削除せず、保留または別管理にする
+7. ユーザー確認後、originへ専用branchとしてpushする
+8. 用途別remoteへは、必要なcommitだけを分離してpushする
+9. GitHub上でcommit、branch、ファイル一覧を確認する
 
-この時点ではcommit・pushは未実施です。
+この時点では5つのcommitがローカルに存在し、pushは未実施です。

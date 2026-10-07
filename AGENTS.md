@@ -9,6 +9,16 @@
 
 株式会社Ekusid（代表: 橘 大輔）のコーポレートサイト。Next.js 14 App Router + TypeScript + Tailwind CSS で構築。Vercel にデプロイ済み。
 
+## 開発環境の役割分担
+
+- Claude Codeをメインの開発・実装環境とする。
+- Codexをサブの開発・レビュー・検証環境とする。
+- 会社用ChatGPTアカウントのCodexへ移行するまでは、現在のCodex作業状態をHANDOFF.mdで共有する。
+- Claude CodeとCodexで同じファイルを同時編集しない。作業開始前にbranch、status、diff、remoteを確認し、作業担当と対象範囲を明示する。
+- 作業完了時は、変更ファイル、commit、未完了事項、検証結果をHANDOFF.mdまたは作業メッセージへ記録する。
+
+作業開始時は、CLAUDE.mdとHANDOFF.mdも確認してください。会社情報、事業方針、Google Slidesの最新版、未追跡ファイルの扱いは、これらの資料と実際のGit状態を照合して判断します。
+
 ## コマンド
 
 ```bash
