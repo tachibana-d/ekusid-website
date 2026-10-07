@@ -7,7 +7,7 @@
 | 設計・方針検討・構成考案・レビュー | `Codex-opus-5` |
 | コーディング・ファイル編集・細かい実装作業 | `Codex-sonnet-4-6` |
 
-合同会社Ekusid（代表: 橘 大輔）のコーポレートサイト。Next.js 14 App Router + TypeScript + Tailwind CSS で構築。Vercel にデプロイ済み。
+株式会社Ekusid（代表: 橘 大輔）のコーポレートサイト。Next.js 14 App Router + TypeScript + Tailwind CSS で構築。Vercel にデプロイ済み。
 
 ## コマンド
 
