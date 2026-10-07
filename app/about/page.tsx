@@ -22,8 +22,8 @@ const companyInfo = [
   { label: "社名", value: "株式会社Ekusid（エクシード）" },
   { label: "代表取締役", value: "橘 大輔（Daisuke Tachibana）" },
   { label: "事業内容", value: "不動産会社向けCode X導入・活用コンサルティング" },
-  { label: "所在地", value: "神奈川県横浜市中区" },
-  { label: "設立", value: "2025年10月23日" },
+  { label: "所在地", value: "神奈川県横浜市中区日本大通7　合人社横浜日本大通7ビル4階　YBP内" },
+  { label: "設立", value: "2026年10月23日" },
   { label: "資本金", value: "100万円" },
   { label: "対応エリア", value: "東京都・神奈川県を中心とした首都圏" },
   { label: "URL", value: "ekusid.com" },
@@ -45,9 +45,9 @@ const values = [
 ];
 
 const licenses = [
-  { name: "宅地建物取引士", abbr: "宅建士" },
-  { name: "賃貸不動産経営管理士", abbr: "賃管士" },
-  { name: "２級ファイナンシャルプランニング技能士", abbr: "2級FP技能士" },
+  "宅地建物取引士",
+  "賃貸不動産経営管理士",
+  "２級ファイナンシャルプランニング技能士",
 ];
 
 const career = [
@@ -125,13 +125,13 @@ export default function AboutPage() {
                   <p className="text-text-gray text-sm mb-5">Daisuke Tachibana — 代表取締役 / 株式会社Ekusid</p>
                   {/* License badges */}
                   <div className="flex flex-wrap justify-center sm:justify-start gap-2">
-                    {licenses.map((l) => (
+                    {licenses.map((license) => (
                       <span
-                        key={l.name}
-                        title={l.name}
+                        key={license}
+                        title={license}
                         className="text-[11px] font-medium text-navy bg-navy/8 border border-navy/15 px-3 py-1 rounded-full"
                       >
-                        {l.abbr}
+                        {license}
                       </span>
                     ))}
                   </div>
