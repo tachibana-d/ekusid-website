@@ -57,13 +57,6 @@ const services = [
   },
 ];
 
-const plans = [
-  { title: "Code X Advisory", price: "月額15万円〜", body: "月1回の定例、業務課題の整理、Code X活用相談・改善提案。まず小さく始めたい企業向け。" },
-  { title: "Code X Consulting", price: "月額25万円〜", body: "業務分析、活用設計、ツール選定、研修・運用定着まで。改善を具体的に進めたい企業向け。" },
-  { title: "Code X Growth", price: "月額35万円〜", body: "業務効率化に加え、SNS・サイト・広告による集客と問い合わせ後の対応改善を支援。" },
-  { title: "Code X Partner", price: "月額50万円〜", body: "集客から契約までの業務を横断し、複数施策の管理、導入、社員教育、継続改善に伴走します。" },
-];
-
 export default function ServicesPage() {
   return (
     <>
@@ -137,28 +130,31 @@ export default function ServicesPage() {
       <section className="section-padding bg-bg-light">
         <div className="container-base">
           <AnimatedSection>
-            <SectionLabel>Support Plans</SectionLabel>
-            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">月額顧問プラン</h2>
+            <SectionLabel>Company PR</SectionLabel>
+            <h2 className="text-3xl font-bold text-navy mt-2 mb-8">会社PR動画</h2>
           </AnimatedSection>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {plans.map((plan, i) => (
-              <AnimatedSection key={plan.title} delay={i * 0.1}>
-                <div className="bg-white rounded-card p-6 sm:p-8 h-full border border-border-base">
-                  <h3 className="text-navy font-bold text-lg mb-3">{plan.title}</h3>
-                  <p className="text-emerald font-medium text-base mb-4">{plan.price}</p>
-                  <p className="text-text-gray text-sm leading-relaxed">{plan.body}</p>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-          <p className="text-text-gray text-sm leading-relaxed mt-6">
-            支援範囲・費用は課題に合わせて個別にお見積もりします。システム利用料・広告費・制作費・外部委託費等は別途。税の取り扱いはお見積書で明示します。
-            個別プロジェクトやオンライン・対面の社員研修にも対応。専門実装は提携IT企業・外部パートナーと連携します。
-          </p>
-          <Link href="/contact" className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-navy text-white text-sm font-medium rounded-btn hover:bg-navy-light transition-all duration-300 hover:-translate-y-0.5 group">
-            支援プランを相談する
-            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
+          <AnimatedSection delay={0.1}>
+            <div className="overflow-hidden rounded-card border border-border-base bg-black shadow-card">
+              <video
+                className="aspect-video w-full"
+                controls
+                playsInline
+                preload="metadata"
+                aria-label="株式会社Ekusid 会社PR動画"
+              >
+                <source src="/videos/ekusid-pr.mp4" type="video/mp4" />
+                お使いのブラウザは動画再生に対応していません。
+              </video>
+            </div>
+            <div className="mt-8 md:mt-10 max-w-3xl">
+              <p className="text-lg md:text-xl font-bold text-navy leading-relaxed">
+                不動産の現場に、本来の仕事に向き合える時間を。
+              </p>
+              <p className="mt-3 text-sm md:text-base text-text-gray leading-7 md:leading-8">
+                この動画では、物件情報の整理や反響対応、契約書類の作成補助から、SNS・Web広告による集客まで、Ekusidが支援する領域を約30秒で紹介しています。Codex・AIを実務に組み込み、集客から契約までの流れを整える取り組みをご覧ください。
+              </p>
+            </div>
+          </AnimatedSection>
         </div>
       </section>
     </>
