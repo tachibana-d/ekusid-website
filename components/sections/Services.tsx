@@ -9,10 +9,10 @@ const services = [
   {
     icon: BarChart3,
     title: "業務効率化・コスト削減支援",
-    lead: "不動産の現場にCode X・AIを組み込み、定型業務の効率化から研修・運用定着まで伴走します。",
+    lead: "不動産の現場にCodex・AIを組み込み、定型業務の効率化から研修・運用定着まで伴走します。",
     items: ["問い合わせ対応・物件提案", "資料・初期費用概算", "契約書類の作成補助", "研修・運用定着"],
     href: "/services/dx-consulting",
-    accent: "Code X導入・活用",
+    accent: "Codex導入・活用",
   },
   {
     icon: Globe,
@@ -36,7 +36,7 @@ export default function Services() {
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy leading-tight tracking-tight mt-2">
-              不動産会社の業務に、Code Xを組み込む。
+              不動産会社の業務に、Codexを組み込む。
             </h2>
           </AnimatedSection>
         </div>

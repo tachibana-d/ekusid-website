@@ -49,7 +49,7 @@ export default function Message() {
           <p className="text-white/60 text-base lg:text-lg leading-relaxed max-w-2xl mx-auto">
             私たちは、お客様とともに未来を創るパートナーであり続けます。
             <br className="hidden lg:block" />
-            不動産業界の知見とCode X・AIを融合し、
+            不動産業界の知見とCodex・AIを融合し、
             <br className="hidden lg:block" />
             集客から契約までの業務を、成果へつなげ続けます。
           </p>

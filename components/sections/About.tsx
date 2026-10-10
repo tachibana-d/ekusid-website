@@ -7,7 +7,7 @@ import { AnimatedSection, AnimatedGroup, fadeUp } from "@/components/ui/Animated
 import { motion } from "framer-motion";
 
 const pillars = [
-  { label: "Code X導入", sub: "業務に組み込む設計" },
+  { label: "Codex導入", sub: "業務に組み込む設計" },
   { label: "業務効率化", sub: "集客から契約まで" },
   { label: "集客支援", sub: "問い合わせ後も改善" },
 ];
@@ -33,12 +33,12 @@ export default function About() {
 
             <AnimatedSection delay={0.2}>
               <p className="text-text-gray text-base leading-[1.9] mb-4">
-                Ekusidは、不動産会社向けCode X導入・活用コンサルティングを行う会社です。
+                Ekusidは、不動産会社向けCodex導入・活用コンサルティングを行う会社です。
                 現場の業務を理解し、業務効率化と集客・マーケティングを一つの流れで支援します。
               </p>
               <p className="text-text-gray text-base leading-[1.9] mb-8">
                 ツールを入れることがゴールではありません。
-                集客、問い合わせ、物件提案、契約までの業務にCode X・AIを組み込み、課題整理から実行、社員研修、現場への定着まで伴走。
+                集客、問い合わせ、物件提案、契約までの業務にCodex・AIを組み込み、課題整理から実行、社員研修、現場への定着まで伴走。
                 専門的な実装は提携IT企業・外部パートナーと連携して進めます。
               </p>
             </AnimatedSection>

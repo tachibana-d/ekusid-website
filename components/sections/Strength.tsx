@@ -14,7 +14,7 @@ const strengths = [
   {
     number: "02",
     icon: Layers,
-    title: "Code Xを業務に\n組み込む",
+    title: "Codexを業務に\n組み込む",
     body: "使い方を教えるだけでなく、各社の業務に合わせて設計。専門実装は提携IT企業・外部パートナーと連携します。",
   },
   {
