@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    // Articles are served at /<slug>; send old /blog/<slug> links there.
+    return [{ source: "/blog/:slug", destination: "/:slug", permanent: false }];
+  },
   async rewrites() {
     // Keep legacy OGP URLs working and serve the current 1200x630 Codex OGP image from them.
     const legacyOgImages = [

@@ -140,7 +140,7 @@ export default function BlogPage({ searchParams }: { searchParams: { category?: 
             {filteredPosts.map((post) => (
               <div key={post.slug}>
                 <Link
-                  href={`/blog/${post.slug}`}
+                  href={`/${post.slug}`}
                   className="group flex flex-col bg-white rounded-card border border-border-base hover:border-emerald hover:shadow-card-hover transition-all duration-300 overflow-hidden h-full"
                 >
                   <BlogArticleImage slug={post.slug} />

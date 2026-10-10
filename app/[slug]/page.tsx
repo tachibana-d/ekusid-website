@@ -15,9 +15,20 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const post = getPostBySlug(params.slug);
   if (!post) return { title: "記事が見つかりません" };
+  const url = `https://ekusid.com/${post.slug}`;
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      locale: "ja_JP",
+      siteName: "株式会社Ekusid",
+      title: `${post.title} | Ekusid`,
+      description: post.excerpt,
+      url,
+      images: [{ url: "/ogp-ekusid-v2-1200x630.png", width: 1200, height: 630, alt: "株式会社Ekusid" }],
+    },
   };
 }
 
@@ -131,7 +142,7 @@ export default function BlogPostPage({ params }: Props) {
                 {related.map((p) => (
                   <Link
                     key={p.slug}
-                    href={`/blog/${p.slug}`}
+                    href={`/${p.slug}`}
                     className="group bg-white rounded-card p-6 border border-border-base hover:border-emerald hover:shadow-card-hover transition-all duration-300"
                   >
                     <span
