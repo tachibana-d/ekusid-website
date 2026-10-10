@@ -7,12 +7,15 @@ import { AnimatedSection } from "@/components/ui/AnimatedSection";
 export const metadata: Metadata = {
   title: "サービス",
   description:
-    "不動産会社向けCode X導入・活用コンサルティング。業務効率化・コスト削減と集客・マーケティングを、導入から運用定着まで伴走します。",
+    "不動産会社向けCodex導入・活用コンサルティング。業務効率化・コスト削減と集客・マーケティングを、導入から運用定着まで伴走します。",
   openGraph: {
     title: "サービス | Ekusid",
-    description: "不動産会社向けCode X導入・活用コンサルティング。業務効率化・コスト削減と集客・マーケティングを、導入から運用定着まで伴走します。",
-    url: "https://ekusid.co.jp/services",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
+    description: "不動産会社向けCodex導入・活用コンサルティング。業務効率化・コスト削減と集客・マーケティングを、導入から運用定着まで伴走します。",
+    url: "https://ekusid.com/services",
+    images: [{ url: "/ogp-ekusid-v2-1200x630.png", width: 1200, height: 630, alt: "株式会社Ekusid" }],
+    type: "website",
+    locale: "ja_JP",
+    siteName: "株式会社Ekusid",
   },
 };
 
@@ -21,11 +24,11 @@ const services = [
     icon: BarChart3,
     number: "01",
     title: "業務効率化・コスト削減支援",
-    lead: "日々の業務にCode X・AIを組み込み、現場の時間を取り戻す。",
+    lead: "日々の業務にCodex・AIを組み込み、現場の時間を取り戻す。",
     body: "問い合わせ返信、物件提案、初期費用概算、資料作成、情報抽出、契約書類の作成補助などを支援。最終確認は人が行う前提で、研修から実運用まで伴走します。",
     items: [
       "業務フロー可視化",
-      "Code X活用設計",
+      "Codex活用設計",
       "定型作業の自動化",
       "物件・顧客情報整理",
       "資料・文章作成",
@@ -75,7 +78,7 @@ export default function ServicesPage() {
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
             <p className="text-text-gray text-lg leading-relaxed mt-6 max-w-xl">
-              不動産会社向けCode X導入・活用コンサルティングとして、
+              不動産会社向けCodex導入・活用コンサルティングとして、
               業務効率化と集客・マーケティングを一気通貫で支援します。
             </p>
           </AnimatedSection>

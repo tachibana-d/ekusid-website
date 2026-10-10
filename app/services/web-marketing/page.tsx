@@ -8,12 +8,15 @@ import { AnimatedSection, AnimatedGroup, AnimatedItem } from "@/components/ui/An
 export const metadata: Metadata = {
   title: "集客・マーケティング支援",
   description:
-    "Code X導入・活用コンサルティングの集客領域として、SNS・Webサイト・広告から問い合わせ後の顧客対応まで支援します。",
+    "Codex導入・活用コンサルティングの集客領域として、SNS・Webサイト・広告から問い合わせ後の顧客対応まで支援します。",
   openGraph: {
     title: "集客・マーケティング支援 | Ekusid",
-    description: "Code X導入・活用コンサルティングの集客領域として、SNS・Webサイト・広告から問い合わせ後の顧客対応まで支援します。",
-    url: "https://ekusid.co.jp/services/web-marketing",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
+    description: "Codex導入・活用コンサルティングの集客領域として、SNS・Webサイト・広告から問い合わせ後の顧客対応まで支援します。",
+    url: "https://ekusid.com/services/web-marketing",
+    images: [{ url: "/ogp-ekusid-v2-1200x630.png", width: 1200, height: 630, alt: "株式会社Ekusid" }],
+    type: "website",
+    locale: "ja_JP",
+    siteName: "株式会社Ekusid",
   },
 };
 
@@ -85,7 +88,7 @@ export default function WebMarketingPage() {
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
             <p className="text-white/80 text-lg leading-relaxed mt-6 max-w-xl">
-              Code X導入・活用支援の集客領域として、広告・SNS・サイトから問い合わせ後の顧客対応まで一気通貫で整えます。
+              Codex導入・活用支援の集客領域として、広告・SNS・サイトから問い合わせ後の顧客対応まで一気通貫で整えます。
             </p>
           </AnimatedSection>
         </div>
@@ -177,7 +180,7 @@ export default function WebMarketingPage() {
       <section className="section-padding bg-navy text-white">
         <div className="container-base">
           <AnimatedSection>
-            <SectionLabel>Code X Growth Support</SectionLabel>
+            <SectionLabel>Codex Growth Support</SectionLabel>
             <h2 className="text-3xl font-bold text-white mt-2 mb-4">
               集客と顧客対応を、業務改善につなげる。
             </h2>

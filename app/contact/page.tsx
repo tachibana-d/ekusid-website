@@ -7,12 +7,15 @@ import { Clock, CheckCircle2, ArrowRight, Mail } from "lucide-react";
 export const metadata: Metadata = {
   title: "お問い合わせ",
   description:
-    "株式会社EkusidへのCode X導入・活用コンサルティング、業務効率化、集客・マーケティングに関するお問い合わせはこちら。まずは30分の無料相談から。",
+    "株式会社EkusidへのCodex導入・活用コンサルティング、業務効率化、集客・マーケティングに関するお問い合わせはこちら。まずは30分の無料相談から。",
   openGraph: {
     title: "お問い合わせ | Ekusid",
-    description: "株式会社EkusidへのCode X導入・活用コンサルティング、業務効率化、集客・マーケティングに関するお問い合わせはこちら。まずは30分の無料相談から。",
-    url: "https://ekusid.co.jp/contact",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
+    description: "株式会社EkusidへのCodex導入・活用コンサルティング、業務効率化、集客・マーケティングに関するお問い合わせはこちら。まずは30分の無料相談から。",
+    url: "https://ekusid.com/contact",
+    images: [{ url: "/ogp-ekusid-v2-1200x630.png", width: 1200, height: 630, alt: "株式会社Ekusid" }],
+    type: "website",
+    locale: "ja_JP",
+    siteName: "株式会社Ekusid",
   },
 };
 

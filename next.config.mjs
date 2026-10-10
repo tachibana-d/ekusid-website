@@ -1,4 +1,25 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  async rewrites() {
+    // Keep legacy OGP URLs working and serve the current 1200x630 Codex OGP image from them.
+    const legacyOgImages = [
+      "/ogp-ekusid.png",
+      "/ogp-ekusid-code-x.png",
+      "/opengraph-image",
+      "/about/opengraph-image",
+      "/contact/opengraph-image",
+      "/services/opengraph-image",
+      "/services/dx-consulting/opengraph-image",
+      "/services/web-marketing/opengraph-image",
+    ];
+
+    return {
+      beforeFiles: legacyOgImages.map((source) => ({
+        source,
+        destination: "/ogp-ekusid-v2-1200x630.png",
+      })),
+    };
+  },
+};
 
 export default nextConfig;
