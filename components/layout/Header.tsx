@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -47,15 +48,15 @@ export default function Header() {
     >
       <div className="container-base flex items-center justify-between h-16 lg:h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <span
-            className={`font-bold text-xl tracking-tight transition-colors duration-300 ${
-              isTransparent ? "text-white" : "text-navy"
-            }`}
-          >
-            Ekusid
-          </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald group-hover:scale-150 transition-transform" />
+        <Link href="/" className="flex items-center gap-2 group" aria-label="Ekusid ホーム">
+          <Image
+            src="/ekusid-logo-mark.jpeg"
+            alt=""
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 -translate-y-px rounded-lg object-contain object-center"
+          />
         </Link>
 
         {/* Desktop Nav */}
