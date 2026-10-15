@@ -1,0 +1,289 @@
+# 本番デプロイ手順書（Ekusid HP）
+
+作成日: 2026-10-15
+対象: https://ekusid.com（Vercelプロジェクト `ekusid`）
+
+この手順書は、本番の確認・保全・デプロイ・ロールバックを安全に行うための手順です。
+**本番に影響する操作は、毎回ユーザーの明示承認を得てから実行します。承認なしに、デプロイもロールバックもしません。**
+
+## 0. この手順書の読み方（検証状況の凡例）
+
+| 記号 | 意味 |
+|---|---|
+| ✅ | 2026-10-10〜10-15に、このプロジェクトで実際に実行して確認した |
+| ⚠️ **要検証** | まだ実行していない、または確認が不十分。**確定した手順として使わない**（実行前に、ユーザーへ内容を示して承認を得る） |
+
+特に、次の事項は「要検証」です。
+
+- 環境変数（`VERCEL_ORG_ID`・`VERCEL_PROJECT_ID`）による対象指定（`.vercel` を置かない方式）
+- `git archive` で作ったディレクトリからのデプロイ（ビルドと起動は確認済み。デプロイは未実施）
+- `vercel rollback` コマンドとダッシュボードの操作（未実行）
+- 「リリースディレクトリ」の永続的な保存場所（案のみ）
+
+## 1. 現在の本番環境と正本
+
+| 項目 | 内容 |
+|---|---|
+| 本番URL | https://ekusid.com |
+| Vercelプロジェクト | `ekusid`（組織 `ekusid`） |
+| Production ID（2026-10-15 16時台に確認） | `dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY`（2026-10-15 13:29:52 JST作成） |
+| デプロイ方式 | Vercel CLIの手動デプロイ。ユーザー申告ではGitHub連携なし（**pushしても本番は更新されない**） |
+| コードの正本 | GitHub `tachibana-d/ekusid-website`（Private）。作業ブランチ `claude/ekusid-handoff-2026-10-10`（2026-10-15時点でHEAD `9b6b611`） |
+| 現在の本番のソース | GitHubのHEAD（`9b6b611`）をビルドした結果と、22ページで一致した（✅ 挙動の一致。バイト単位の確認ではない） |
+| 10/15のデプロイ元ディレクトリ | **未確認** |
+
+**正本の注意**: 本番へ出るものは「コミットされたコード」とは限りません。過去には、未コミットの作業ツリーや、`/private/tmp` の組み立てディレクトリからデプロイされました。**デプロイ元と本番の一致は、毎回確認します（5〜7章）。**
+
+## 2. 本番の確認方法（読み取りのみ）
+
+### 2.1 現在のProduction IDと状態
+
+```bash
+vercel whoami --no-color
+vercel inspect https://ekusid.com --no-color
+```
+
+✅（2026-10-10〜15に実行）。`id`、`target`（production）、`status`（Ready）、`created`、エイリアス（`https://ekusid.com`）を確認し、HANDOFF.mdの記載と照合します。**一致しない場合は停止して、ユーザーに報告します**（誰かが新しくデプロイした可能性があります）。
+
+```bash
+vercel ls ekusid --no-color      # 最近のデプロイ一覧（Production / Preview）
+```
+
+✅。
+
+### 2.2 本番のページと状態の確認（GETのみ）
+
+次のURLに、通常のGETを行い、ステータスを記録します（本番へのPOST・フォーム送信は行わない）。
+
+| 区分 | URL | 現在（2026-10-15）の期待値 |
+|---|---|---|
+| 主要ページ | `/`、`/about`、`/contact`、`/services`、`/services/dx-consulting`、`/services/web-marketing`、`/blog`、`/privacy` | 200 |
+| ブログ12記事 | `/<slug>`（`lib/blog-posts.ts` の `slug`） | 200 |
+| ブログ転送 | `/blog/<slug>` | 307（`/<slug>` へ） |
+| フォーム | `/api/contact` へのGET | 405（ルートが存在する。**実送信はしない**） |
+| 動画 | `/videos/ekusid-pr.mp4`、`/videos/ekusid-hero-demo-original.mp4` | 200 |
+| OGP | `/ogp-ekusid-v2-1200x630.png`、`/ogp-ekusid-original.png`、`/opengraph-image` | 200 |
+| SUUMO（記録のみ） | `/suumo`、`/suumo-response`、`/suumo-response-before`、`/api/suumo/process`、`/api/suumo-response/image`、`/api/suumo-response-before/image` | 8章の表を参照 |
+
+### 2.3 表示内容の指紋（フィンガープリント）
+
+ページの内容を、デプロイ前後・ビルド前後で比較するために、各ページのHTMLから次の4つを抽出して比較します（✅ 2026-10-10〜15に使用。**スクリプトはリポジトリに保存されていない（要整備）**）。
+
+1. 表示テキスト（`<script>`・`<style>`・`<link>`を除いたテキスト）
+2. `og:*`・`twitter:*` のメタタグと `canonical`
+3. 画像・動画のURL（`src`・`href`のうち `png`・`jpg`・`svg`・`mp4`・`webp`）
+4. 内部リンク（`/_next` を除く）
+
+## 3. 現在の本番ソースを保全する方法
+
+**現在の本番（`dpl_FSmSto…`）のソースの永続バックアップは、まだ存在しない（要作成）。** 既存の `~/works/backups/ekusid-release-candidate-hp-improvements-2026-10-10` は、10月12日の本番（`dpl_6LW1sK…`）のものです。
+
+### 3.1 保全の手順（案。⚠️ 実行前にユーザーの承認を得る）
+
+1. 2.1で、Production IDと作成日時を記録する。
+2. 本番がどのコミットに相当するかを決める（現在は `9b6b611`）。`git archive` で、**追跡済みファイルだけ**を新しいディレクトリへ展開する（未コミット・未追跡のファイルは混ざらない）。
+   ```bash
+   mkdir ~/works/backups/ekusid-production-source-<日付>-<Production IDの先頭6文字>
+   git archive <コミット> | tar -x -C ~/works/backups/ekusid-production-source-<日付>-<ID>
+   ```
+   ✅ `git archive` の展開とビルドは確認済み。**保存先ディレクトリの作成は未実施。**
+3. 展開したものをビルド・起動し、2.3の指紋で本番と一致することを確認する（✅ 2026-10-15にHEADで22ページ一致）。**一致しなければ、本番が追跡外のファイルを使っている**ため、保全は完了とせず、ユーザーに報告する。
+4. チェックサム一覧（SHA-256）と、コミットID・Production IDを書いたテキストを、同じ場所に保存する。
+5. **既存のバックアップは上書きしない。** 新しい名前で作る。**`.vercel` を含めない**（誤デプロイ防止）。
+
+### 3.2 注意
+
+- `/private/tmp` は永続的な保存場所ではない。2026-10-12のmacOS更新で、`/private/tmp/ekusid-*` が消えた。
+- Vercelから本番のソースを取得する方法は、**未確認**（要検証）。
+- `~/works/backups/` のバックアップには、`ekusid` に接続された `.vercel` が残っているものがある。**そこからデプロイしない**（HANDOFF.mdの12章）。
+
+## 4. GitHub・ローカル・本番の差分確認
+
+### 4.1 Gitの状態
+
+```bash
+git status --short --branch
+git log --oneline -5
+git diff --stat
+git stash list
+git ls-remote --heads origin       # リモートのブランチとSHA（読み取りのみ）
+```
+
+- ブランチ・HEAD・upstream・push済みか、未コミット・未追跡・stashを確認する。
+- **未コミット・未追跡のファイルは、ユーザーまたはCodexの作業の可能性がある。件数ではなく、内容と更新時刻で確認する。**
+- Codexのプロセス（ChatGPT/Codexアプリ）が動いていないかを確認する。
+
+### 4.2 GitHubと本番の差分
+
+1. 5〜6章の手順で、GitHubのコミットから作ったビルドを、2.3の指紋で本番と比較する。
+2. `public/` の静的資産は、本番が配信しているバイトとSHA-256で比較する。
+   ```bash
+   curl -sS https://ekusid.com/<ファイル名> | shasum -a 256
+   ```
+   ✅。ただし `ogp-ekusid.png` と `ogp-ekusid-code-x.png` は、`next.config.mjs` のrewriteで別の画像（v2）が返るため、ファイルと一致しなくてよい。
+3. デプロイ対象に、未コミット・未追跡のファイルが含まれていないかを確認する（含めるなら、ユーザーに明示する）。
+
+### 4.3 前回バックアップとの差分
+
+`~/works/backups/` の過去のバックアップと、作ろうとしているリリースを、ファイル単位（SHA-256）で比較し、変更されたファイルの一覧をユーザーに示す。
+
+## 5. 専用リリースディレクトリの使用
+
+- **本番デプロイは、リポジトリ直下（`~/works/ekusid`）、`/private/tmp`、`~/works/backups/` のコピーからは行わない。** 専用のリリースディレクトリを使う。
+- 作り方（案、⚠️ 要検証）: `git archive <コミット>` で、追跡済みファイルだけを展開する（✅ ビルドと起動は確認済み）。
+- **保存場所（案、⚠️ 未決定）**: 永続的な場所（例: `~/works/ekusid-releases/<日付>-<コミット>/`）。**ディレクトリは未作成。** `/private/tmp` は使わない。
+- 展開後の確認:
+  - ファイルに、`.vercel`、`.env*`、秘密情報が含まれない。
+  - 展開したコミットが、承認されたコミットと一致する。
+  - SUUMO関連ファイルを含めるか除くかは、ユーザーの指示に従う（8章）。
+- `node_modules` は、ビルドのために別途用意する（✅ リポジトリの `node_modules` をクローンして使用した。`package-lock.json` が同一であることを確認する）。
+- Vercelへの接続（`.vercel/project.json`）は、**デプロイ直前に、承認を得てから**用意する。
+  - ✅ 過去（2026-10-10・10-12）は、`ekusid` に接続した `.vercel/project.json` を、リリースディレクトリへコピーして実行した。
+  - ⚠️ **要検証**: `.vercel` を置かず、環境変数 `VERCEL_ORG_ID`・`VERCEL_PROJECT_ID` で対象を指定する方式（誤デプロイ防止のための案。未検証）。
+- **リリースディレクトリを、デプロイ後も本番プロジェクトに接続されたまま放置しない**（`.vercel` の退避は、承認のうえで行う）。
+
+## 6. 事前ビルドとルート検証
+
+リリースディレクトリで、次を実行する（✅ 実行済みの手順）。
+
+```bash
+npm run lint                  # .eslintrc.json があること（git archive には含まれる）
+npx tsc --noEmit -p tsconfig.json
+npm run build
+```
+
+- `npm run build` は、Google Fontsの取得が一時的に失敗することがある（✅ 再実行で成功。`next/font` のエラー）。原因が通信の場合のみ、再実行する。
+- ビルド結果の「Route (app)」一覧と、`.next/server/app-paths-manifest.json` を確認する。
+
+**現在のHEAD（`9b6b611`）のビルドで確認されたルート一覧（✅ 2026-10-15）**
+
+`/`、`/[slug]`（12記事）、`/about`、`/api/contact`、`/api/suumo-response/image`、`/api/suumo/process`、`/blog`、`/contact`、`/privacy`、`/services`、`/services/dx-consulting`、`/services/web-marketing`、`/suumo`、`/suumo-response`
+
+- この一覧と、**意図した本番の状態**（8章）が一致していることを確認する。意図しないルートが含まれる・消えている場合は、デプロイしない。
+- ビルド後、ローカルで起動して確認する（OpenAI・Google・Resendなどの鍵は設定しない、`ENABLE_SUUMO_API` も設定しない）。
+  ```bash
+  npx next start -p 3999
+  ```
+  ✅。確認が終わったら、サーバーを停止する。**ローカルでも、問い合わせフォームの実送信はしない。**
+
+## 7. ローカル検証と本番比較、既存動画・フォーム・ブログの維持確認
+
+ローカルで起動したリリースと、現在の本番を、2.3の指紋で比較する。期待される差分（今回のデプロイで意図した変更）以外に、差分が出ないことを確認する。
+
+維持を確認する項目（✅ 現在の状態）:
+
+| 項目 | 確認内容 |
+|---|---|
+| 会社紹介動画 | `/about` に `/videos/ekusid-pr.mp4` のセクション。ファイルのSHA-256が `1325bc0b8083…`（先頭12桁）と一致 |
+| SUUMO反響対応の紹介動画 | `/services` に `/videos/ekusid-hero-demo-original.mp4`。SHA-256が `8ef9487213f9…` と一致 |
+| 問い合わせフォーム | `/contact` に `<form>` があり、JSに `/api/contact` の送信処理と「送信失敗」表示がある。`/api/contact` はGETで405。**実送信はしない**（本番へのテスト送信は、ユーザーの承認がある場合のみ） |
+| ブログ | 12記事が `/<slug>` で200。`/blog/<slug>` が307で `/<slug>` へ。記事ごとの `canonical`、`og:url`、`og:title`、`og:description`、`og:type`（article）。一覧は6件で、リンク先が200 |
+| OGP | `og:image`・`twitter:image` が `ogp-ekusid-v2-1200x630.png`（1200×630）。旧OGP URLが200 |
+| ロゴ・画像 | 画像ロゴの表示。`public/` の静的資産が欠落・変更していない |
+
+## 8. SUUMO関連ページ・APIの公開状態の確認
+
+**方針（2026-10-15時点）**: ユーザーは `/suumo` と `/suumo-response` を不要と判断しているが、削除・非公開化は未実施。**扱いはユーザーが個別に決める。デプロイのたびに、公開状態が変わるか（公開される・されなくなる）を確認し、変わる場合は事前にユーザーへ明示する。** SUUMO APIには認証がないため、公開状態の変化は特に慎重に扱う。
+
+| 対象 | 現在の本番（2026-10-15） | リリースでの確認 |
+|---|---|---|
+| `/suumo`（「SUUMO掲載準備AI デモ」） | 200（公開） | ルート一覧に含まれるか。現在の状態と同じか |
+| `/suumo-response`（「SUUMO反響対応AI」） | 200（公開） | 同上 |
+| `/suumo-response-before` | 404 | 含まれないこと（旧版は別リポジトリで管理。このリポジトリにcommitしない） |
+| `/api/suumo/process` | GETで405（ルートは存在） | コードは `ENABLE_SUUMO_API` が `"true"` でなければ404を返す。本番の設定値は**未確認** |
+| `/api/suumo-response/image`、`/api/suumo-response-before/image` | 404（許可リスト内のファイル名を指定した場合も） | 同上 |
+
+- **本番のSUUMO APIへ、POSTしない。** `ENABLE_SUUMO_API` を `true` にしない。
+- 画像APIの確認は、許可リスト内のファイル名（`input/` の3ファイル）を、URLエンコードして指定する（GETのみ）。
+- 公開状態を変える場合（デモページの除外、ガードの変更など）は、**ユーザーの承認を得た別作業として行う。**
+
+## 9. 本番デプロイ前のユーザー承認
+
+承認を求める前に、次を提示する。**承認は、そのデプロイ1回限り**（以前の承認を流用しない）。
+
+1. デプロイ元（ディレクトリ、コミットID、チェックサム）と、永続バックアップの場所
+2. 現在のProduction ID（直前に再確認した値）と、ロールバック先
+3. 現在の本番との差分（ファイル一覧、見た目・機能の変化）
+4. 検証結果（lint、型チェック、ビルド、ルート一覧、ローカルでの本番比較）
+5. SUUMO関連ページ・APIの状態が変わるか
+6. 既存の動画・フォーム・ブログ・OGPが維持されること
+7. リスク（未確認の事項、Codexの未コミット作業、`.vercel` の接続状況）
+8. デプロイ後の確認項目と、異常の判断基準
+
+承認後、実行直前に、再度、Production IDとGitの状態（HEAD、ブランチ）を確認する。**どれかが変わっていたら、実行せずに停止して報告する。**
+
+デプロイの実行（✅ 過去の実績。⚠️ 今後は、5章の「要検証」を満たしてから）:
+
+```bash
+cd <承認されたリリースディレクトリ>     # .vercel/project.json が ekusid に接続されていること
+vercel deploy --prod --yes --no-color
+```
+
+- ✅ 2026-10-10・10-12に、`ekusid` に接続した `.vercel` を持つリリースディレクトリで実行し、成功した。
+- `--prebuilt` は使わない（古い `.vercel/output` が使われる危険）。
+- 実行したディレクトリが、承認されたものであることを、実行前に確認する（`pwd`）。
+- ビルドエラーや、対象プロジェクトの不一致があれば、追加のデプロイをせず停止する。
+
+## 10. デプロイ後の動作確認
+
+読み取り（GET・HEAD）のみ。本番へのPOST・フォーム送信は行わない。
+
+1. `vercel inspect https://ekusid.com --no-color` で、新しいProductionが Ready で、`ekusid.com` を指すこと。新しいProduction IDを記録する。
+2. 2.2の表の全URL（主要ページ、記事12件、転送12件、動画、OGP）が期待どおりであること。5xxがないこと。
+3. 7章の維持項目（動画のSHA-256、フォームの存在、ブログのメタタグ、OGP、ロゴ）。
+4. 8章のSUUMO関連の状態が、事前に提示した内容と一致すること。
+5. 2.3の指紋を、デプロイ前の本番・ローカルのリリースと比較し、意図した差分だけであること。
+6. 結果を、HANDOFF.mdに記録する（Production ID、日時、コミット、確認結果）。ドキュメントの更新は、ユーザーの承認を得てcommitする。
+
+**異常（SUUMO関連の予期しない公開状態の変化、フォームの消失、主要ページ・記事の非200、メタタグ・OGP・ロゴ・動画の異常、5xx、Readyにならない）があれば、追加の変更・再デプロイ・ロールバックを自動で行わず、直ちに報告して承認を待つ。**
+
+## 11. ロールバック前の確認と承認
+
+### 11.1 原則
+
+- **現在の本番は、ユーザーが意図的に公開した状態であり、正常として扱う。勝手にロールバックしない。**
+- ロールバックは、**ユーザーの明示承認があるときだけ**実行する。自動実行しない。
+
+### 11.2 ロールバックを検討する前の確認
+
+1. 何が異常かを、再現できる形で記録する（URL、ステータス、時刻）。
+2. 現在のProduction IDと、戻し先の候補を確認する（`vercel ls ekusid`）。
+3. **戻し先が持つ機能と状態を確認し、ユーザーへ提示する。** 戻すと、現在の本番にある機能（10/15の会社紹介動画、反響対応デモ動画など）が消えることがある。
+
+### 11.3 過去のProductionの内容（2026-10-15時点の記録）
+
+| Production ID | 日時（JST） | 内容と、戻した場合の注意 |
+|---|---|---|
+| `dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY` | 10/15 13:29 | **現在**。SUUMOデモ2ページ公開、会社紹介動画、反響対応デモ動画 |
+| `dpl_6LW1sKgVYWMaYpbzV6uPx2g7RviT` | 10/12 09:55 | HP改善版。SUUMOデモページ・APIは非公開（404）。**10/15の動画・セクションは含まれない** |
+| `dpl_CrfsEUKjAY3efKkFh8qYdGU3zdpn` | 10/10 20:45 | SUUMO API停止版。ブログ一覧のリンク切れ、ロゴ・OGPは旧版 |
+| `dpl_7mocpx2Uo92DMGfFNYQSNonxCGWn` | 10/10 19:23 | フォーム修正版。**SUUMO APIが3本とも公開される** |
+
+- **旧Productionへ戻した後は、SUUMOデモページ・APIの公開状態を必ず確認する**（戻し先ごとに異なる。上の表）。フォーム、動画、ブログ、OGPも確認する。
+- ロールバックしても、Vercelの環境変数は変わらない。
+
+### 11.4 実行
+
+- Vercelダッシュボードの Deployments から対象を Promote する、または `vercel rollback <デプロイURLまたはID>` を使う。**⚠️ 要検証（どちらも、このプロジェクトでは未実行）。** 実行前に、手順と影響をユーザーに示し、承認を得る。
+- 実行後は、10章と同じ確認を行い、結果を報告する。追加の操作は、承認を待つ。
+
+## 12. やってはいけないこと
+
+- 承認なしの本番デプロイ・ロールバック。
+- リポジトリ直下、`/private/tmp`、`~/works/backups/` のコピーからの本番デプロイ。古いバックアップやPreviewからのデプロイ。
+- `.vercel` の変更・削除（承認なし）、`vercel env pull`、環境変数の確認・変更（依頼なし）。
+- 本番のSUUMO APIへのPOST、`ENABLE_SUUMO_API` を `true` にすること。
+- 本番へのフォーム送信（承認なし）。
+- 既存バックアップの上書き・変更。
+- 未コミット・未追跡のファイル、stash、Codexの作業の削除・上書き。
+- 他プロジェクト（`exponential`、`ekusid-crm`、`meishi-manager`、`meeting-recorder`）への操作。
+
+## 13. 残っている「要検証」と未確認の事項
+
+- 10/15のデプロイ元ディレクトリ。
+- 本番の環境変数（`RESEND_API_KEY`、`CONTACT_FROM_EMAIL`、`CONTACT_TO_EMAIL`、`ENABLE_SUUMO_API` ほか）の設定状況。
+- 環境変数による `.vercel` なしのデプロイ。`git archive` 由来のディレクトリからのデプロイ。`vercel rollback` の動作。
+- 永続的なリリースディレクトリの場所（案: `~/works/ekusid-releases/`）。
+- 指紋比較のスクリプトの整備（現在は手作業のスクリプトで、リポジトリに未保存）。
+- 現在の本番ソースの永続バックアップ（3章。未作成）。
+- `/suumo`・`/suumo-response` の扱い（ユーザーの方針待ち）。
