@@ -133,8 +133,8 @@ export default function ServicesPage() {
       <section className="section-padding bg-bg-light">
         <div className="container-base">
           <AnimatedSection>
-            <SectionLabel>Company PR</SectionLabel>
-            <h2 className="text-3xl font-bold text-navy mt-2 mb-8">会社PR動画</h2>
+            <SectionLabel>Response Demo</SectionLabel>
+            <h2 className="text-3xl font-bold text-navy mt-2 mb-8">反響対応デモ動画</h2>
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <div className="overflow-hidden rounded-card border border-border-base bg-black shadow-card">
@@ -143,18 +143,18 @@ export default function ServicesPage() {
                 controls
                 playsInline
                 preload="metadata"
-                aria-label="株式会社Ekusid 会社PR動画"
+                aria-label="不動産会社向け反響対応デモ動画"
               >
-                <source src="/videos/ekusid-pr.mp4" type="video/mp4" />
+                <source src="/videos/ekusid-hero-demo-original.mp4" type="video/mp4" />
                 お使いのブラウザは動画再生に対応していません。
               </video>
             </div>
             <div className="mt-8 md:mt-10 max-w-3xl">
               <p className="text-lg md:text-xl font-bold text-navy leading-relaxed">
-                不動産の現場に、本来の仕事に向き合える時間を。
+                問い合わせへの初動を、次の対応につなげる。
               </p>
               <p className="mt-3 text-sm md:text-base text-text-gray leading-7 md:leading-8">
-                この動画では、物件情報の整理や反響対応、契約書類の作成補助から、SNS・Web広告による集客まで、Ekusidが支援する領域を約30秒で紹介しています。Codex・AIを実務に組み込み、集客から契約までの流れを整える取り組みをご覧ください。
+                不動産会社に届く問い合わせ（反響）への対応を想定したデモ動画です。問い合わせ内容を整理し、返信や次の対応へつなげる流れを通じて、Codex・AIが初動対応を支援するイメージをご覧いただけます。実際の運用では、担当者が内容を確認しながら、各社の業務に合わせて活用方法を設計します。
               </p>
             </div>
           </AnimatedSection>

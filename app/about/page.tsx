@@ -95,6 +95,41 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Company PR video */}
+      <section id="company-pr" className="section-padding bg-white">
+        <div className="container-base">
+          <div className="max-w-4xl mx-auto">
+            <AnimatedSection>
+              <div className="text-center mb-8 sm:mb-10">
+                <div className="flex justify-center mb-2">
+                  <SectionLabel>Company PR</SectionLabel>
+                </div>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy mt-2">
+                  会社紹介動画
+                </h2>
+                <p className="mt-4 text-text-gray text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                  Ekusidが不動産会社向けに提供するCodex・AI導入支援を、音声付きの映像でご紹介します。業務効率化と集客支援を通じて、問い合わせから契約までの流れを整え、現場に定着する仕組みづくりを支援します。
+                </p>
+              </div>
+            </AnimatedSection>
+            <AnimatedSection delay={0.1}>
+              <div className="overflow-hidden rounded-card border border-border-base bg-black shadow-card">
+                <video
+                  className="aspect-video w-full"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label="株式会社Ekusidの音声付き会社紹介動画"
+                >
+                  <source src="/videos/ekusid-pr.mp4" type="video/mp4" />
+                  お使いのブラウザは動画再生に対応していません。
+                </video>
+              </div>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
       {/* Representative Profile */}
       <section className="section-padding bg-white">
         <div className="container-base">

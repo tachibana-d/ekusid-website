@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep local dev assets separate from production builds run in the same checkout.
+  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   async redirects() {
     // Articles are served at /<slug>; send old /blog/<slug> links there.
     return [{ source: "/blog/:slug", destination: "/:slug", permanent: false }];
