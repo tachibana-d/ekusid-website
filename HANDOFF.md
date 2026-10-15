@@ -5,6 +5,40 @@
 
 更新基準日: 2026-10-07
 
+## 2026-10-08 追記（Codex）
+
+- OGP画像を、既存のEkusidブランドバナーと白いタイトル・説明パネルを組み合わせた構成へ更新。
+- OGP画像は `public/ogp-ekusid.png`、旧画像は `public/ogp-ekusid-original.png` としてロールバック用に保持。
+- `app/layout.tsx` と各主要ページのOGP画像サイズを 1733×908 に更新。
+- Vercelの既存Ekusid本番プロジェクトへデプロイ済み。公開URL `https://ekusid.com` のOGP画像・メタデータをcurlで確認。
+- `npm run lint` は成功。Vercel上の `next build` も成功。
+- HP内の表示・メタデータ・デモ表記を `Code X` から `Codex`（Cのみ大文字）へ統一し、OGP画像も更新。
+- 変更前の複合OGP画像は `public/ogp-ekusid-code-x.png` としてロールバック用に保持。
+- OGP画像から白い説明パネルを除き、青いブランド画像だけの `public/ogp-ekusid-blue.png`（1733×610）へ更新。OGP/Twitterメタデータを切替後、`https://ekusid.com` から画像とタグを確認。
+- 青い画像だけをリンクにしたホームページ案内メールを `daisuke318272@gmail.com` へ再送。画像リンク・URLテキストリンクをGmail上で確認。
+- 前段では下側のキャッチコピーのみ除去し社名の白文字が残っていたため、`public/ogp-ekusid-blue-v4.png` で右側の白い社名見出しも除去。左側ロゴマークと青い背景は保持。
+- Vercel本番へ再デプロイ済み（2026-10-09、deployment `dpl_5ZcMe2hgckRPXYyDvxQFY9bWsC6H`）。公開ホームの `og:image` と `twitter:image` が両方 `https://ekusid.com/ogp-ekusid-blue-v4.png` を指すことをChrome上で確認。寸法2114×744。
+- 修正版画像とHPリンクを `daisuke318272@gmail.com` へメール送信し、送信済みメールの宛先・本文・画像URLを確認。
+
+## 2026-10-09 追記（Codex / LINE向け旧OGP画像URLの修正）
+
+- ユーザー提供の志庵のLINEスクリーンショットには、画像下にLINEのタイトル・説明欄が表示されている。画像に埋め込んだ白い見出し帯とは区別する。
+- `next.config.mjs` に `beforeFiles` のrewriteを追加。白帯入りの旧画像 `/ogp-ekusid.png`、`/ogp-ekusid-code-x.png` と、廃止済みの6つの `opengraph-image` URLからも、現在の青一色の `/ogp-ekusid-blue-v4.png` を返す。
+- 旧画像ファイルはロールバック用にそのまま保持。ページ本文・レイアウト・OGPタイトル・説明は変更していない。既存の本番用ミラー `/private/tmp/ekusid-deploy` には設定ファイルのみ追加反映。
+- 本番deployment: `dpl_69HjF5NajnyUokjwAusHoa9gFhZ6`。公開URL `https://ekusid.com` に反映済み。
+- 検証: `git diff --check`、`npm run lint`、ローカルとVercelの `npm run build` は成功。8つの旧URLが全てHTTP 200 / image/pngを返し、画像のSHA-256がblue-v4と一致することをローカル・本番で確認。旧URLをChromeで開いて白帯がないことも目視確認。
+- LINEが既に保存したプレビュー自体の更新と、ユーザー端末で新しく共有した場合の表示は未確認。LINEのタイトル・説明欄を画像と同じ背景色に変える設定は確認できていない。
+- 今回の変更ファイルは `next.config.mjs` と本追記。commit/pushはしていない。今回の配信修正のみ戻す場合は `next.config.mjs` の追加したrewriteを取り除く。
+
+## 2026-10-10 追記（Codex / 元のOGPバナーへ復元）
+
+- ユーザーの意図は「元の青いバナーの社名・ロゴ・背景をそのまま残し、後から加えた下部の白い帯だけを除く」こと。先の `blue-v4` は社名文字まで消していたため、復元対象を `public/ogp-ekusid-original.png`（1672×941）とした。
+- ルート、主要各ページ、Twitterの画像メタデータを `/ogp-ekusid-original.png` に統一。旧OGP画像・生成OGP画像の8 URLも同じ元画像へrewriteするよう更新。
+- 本番deployment: `dpl_3YPR16TstmJ8kXEU2dfwbqhJMWqW`。`https://ekusid.com/` の `og:image` が元画像を指すことを確認。
+- 旧OGP URL 8件がすべてHTTP 200 / image/pngを返し、各画像のSHA-256が元画像と一致することを本番で確認。Vercelのproduction buildも成功。
+- LINE側に保存された古い共有プレビューの更新タイミングは未確認。通常の共有URLは `https://ekusid.com/`。
+- 変更ファイル: `next.config.mjs`、`app/layout.tsx`、主要6ページのOGPメタデータ、HANDOFF追記。commit/pushは未実施。
+
 ## 1. 正式な会社情報
 
 - 正式名称: 株式会社Ekusid
@@ -268,3 +302,25 @@ Google Slidesの変更履歴、複製、バックアップを重視し、修正�
 9. GitHub上でcommit、branch、ファイル一覧を確認する
 
 この時点では移行準備のcommit群がローカルに存在し、pushは未実施です。
+
+## 14. 2026-10-09 Codex: サービスページの料金プラン削除と会社PR動画
+
+- `app/services/page.tsx`の月額顧問プラン（4料金カード、費用注記、相談ボタン）を外し、同じ位置に操作可能な会社PR動画プレーヤーを追加。
+- 添付動画は無加工で`public/videos/ekusid-pr.mp4`に配置（元動画とSHA-256一致）。
+- ESLint成功。ローカルbuildはネットワーク制限でGoogle Fonts取得に失敗したが、Vercel本番buildは成功。
+- Vercel本番デプロイ: `dpl_3ga3eQyDRmXH7UdTv6wvasRsUKEn`（2026-10-09、`https://ekusid.com`）。
+- commit/pushは未実施。
+
+### 2026-10-09 追記: PR動画の説明文
+
+- `app/services/page.tsx`の動画直下に、映像で紹介する反響対応・書類の作成補助・集客支援を説明する見出しと本文を追加。
+- ESLint、TypeScript型チェック、Vercel本番buildは成功。PC幅とスマートフォン幅で掲載位置・改行を確認。
+- Vercel本番デプロイ: `dpl_E71CMqHzGFNvHB1x6QQzCo5uVgyw`（`https://ekusid.com/services`）。
+- commit/pushは未実施。
+
+
+## 2026-10-10 Codex: 会社PR動画のQRコード
+
+- `public/ekusid-pr-qr.png` と `public/ekusid-pr-qr.svg` を追加。QRコードのリンク先は本番動画 `https://ekusid.com/videos/ekusid-pr.mp4`。
+- PNGは印刷・配布用、SVGは拡大して使う用途向け。Webサイトでの公開にはデプロイが必要。
+- 添付元動画と公開用動画のSHA-256は一致。commit/pushおよびデプロイは未実施。
