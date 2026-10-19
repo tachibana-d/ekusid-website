@@ -1,0 +1,58 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(vercel)",
+      "Bash(vercel deploy *)",
+      "Bash(vercel --prod *)",
+      "Bash(vercel --prebuilt *)",
+      "Bash(vercel promote *)",
+      "Bash(vercel rollback *)",
+      "Bash(vercel redeploy *)",
+      "Bash(vercel env *)",
+      "Bash(vercel api *)",
+      "Bash(vercel alias *)",
+      "Bash(vercel domains *)",
+      "Bash(vercel dns *)",
+      "Bash(vercel certs *)",
+      "Bash(vercel link *)",
+      "Bash(vercel pull *)",
+      "Bash(vercel build *)",
+      "Bash(vercel dev *)",
+      "Bash(vercel git *)",
+      "Bash(vercel project *)",
+      "Bash(vercel remove *)",
+      "Bash(vercel rm *)",
+      "Bash(vercel switch *)",
+      "Bash(vercel login *)",
+      "Bash(vercel logout *)",
+      "Bash(vc)",
+      "Bash(vc deploy *)",
+      "Bash(vc --prod *)",
+      "Bash(vc promote *)",
+      "Bash(vc rollback *)",
+      "Bash(vc env *)",
+      "Bash(vc api *)",
+      "Bash(npx vercel *)",
+      "Bash(npx -y vercel *)",
+      "Bash(npm exec vercel *)",
+      "Bash(pnpm dlx vercel *)",
+      "Bash(bunx vercel *)",
+      "Edit(.claude/settings.json)",
+      "Edit(.claude/hooks/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/vercel-guard.py\" || printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Ekusid guard: the guard hook failed to run (python3 or script missing). Confirm before continuing.\"}}'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
