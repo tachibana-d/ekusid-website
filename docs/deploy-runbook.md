@@ -239,11 +239,12 @@ npm run build
 
 ```bash
 cd <承認されたリリースディレクトリ>     # .vercel/project.json が ekusid に接続されていること
-vercel deploy --prod --yes --no-color
+vercel deploy --prod --skip-domain --yes --no-color
 ```
 
-- ✅ 2026-10-10・10-12に、`ekusid` に接続した `.vercel` を持つリリースディレクトリで実行し、成功した（いずれもautoAssign ONの時期で、成功と同時に `ekusid.com` へ公開された）。
-- **autoAssign OFFの現在は、`--prod` のデプロイは `ekusid.com` に割り当てられない見込みです**（Vercel公式資料の記載。**このプロジェクトでは未検証**）。デプロイ後に `ekusid.com` が変わらないことも、確認項目に含める。
+- ✅ 2026-10-10・10-12に、`ekusid` に接続した `.vercel` を持つリリースディレクトリで実行し、成功した（いずれもautoAssign ONの時期で、成功と同時に `ekusid.com` へ公開された。この時は `--skip-domain` なし）。
+- **次回以降の本番デプロイは、`--prod --skip-domain` を付ける方針とする**（Vercel公式資料に記載のオプション。`--prod` と併用し、プロジェクト設定のautoAssignより優先して、そのデプロイへのドメイン割り当てを止める。autoAssign OFFに加えた二重の保護）。**Ekusid環境での `--skip-domain` の実動作は未検証**（14.3）。最初の実行では、デプロイ後に `ekusid.com` が現在のID（`dpl_FSmSto…`）のままか、新しいデプロイがステージ状態か（`vercel inspect`）を必ず確認する。
+- **`--skip-domain` を付け忘れても公開されないこと**（autoAssign OFFでステージ状態になること）も、**公式資料に基づく見込みで、未検証**。付け忘れに頼らない。
 - `--prebuilt` は使わない（古い `.vercel/output` が使われる危険）。
 - 実行したディレクトリが、承認されたものであることを、実行前に確認する（`pwd`）。
 - ビルドエラーや、対象プロジェクトの不一致があれば、追加のデプロイをせず停止する。
@@ -252,7 +253,7 @@ vercel deploy --prod --yes --no-color
 
 読み取り（GET・HEAD）のみ。本番へのPOST・フォーム送信は行わない。
 
-**autoAssign OFFの間は、この章の確認を「公開切り替え（promote）の前」に、新しいデプロイ固有のURL（`https://ekusid-<id>-ekusid.vercel.app`）に対して行う。** 確認が済み、ユーザーが承認してから、14章のpromoteを行う。promote後に、`ekusid.com` に対して、もう一度同じ確認を行う。なお、ステージ中のデプロイのURLは、デプロイ保護（SSO・パスワード）が無効のため、2026-10-19時点では誰でも開ける状態です。
+**autoAssign OFFの間は、この章の確認を「公開切り替え（promote）の前」に、新しいデプロイ固有のURL（`https://ekusid-<id>-ekusid.vercel.app`）に対して行う。** 確認が済み、ユーザーが承認してから、14章のpromoteを行う。promote後に、`ekusid.com` に対して、もう一度同じ確認を行う。なお、ステージ中のデプロイのURLは、デプロイ保護（SSO・パスワード）が無効のため、2026-10-19時点では誰でも開ける状態です。**ステージ中のデプロイも本番の環境変数で動くため、このURLに対して、問い合わせフォームの送信や、SUUMO関連APIへのPOSTを行わない**（GET・HEADのみ）。promoteの手順は14.5を参照。
 
 1. `vercel inspect <新しいデプロイのURLまたはID> --no-color` で、新しいデプロイが Ready であること。新しいProduction IDを記録する。**promote前は、`ekusid.com` が引き続き現在のID（`dpl_FSmSto…`）を指していること**を `vercel inspect https://ekusid.com --no-color` で確認する。promote後は、`ekusid.com` が新しいIDを指すこと。
 2. 2.2の表の全URL（主要ページ、記事12件、転送12件、動画、OGP）が期待どおりであること。5xxがないこと。
@@ -292,7 +293,8 @@ vercel deploy --prod --yes --no-color
 
 - Vercelダッシュボードの Deployments から対象を Promote する、または `vercel rollback <デプロイURLまたはID>` を使う。**⚠️ 要検証（どちらも、このプロジェクトでは未実行）。** 実行前に、手順と影響をユーザーに示し、承認を得る。
 - 実行後は、10章と同じ確認を行い、結果を報告する。追加の操作は、承認を待つ。
-- **Hobbyプランでは、rollbackは「直前の本番デプロイ」にしか戻せない**（Vercel公式資料の記載。未検証）。それ以外の旧デプロイへ戻す場合は、promoteまたは再デプロイが必要になる。
+- **Hobbyプランでは、rollbackは「直前の本番デプロイ」にしか戻せない**（Vercel公式資料で確認済みの仕様。ProとEnterpriseは、過去に本番ドメインに割り当てたデプロイならどれにでも戻せる）。この制限は仕様として扱うが、**このプロジェクトでのrollbackの実動作は未検証**。それ以外の旧デプロイへ戻す場合は、promoteまたは再デプロイが必要になる。
+- **一度promoteしたデプロイは、再度promoteできない**（公式資料で確認済みの仕様）。以前に公開したデプロイへ戻す場合は、promoteではなくrollbackを使う。したがって、`dpl_FSmSto…` のような、すでに本番に割り当てられたデプロイに戻す操作は、rollbackの対象になる（Hobbyでは、直前のデプロイに限る）。
 - **rollback後・promote後は、`autoAssignCustomDomains` が `false` のままかを必ず確認する**（公式資料に、promoteでautoAssignが再び有効になる旨の記載があるため。実際の挙動は未検証）。`true` に戻っていた場合は、報告して、ユーザーの承認を得てから戻す。
 
 ## 12. やってはいけないこと
@@ -307,6 +309,8 @@ vercel deploy --prod --yes --no-color
 - 他プロジェクト（`exponential`、`ekusid-crm`、`meishi-manager`、`meeting-recorder`）への操作。
 - Auto-assign Custom Production Domains を、承認なしにONへ戻すこと。ドメイン・エイリアスの割り当て変更、承認なしのpromote。
 - デプロイ（ステージ）の承認を、promote（公開切り替え）の承認として扱うこと。
+- **プレビューのデプロイをpromoteすること**（本番の環境変数で再ビルドされ、検証したものと別のビルドが本番になる。14.5）。
+- ステージ中のデプロイのURLへの、フォーム送信やSUUMO関連APIへのPOST。
 
 ## 13. 残っている「要検証」と未確認の事項
 
@@ -318,6 +322,7 @@ vercel deploy --prod --yes --no-color
 - 現在の本番ソースの永続バックアップは作成済み（3章。2026-10-15、`9b6b611`）。Vercelのデプロイファイル一覧APIとの照合で、本番デプロイのソースファイル92件のうち91件が、コミット `9b6b611` とバイト単位で一致することを確認した（✅）。残り1件は、Next.jsが自動生成した `next-env.d.ts`。このバックアップのREADMEには、この照合結果は反映していない（READMEは未変更）。今後、本番が更新された場合は、新しいバックアップが必要。
 - `/suumo`・`/suumo-response` の扱い（ユーザーの方針待ち）。
 - Hobbyプランでの `vercel promote` の動作、autoAssign OFFでのステージ運用（14章）。
+- `--prod --skip-domain` の実動作、`--skip-domain` なしの `--prod` がステージで止まること、promote後のautoAssignの値（14.3）。
 - Codexの実行時ルールの適用（14章）。
 
 ## 14. 公開切り替えの運用（Auto-assign Custom Production Domains OFF）
@@ -348,10 +353,26 @@ vercel deploy --prod --yes --no-color
 
 - **Hobbyプランでの `vercel promote` の動作は、未検証。** Vercelの公式資料にHobbyでの制限の記載は見つからなかったが、このプロジェクトでは一度も実行していない。
 - **autoAssign OFFでの、ステージ運用（`--prod` のデプロイが `ekusid.com` に割り当てられず、ステージ状態になること→検証→promote）は、未検証。** 公式資料に基づく見込みです。最初に実行するときは、実際にステージ状態になること、`ekusid.com` が変わらないことを確認してから進める。
-- `--skip-domain` の挙動は未確認で、使わない。
-- Hobbyのrollbackは、直前の本番デプロイにしか戻せない見込み（公式資料の記載。未検証）。
+- **`--prod --skip-domain` の実動作は、Ekusid環境で未検証。** 次回の本番デプロイで使う方針（9章）だが、公式資料の記載に基づくもので、最初の実行時に結果を確認する。`--skip-domain` なしの `--prod` が、autoAssign OFFでステージ状態になることも未検証。
+- Hobbyのrollbackは、直前の本番デプロイにしか戻せない（Vercel公式資料で確認済みの仕様。このプロジェクトでの実動作は未検証）。
+- 一度promoteしたデプロイは再promoteできない（公式資料で確認済みの仕様。実動作は未検証）。
 - **Codexの実行時ルールの適用は、未確認。** コミット `080c54a` で `.codex/config.toml` と `.codex/rules/vercel-production.rules` が追加されているが、Codexが実際に読み込み、デプロイ系コマンドで確認を出すかは、検証していない。AIへの指示文とルールは、Vercel CLI以外の経路（REST API、ダッシュボード、他のツール）を止めない。
 - Claude Code側は、フックの発火と、手動モードでの承認画面の表示を確認した（✅ 2026-10-19）。ただし、権限モードが「自動」のときは、確認が人に表示されないことがある。**本番に関わる作業は、手動モードで行う。**
+
+### 14.5 公開（promote）の手順
+
+公式資料に基づく手順です。**Ekusid環境での実動作は未検証**（14.3）。各工程の前に、ユーザーの明示承認を得る（デプロイとpromoteは別の承認）。
+
+1. **デプロイ（承認①）**: 9章の手順で `vercel deploy --prod --skip-domain` を実行する。出力されるデプロイ固有のURLと、デプロイIDを記録する。
+2. **ステージ状態の確認**: `vercel inspect <新しいデプロイのURLまたはID>` で Ready を確認し、`vercel inspect https://ekusid.com` で、`ekusid.com` が現在のID（`dpl_FSmSto…`）のままであることを確認する。**変わっていたら、停止して報告する**（追加の操作を自動で行わない）。
+3. **デプロイ固有のURLで検証**: 10章の確認を、GET・HEADのみで行う。**フォーム送信・SUUMO関連APIへのPOSTはしない。**
+4. **promoteの承認（承認②）**: 検証結果、promote対象のID、現在のProduction ID、戻し先（Hobbyでは直前のデプロイのみ）を提示し、明示承認を得る。
+5. **promote**: `vercel promote <ステージ済みの本番デプロイのIDまたはURL>`。進行状況は `vercel promote status`、待機時間は `--timeout` で指定できる。
+   - **対象は、ステージ済みの本番デプロイ（今回作ったもの）だけ。** ステージ済みの本番ビルドは、再ビルドなしで切り替わる。
+   - **プレビューのデプロイはpromoteしない。** プレビューをpromoteすると、本番の環境変数で**再ビルド**され、新しい本番デプロイになる（検証したものと別のビルドが公開される。公式資料の記載）。
+   - **一度promoteしたデプロイは、再度promoteできない**。戻す場合はrollbackを使う（11.4）。
+6. **promote後の確認**: `vercel inspect https://ekusid.com` で新しいIDを確認し、`ekusid.com` で10章の確認をやり直す。**`autoAssignCustomDomains` が `false` のままか**を、2.1の読み取りAPIで確認する。**`true` に戻っていたら、停止して報告し、ユーザーの承認を得てから戻す**（rollback後のpromoteでは自動割り当てが再び有効になる旨の記載が公式資料にあり、通常のpromoteでの挙動は不明なため）。
+7. 異常があれば、自動でrollbackや再デプロイをせず、報告して承認を待つ。
 
 ### 14.4 この設定でも防げないこと
 
