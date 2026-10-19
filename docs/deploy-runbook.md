@@ -1,10 +1,13 @@
 # 本番デプロイ手順書（Ekusid HP）
 
 作成日: 2026-10-15
+更新日: 2026-10-19（Vercelの Auto-assign Custom Production Domains を OFF にしたことに伴う追記。14章を参照）
 対象: https://ekusid.com（Vercelプロジェクト `ekusid`）
 
 この手順書は、本番の確認・保全・デプロイ・ロールバックを安全に行うための手順です。
 **本番に影響する操作は、毎回ユーザーの明示承認を得てから実行します。承認なしに、デプロイもロールバックもしません。**
+
+**2026-10-19以降、Vercelの Auto-assign Custom Production Domains は OFF です。「デプロイ」と「一般公開への切り替え（promote）」は別の工程であり、どちらもユーザーの明示承認が必要です（14章）。** この設定をONに戻さないでください。
 
 ## 0. この手順書の読み方（検証状況の凡例）
 
@@ -19,6 +22,8 @@
 - `git archive` で作ったディレクトリからのデプロイ（ビルドと起動は確認済み。デプロイは未実施）
 - `vercel rollback` コマンドとダッシュボードの操作（未実行）
 - 「リリースディレクトリ」の永続的な保存場所（案のみ）
+- Hobbyプランでの `vercel promote` の動作と、ステージ運用（autoAssign OFF下のデプロイ→検証→promote）。**このプロジェクトでは一度も実行していない**（14章）
+- Codexの実行時ルール（`.codex/rules/`、`.codex/config.toml`）が、実際に適用されているか（14章）
 
 ## 1. 現在の本番環境と正本
 
@@ -27,10 +32,16 @@
 | 本番URL | https://ekusid.com |
 | Vercelプロジェクト | `ekusid`（組織 `ekusid`） |
 | Production ID（2026-10-15 16時台に確認） | `dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY`（2026-10-15 13:29:52 JST作成） |
-| デプロイ方式 | Vercel CLIの手動デプロイ。ユーザー申告ではGitHub連携なし（**pushしても本番は更新されない**） |
-| コードの正本 | GitHub `tachibana-d/ekusid-website`（Private）。作業ブランチ `claude/ekusid-handoff-2026-10-10`（2026-10-15時点でHEAD `9b6b611`） |
-| 現在の本番のソース | GitHubのHEAD（`9b6b611`）をビルドした結果と、22ページで一致した（✅ 挙動の一致。バイト単位の確認ではない） |
-| 10/15のデプロイ元ディレクトリ | **未確認** |
+| Production ID（2026-10-19に再確認） | 同じ `dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY`（Ready。`ekusid.com`・`ekusid.vercel.app`・`ekusid-ekusid.vercel.app` が割り当て済み） |
+| Auto-assign Custom Production Domains | **OFF**（`autoAssignCustomDomains: false`。2026-10-19にユーザーがダッシュボードで変更。APIの読み取りで確認 ✅）。ONに戻さない |
+| Vercelプラン | Hobby |
+| デプロイ方式 | Vercel CLIの手動デプロイ。ユーザー申告ではGitHub連携なし（**pushしても本番は更新されない**。2026-10-19にAPIで `link: null` を確認 ✅） |
+| コードの正本 | GitHub `tachibana-d/ekusid-website`（Private）。作業ブランチ `claude/ekusid-handoff-2026-10-10`（**現在のHEADは `080c54a`**。`9b6b611` は、2026-10-15時点のHEAD） |
+| 現在の本番ソースに対応するコミット | **`9b6b611`**（`feat(site): publish updated videos and isolate dev build`。2026-10-15時点の本番ソースに対応）。**現在のブランチHEAD（`080c54a`）とは異なる**。`9b6b611` より後のコミット（`b84fc7d`〜`cdeb962` はドキュメント、`080c54a` はClaude Code・Codexの安全設定）は、本番に反映されていない（Git連携がなく、デプロイもしていない） |
+| 現在の本番のソース | `9b6b611` をビルドした結果と、22ページで一致した（✅ ビルド結果の挙動の一致。この22ページの比較自体は、バイト単位の確認ではない。ソースファイルのバイト単位の照合は、別途、Vercelのファイル一覧APIで実施した。下の行と13章を参照） |
+| 本番デプロイのソースファイルの照合 | Vercelのデプロイファイル一覧API（読み取りのGET）で、本番デプロイのソースファイル92件を取得して比較した（✅）。91件がコミット `9b6b611` とバイト単位で一致し、残り1件はNext.jsが自動生成した `next-env.d.ts` |
+| 本番ソースの永続バックアップ | **作成済み**（2026-10-15）: `~/works/backups/ekusid-production-source-2026-10-15-FSmSto-9b6b611/`（`9b6b611` の追跡済みファイル108件。SHA-256一覧・README付き）。変更・上書きしない。デプロイ元にしない |
+| 10/15のデプロイ元ディレクトリ | 以前の調査で、`/private/tmp/ekusid-release.DFzqux` と確認した（✅ 当時。デプロイされたソースファイル92件と、このディレクトリの内容の一致を確認）。**このディレクトリが現在も存在するかは保証しない**（`/private/tmp` はmacOSの更新などで消える。現在の存在は未確認）。永続的な保存先として扱わない |
 
 **正本の注意**: 本番へ出るものは「コミットされたコード」とは限りません。過去には、未コミットの作業ツリーや、`/private/tmp` の組み立てディレクトリからデプロイされました。**デプロイ元と本番の一致は、毎回確認します（5〜7章）。**
 
@@ -50,6 +61,16 @@ vercel ls ekusid --no-color      # 最近のデプロイ一覧（Production / Pr
 ```
 
 ✅。
+
+**`ekusid.com` に割り当たっているデプロイ**を見る基準は、`vercel inspect` の結果のIDです。autoAssign OFFの間は、「最新の Production デプロイ」と「ekusid.com に割り当たっているデプロイ」が一致しないことがあります（ステージ状態のデプロイが存在し得る）。両方を確認してください。
+
+autoAssignの現在値は、読み取りAPIで確認します（値を変更しない。環境変数などの項目は出力しない）。
+
+```bash
+vercel api /v9/projects/ekusid | jq '{autoAssignCustomDomains, link}'
+```
+
+✅（2026-10-19に実行）。`autoAssignCustomDomains` が `false` でなければ、停止してユーザーに報告する。
 
 ### 2.2 本番のページと状態の確認（GETのみ）
 
@@ -76,17 +97,17 @@ vercel ls ekusid --no-color      # 最近のデプロイ一覧（Production / Pr
 
 ## 3. 現在の本番ソースを保全する方法
 
-**現在の本番（`dpl_FSmSto…`）のソースの永続バックアップは、まだ存在しない（要作成）。** 既存の `~/works/backups/ekusid-release-candidate-hp-improvements-2026-10-10` は、10月12日の本番（`dpl_6LW1sK…`）のものです。
+**現在の本番（`dpl_FSmSto…`）のソース（コミット `9b6b611`）の永続バックアップは、2026-10-15に作成済み**です。保存先は `~/works/backups/ekusid-production-source-2026-10-15-FSmSto-9b6b611/`（`README.md`、`FILE-LIST.txt`、`SHA256SUMS.txt`、`source/`）。**変更・上書き・削除をしない。ここからデプロイしない。** 現在のブランチHEAD（`080c54a`）は `9b6b611` より新しく、このバックアップには含まれない。以下の3.1は、今後、本番が更新されたときに新しいバックアップを作る手順です。既存の `~/works/backups/ekusid-release-candidate-hp-improvements-2026-10-10` は、10月12日の本番（`dpl_6LW1sK…`）のものです。
 
 ### 3.1 保全の手順（案。⚠️ 実行前にユーザーの承認を得る）
 
 1. 2.1で、Production IDと作成日時を記録する。
-2. 本番がどのコミットに相当するかを決める（現在は `9b6b611`）。`git archive` で、**追跡済みファイルだけ**を新しいディレクトリへ展開する（未コミット・未追跡のファイルは混ざらない）。
+2. 本番がどのコミットに相当するかを決める（2026-10-15時点の本番は `9b6b611`。現在のブランチHEADの `080c54a` ではない）。`git archive` で、**追跡済みファイルだけ**を新しいディレクトリへ展開する（未コミット・未追跡のファイルは混ざらない）。
    ```bash
    mkdir ~/works/backups/ekusid-production-source-<日付>-<Production IDの先頭6文字>
    git archive <コミット> | tar -x -C ~/works/backups/ekusid-production-source-<日付>-<ID>
    ```
-   ✅ `git archive` の展開とビルドは確認済み。**保存先ディレクトリの作成は未実施。**
+   ✅ `git archive` の展開とビルドは確認済み。2026-10-15の本番（`9b6b611`）については、保存先ディレクトリを作成済み（上記）。
 3. 展開したものをビルド・起動し、2.3の指紋で本番と一致することを確認する（✅ 2026-10-15にHEADで22ページ一致）。**一致しなければ、本番が追跡外のファイルを使っている**ため、保全は完了とせず、ユーザーに報告する。
 4. チェックサム一覧（SHA-256）と、コミットID・Production IDを書いたテキストを、同じ場所に保存する。
 5. **既存のバックアップは上書きしない。** 新しい名前で作る。**`.vercel` を含めない**（誤デプロイ防止）。
@@ -94,7 +115,7 @@ vercel ls ekusid --no-color      # 最近のデプロイ一覧（Production / Pr
 ### 3.2 注意
 
 - `/private/tmp` は永続的な保存場所ではない。2026-10-12のmacOS更新で、`/private/tmp/ekusid-*` が消えた。
-- Vercelから本番のソースを取得する方法は、**未確認**（要検証）。
+- Vercelのデプロイファイル一覧API（読み取りのGET）で、本番デプロイのソースファイル92件を取得して照合できることは**確認済み**（✅ 2026-10-15。91件がコミット `9b6b611` とバイト単位で一致、残り1件はNext.jsが自動生成した `next-env.d.ts`）。ただし、**取得したソースから本番を復元する手順（再デプロイなど）が完全に検証済みであるわけではない**（要検証。5章・9章・11章の注意に従う）。
 - `~/works/backups/` のバックアップには、`ekusid` に接続された `.vercel` が残っているものがある。**そこからデプロイしない**（HANDOFF.mdの12章）。
 
 ## 4. GitHub・ローカル・本番の差分確認
@@ -155,7 +176,7 @@ npm run build
 - `npm run build` は、Google Fontsの取得が一時的に失敗することがある（✅ 再実行で成功。`next/font` のエラー）。原因が通信の場合のみ、再実行する。
 - ビルド結果の「Route (app)」一覧と、`.next/server/app-paths-manifest.json` を確認する。
 
-**現在のHEAD（`9b6b611`）のビルドで確認されたルート一覧（✅ 2026-10-15）**
+**`9b6b611`（2026-10-15時点のHEAD。現在の本番に対応）のビルドで確認されたルート一覧（✅ 2026-10-15）**
 
 `/`、`/[slug]`（12記事）、`/about`、`/api/contact`、`/api/suumo-response/image`、`/api/suumo/process`、`/blog`、`/contact`、`/privacy`、`/services`、`/services/dx-consulting`、`/services/web-marketing`、`/suumo`、`/suumo-response`
 
@@ -210,16 +231,19 @@ npm run build
 7. リスク（未確認の事項、Codexの未コミット作業、`.vercel` の接続状況）
 8. デプロイ後の確認項目と、異常の判断基準
 
-承認後、実行直前に、再度、Production IDとGitの状態（HEAD、ブランチ）を確認する。**どれかが変わっていたら、実行せずに停止して報告する。**
+承認後、実行直前に、再度、Production IDとGitの状態（HEAD、ブランチ）、および `autoAssignCustomDomains` が `false` であることを確認する。**どれかが変わっていたら、実行せずに停止して報告する。**
 
-デプロイの実行（✅ 過去の実績。⚠️ 今後は、5章の「要検証」を満たしてから）:
+**この章の承認は「デプロイ（ステージ）」の承認です。一般公開への切り替え（promote）は別の承認が必要です（14章）。**
+
+デプロイの実行（✅ 過去の実績はautoAssign ONの時期のもの。⚠️ 今後は、5章の「要検証」を満たしてから。autoAssign OFFでの実行は未検証）:
 
 ```bash
 cd <承認されたリリースディレクトリ>     # .vercel/project.json が ekusid に接続されていること
 vercel deploy --prod --yes --no-color
 ```
 
-- ✅ 2026-10-10・10-12に、`ekusid` に接続した `.vercel` を持つリリースディレクトリで実行し、成功した。
+- ✅ 2026-10-10・10-12に、`ekusid` に接続した `.vercel` を持つリリースディレクトリで実行し、成功した（いずれもautoAssign ONの時期で、成功と同時に `ekusid.com` へ公開された）。
+- **autoAssign OFFの現在は、`--prod` のデプロイは `ekusid.com` に割り当てられない見込みです**（Vercel公式資料の記載。**このプロジェクトでは未検証**）。デプロイ後に `ekusid.com` が変わらないことも、確認項目に含める。
 - `--prebuilt` は使わない（古い `.vercel/output` が使われる危険）。
 - 実行したディレクトリが、承認されたものであることを、実行前に確認する（`pwd`）。
 - ビルドエラーや、対象プロジェクトの不一致があれば、追加のデプロイをせず停止する。
@@ -228,7 +252,9 @@ vercel deploy --prod --yes --no-color
 
 読み取り（GET・HEAD）のみ。本番へのPOST・フォーム送信は行わない。
 
-1. `vercel inspect https://ekusid.com --no-color` で、新しいProductionが Ready で、`ekusid.com` を指すこと。新しいProduction IDを記録する。
+**autoAssign OFFの間は、この章の確認を「公開切り替え（promote）の前」に、新しいデプロイ固有のURL（`https://ekusid-<id>-ekusid.vercel.app`）に対して行う。** 確認が済み、ユーザーが承認してから、14章のpromoteを行う。promote後に、`ekusid.com` に対して、もう一度同じ確認を行う。なお、ステージ中のデプロイのURLは、デプロイ保護（SSO・パスワード）が無効のため、2026-10-19時点では誰でも開ける状態です。
+
+1. `vercel inspect <新しいデプロイのURLまたはID> --no-color` で、新しいデプロイが Ready であること。新しいProduction IDを記録する。**promote前は、`ekusid.com` が引き続き現在のID（`dpl_FSmSto…`）を指していること**を `vercel inspect https://ekusid.com --no-color` で確認する。promote後は、`ekusid.com` が新しいIDを指すこと。
 2. 2.2の表の全URL（主要ページ、記事12件、転送12件、動画、OGP）が期待どおりであること。5xxがないこと。
 3. 7章の維持項目（動画のSHA-256、フォームの存在、ブログのメタタグ、OGP、ロゴ）。
 4. 8章のSUUMO関連の状態が、事前に提示した内容と一致すること。
@@ -266,6 +292,8 @@ vercel deploy --prod --yes --no-color
 
 - Vercelダッシュボードの Deployments から対象を Promote する、または `vercel rollback <デプロイURLまたはID>` を使う。**⚠️ 要検証（どちらも、このプロジェクトでは未実行）。** 実行前に、手順と影響をユーザーに示し、承認を得る。
 - 実行後は、10章と同じ確認を行い、結果を報告する。追加の操作は、承認を待つ。
+- **Hobbyプランでは、rollbackは「直前の本番デプロイ」にしか戻せない**（Vercel公式資料の記載。未検証）。それ以外の旧デプロイへ戻す場合は、promoteまたは再デプロイが必要になる。
+- **rollback後・promote後は、`autoAssignCustomDomains` が `false` のままかを必ず確認する**（公式資料に、promoteでautoAssignが再び有効になる旨の記載があるため。実際の挙動は未検証）。`true` に戻っていた場合は、報告して、ユーザーの承認を得てから戻す。
 
 ## 12. やってはいけないこと
 
@@ -277,13 +305,56 @@ vercel deploy --prod --yes --no-color
 - 既存バックアップの上書き・変更。
 - 未コミット・未追跡のファイル、stash、Codexの作業の削除・上書き。
 - 他プロジェクト（`exponential`、`ekusid-crm`、`meishi-manager`、`meeting-recorder`）への操作。
+- Auto-assign Custom Production Domains を、承認なしにONへ戻すこと。ドメイン・エイリアスの割り当て変更、承認なしのpromote。
+- デプロイ（ステージ）の承認を、promote（公開切り替え）の承認として扱うこと。
 
 ## 13. 残っている「要検証」と未確認の事項
 
-- 10/15のデプロイ元ディレクトリ。
+- 10/15のデプロイ元ディレクトリは、以前の調査で `/private/tmp/ekusid-release.DFzqux` と確認した（✅ 当時）。**現在も存在するかは未確認で、保証しない。** 永続的な保存先として扱わない。
 - 本番の環境変数（`RESEND_API_KEY`、`CONTACT_FROM_EMAIL`、`CONTACT_TO_EMAIL`、`ENABLE_SUUMO_API` ほか）の設定状況。
 - 環境変数による `.vercel` なしのデプロイ。`git archive` 由来のディレクトリからのデプロイ。`vercel rollback` の動作。
 - 永続的なリリースディレクトリの場所（案: `~/works/ekusid-releases/`）。
 - 指紋比較のスクリプトの整備（現在は手作業のスクリプトで、リポジトリに未保存）。
-- 現在の本番ソースの永続バックアップ（3章。未作成）。
+- 現在の本番ソースの永続バックアップは作成済み（3章。2026-10-15、`9b6b611`）。Vercelのデプロイファイル一覧APIとの照合で、本番デプロイのソースファイル92件のうち91件が、コミット `9b6b611` とバイト単位で一致することを確認した（✅）。残り1件は、Next.jsが自動生成した `next-env.d.ts`。このバックアップのREADMEには、この照合結果は反映していない（READMEは未変更）。今後、本番が更新された場合は、新しいバックアップが必要。
 - `/suumo`・`/suumo-response` の扱い（ユーザーの方針待ち）。
+- Hobbyプランでの `vercel promote` の動作、autoAssign OFFでのステージ運用（14章）。
+- Codexの実行時ルールの適用（14章）。
+
+## 14. 公開切り替えの運用（Auto-assign Custom Production Domains OFF）
+
+2026-10-19に、ユーザーがVercelダッシュボードで「Auto-assign Custom Production Domains」を OFF にした。変更前後で、`ekusid.com` は同じ `dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY` を指し、主要ページ、動画、ブログ、フォーム、OGPの状態が変わらないことを確認した（✅ 読み取りのみ）。
+
+### 14.1 現在の状態の記録
+
+| 項目 | 内容 |
+|---|---|
+| 現在の本番デプロイ（`ekusid.com` に割り当て中） | `dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY`（2026-10-19に再確認 ✅） |
+| `autoAssignCustomDomains` | `false`（OFF）。**ONに戻さない** |
+| Vercelプラン | Hobby |
+| Git連携 | なし（`link: null`） |
+| デプロイ保護 | なし（SSO・パスワードとも無効）。ステージ中のデプロイURLも、URLを知っていれば誰でも開ける |
+
+### 14.2 運用の原則
+
+1. **Auto-assign Custom Production Domains は OFF を維持する。** 変更は、ユーザーの明示承認があるときだけ（ダッシュボードで行う）。
+2. **本番HPの変更（デプロイ、promote、rollback、alias・ドメイン・環境変数・Vercel設定の変更）は、すべてユーザーの明示承認が必要。**
+3. **「デプロイ」と「一般公開（promote）」は別の工程として扱い、それぞれ別の承認を得る。** デプロイの承認は、promoteの承認を含まない。承認は、その1回限り。
+4. **デプロイ後は、公開（promote）の前に、必ず検証する。** 新しいデプロイ固有のURLで、表示、フォーム（存在とJS。実送信はしない）、会社PR動画、SUUMO紹介動画、ブログ12記事、OGP、SUUMO関連の状態を確認する（10章、7章、8章）。
+5. **promoteは、検証結果をユーザーに提示し、明示承認を得てから実施する。** 承認前に、現在のProduction ID、promote対象のID、戻し先を提示する。
+6. promote後は、`ekusid.com` で同じ確認をやり直し、新しいProduction IDを記録する（HANDOFF.mdへの記録は、承認を得てcommit）。
+7. 異常があれば、自動で追加の変更・再promote・rollbackをせず、報告して承認を待つ。
+
+### 14.3 未検証であることの明記
+
+- **Hobbyプランでの `vercel promote` の動作は、未検証。** Vercelの公式資料にHobbyでの制限の記載は見つからなかったが、このプロジェクトでは一度も実行していない。
+- **autoAssign OFFでの、ステージ運用（`--prod` のデプロイが `ekusid.com` に割り当てられず、ステージ状態になること→検証→promote）は、未検証。** 公式資料に基づく見込みです。最初に実行するときは、実際にステージ状態になること、`ekusid.com` が変わらないことを確認してから進める。
+- `--skip-domain` の挙動は未確認で、使わない。
+- Hobbyのrollbackは、直前の本番デプロイにしか戻せない見込み（公式資料の記載。未検証）。
+- **Codexの実行時ルールの適用は、未確認。** コミット `080c54a` で `.codex/config.toml` と `.codex/rules/vercel-production.rules` が追加されているが、Codexが実際に読み込み、デプロイ系コマンドで確認を出すかは、検証していない。AIへの指示文とルールは、Vercel CLI以外の経路（REST API、ダッシュボード、他のツール）を止めない。
+- Claude Code側は、フックの発火と、手動モードでの承認画面の表示を確認した（✅ 2026-10-19）。ただし、権限モードが「自動」のときは、確認が人に表示されないことがある。**本番に関わる作業は、手動モードで行う。**
+
+### 14.4 この設定でも防げないこと
+
+- Vercelの設定を変更できる人・トークンによる、ONへの変更。
+- ステージ状態のデプロイが作られること自体（公開はされないが、URLは誰でも開ける）。
+- ダッシュボード、REST API、別のツールからのpromote・rollback・alias変更。
