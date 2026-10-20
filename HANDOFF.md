@@ -15,6 +15,7 @@
 - 現在の本番ソースの**永続バックアップは、まだ存在しない**（既存の永続バックアップは10月12日の本番のもの）。
 - SUUMOのデモ2ページ（`/suumo`、`/suumo-response`）は、現在**公開されている**。ユーザーにとって不要なページと確認されているが、今回は削除・非公開化を行わず、状態の記録のみとする。
 - Codex（ChatGPTアプリ）が同じリポジトリで作業している。同時編集に注意する。
+- **Claude Codeの権限設定とGit運用ルールは、2026-10-20に更新済み（下記「14. Claude Code権限設定とGit運用（2026-10-20）」）。本番HPの保護方針は従来どおり維持する。**
 
 ### 2. 本番環境
 
@@ -61,9 +62,9 @@ GitHubの `9b6b611`（`feat(site): publish updated videos and isolate dev build`
 | 項目 | 内容 |
 |---|---|
 | リポジトリ | `tachibana-d/ekusid-website`（Private。ユーザー確認済み） |
-| 作業ブランチ | `claude/ekusid-handoff-2026-10-10`、HEAD `9b6b611e0da7aa61f3a024b69884dbf0c268dce0`。**push済み**（ローカルと同期、upstream設定済み） |
+| 作業ブランチ | `claude/ekusid-handoff-2026-10-10`、**2026-10-20時点の記録**: HEAD `c2cb297`、**push済み**（originの同ブランチと同期、upstream設定済み）。コミット `14970e7`、`63754b1`、`c2cb297` を含む。**最新のHEAD・同期状況は記録に頼らず、作業開始時に `git status --short --branch` と `git log --oneline -5` で確認する** |
 | 他のブランチ | `main` = `ed81b05`、`codex/claude-codex-handoff-2026-10-07` = `ed68236`、`codex/hero-background-text` = `156259f`、`codex/business-realignment` = `ea31362`、`codex/business-realignment-1529` = `4e1c394`（いずれも変更なし） |
-| このブランチのコミット（`ed68236` 以降） | `63ef9a8` フォーム、`9fccde2` ロゴ、`54b8789` Codex表記、`96d236e` PR動画・プラン削除、`0ded63d` OGP、`4fa5204` ブログ、`c7400fd` SUUMOガード、`d25046c` OGP画像、`ba3726b` ロゴ・hero画像、`9b6b611` 10/15の動画・開発ビルド分離 |
+| このブランチのコミット（`ed68236` 以降） | `63ef9a8` フォーム、`9fccde2` ロゴ、`54b8789` Codex表記、`96d236e` PR動画・プラン削除、`0ded63d` OGP、`4fa5204` ブログ、`c7400fd` SUUMOガード、`d25046c` OGP画像、`ba3726b` ロゴ・hero画像、`9b6b611` 10/15の動画・開発ビルド分離／2026-10-15以降: `0d35d90` 引き継ぎ書更新、`14970e7` 共通ナレッジ参照ルール、`63754b1` `settings.local.json` の追跡解除、`c2cb297` `git push` の承認ルール |
 | `main` への統合・Pull Request | **未実施**（PRの有無は未確認） |
 
 ### 6. GitHubと本番の差異
@@ -77,7 +78,7 @@ GitHubの `9b6b611`（`feat(site): publish updated videos and isolate dev build`
 
 Codexまたはユーザーの作業を含む。**削除・整理・上書きしない。`git add .`、`reset`、`clean`、`stash` は使わない。**
 
-- 変更あり: `HANDOFF.md`（Codex期の追記+56行、未コミット。**削除・改変しないこと**。今回の「現在の状態」の追加分と合わせて、コミットはユーザーの承認後）。
+- 変更あり: なし（追跡対象の未コミット変更はない。2026-10-20時点の記録）。ただし `HANDOFF.md` の「履歴（Codex期）」以降の追記は、**削除・改変しないこと**。
 - 未追跡: SUUMO旧版4ディレクトリ（`app/api/suumo-response-before/`、`app/suumo-response-before/`、`components/suumo-response-before/`、`lib/suumo-response-before/`。別リポジトリ `ekusid-suumo-response-before` で管理）、QR素材（`public/ekusid-pr-qr.*`、`public/ekusid-qr.*`、`会社HP_QRコード.svg`）、`cashflow-slide-current.svg`、OGP画像3枚（`public/ogp-ekusid.png`、`-code-x.png`、`-line-clean-20261010.png`）、動画2本（上記）、`scripts/create_one_minute_company_flyer.py` と `scripts/__pycache__/`（Codex由来と見られる）、`2026-10-14_…`・`2026-10-15_…` で始まる面談・提案メモ（6件）。
 - stash 1件（`stash@{0}`、2026-10-08の「backup-before-claude-code」）。現在の作業ツリーの古い一部で、内容は引き継ぎ済み。ユーザーの承認なしに適用・削除しない。
 
@@ -135,12 +136,23 @@ Codexまたはユーザーの作業を含む。**削除・整理・上書きし�
 ### 13. 今後の作業の優先順位と未確認事項
 
 1. 現在の本番ソースの永続バックアップを作成（チェックサム付き）。
-2. この文書の更新（`HANDOFF.md`、`CLAUDE.md`、`docs/deploy-runbook.md`）のコミットを、ユーザーが承認したらコミット・push。
+2. **【完了】** 2026-10-15の本番反映に伴う文書更新（`0d35d90`）と、2026-10-20のClaude Code権限設定・共通ナレッジ参照ルールの更新（`14970e7`、`63754b1`、`c2cb297`）は、コミット・push済み。今後の対応が残るのは、本ファイルと `CLAUDE.md` の「14.」反映分（未コミットの場合は、ユーザーの承認後にコミット・push）と、`docs/deploy-runbook.md` の確認のみ。
 3. 未追跡ファイルの扱い（動画2本、QR、OGP画像、面談メモ、Codexのスクリプト）を、ユーザーと決める。
 4. SUUMOデモページ・APIの扱い（不要と確認済み。方法は未決定）。
 5. `.vercel` の整理と、デプロイ手順の検証（`docs/deploy-runbook.md` の「要検証」）。
 6. `main` への統合・PRの要否。
 7. 未確認: 10/15のデプロイ元、本番の環境変数の設定状況、10/14のPreviewの内容、デモページ内の図面画像の表示、XのTwitter用メタ、`AGENTS.md`・`DESIGN_SPEC.md` の古い記載（旧ドメイン、役職名、モデル表）。
+
+### 14. Claude Code権限設定とGit運用（2026-10-20）
+
+確認日: 2026-10-20（JST）。以下のHEAD・同期状況は**2026-10-20時点の記録**であり、最新の状態は作業開始時にGitで確認する。
+
+- **ブランチとHEAD**: `claude/ekusid-handoff-2026-10-10`、`c2cb297`。GitHub（`tachibana-d/ekusid-website`）の同ブランチと同期済み（追跡対象の未コミット変更なし）。
+- **`.claude/settings.local.json`**: Git追跡を解除済み（`63754b1`）。`.gitignore` に除外ルールを追加。**実ファイルは各Macに残る個人設定**で、リポジトリには含まれない。他の環境では必要に応じて再作成する。
+- **`.claude/settings.json`（共有設定）**: `git push` は承認が必要（ask）。通常の `git push` は、承認画面の表示を実機で確認済み。
+- **force push・ブランチ削除などのdenyルール**（`--force`、`-f`、`--force-with-lease`、`--delete`、`-d`、`--mirror`、`:ref`、`+ref`）は設定済みだが、**実動作は未検証**。拒否を確認する安全な手段がないため、確認できるまで「未検証」として扱い、これらのpushは実行しない。
+- **本番HPの保護**: Vercel関連のask設定とPreToolUseフック（`vercel-guard.py`）は維持。本番デプロイ・ロールバックはユーザーの明示承認が必要という方針は従来どおり。
+- **共通ナレッジ**: `~/works/ekusid-knowledge/INDEX.md` と、そこから明示的に参照される必要なファイルの読み取りに限り、必要な場合のみ参照する（`AGENTS.md`、`CLAUDE.md` §12 を参照）。
 
 ---
 

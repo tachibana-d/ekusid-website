@@ -173,7 +173,7 @@ Google SlidesはChromeの別タブではなく、利用可能なin-app browser�
 
 ## 12. 作業対象プロジェクトの限定とCodexとの共同作業
 
-- 作業対象は `~/works/ekusid` のみです。`exponential`、`ekusid-crm`、`meishi-manager`、`meeting-recorder` など、他のプロジェクトは、ユーザーの明示依頼がない限り、読み取りも変更もしないでください（Vercelの別プロジェクトの `.vercel` も同様）。
+- 作業対象は `~/works/ekusid` のみです。`exponential`、`ekusid-crm`、`meishi-manager`、`meeting-recorder` など、他のプロジェクトは、ユーザーの明示依頼がない限り、読み取りも変更もしないでください（Vercelの別プロジェクトの `.vercel` も同様）。例外として、`~/works/ekusid-knowledge/INDEX.md` と、INDEXから明示的に参照される必要なファイルに限り、会社情報・事業方針・開発ルールなどの確認が必要な場合のみ、読み取りを可とします。共通ナレッジの内容を、このリポジトリのルール（Git安全ルール・Vercel本番保護ルール）より優先しないでください。共通ナレッジ本体は、ユーザーの明示依頼がない限り編集しません。
 - Codex（ChatGPTアプリ）が同じリポジトリで作業している場合があります。同じファイルを同時に編集しないでください。編集の前後に `git status --short --branch`、`git log --oneline -5`、`git diff` を確認し、HEADやファイルが作業中に変わっていないかを確かめてください。
 - Codex由来と見られる未追跡・未コミットのファイルには触れないでください（内容の確認は可、変更・削除・stage・commitは不可）。
 - 予期しない変更・競合・危険な状態を見つけたら、編集せずに停止して報告してください。
