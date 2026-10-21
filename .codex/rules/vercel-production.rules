@@ -1330,3 +1330,88 @@ prefix_rule(
     justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
     match = ["npm exec -- vercel inspect example", "npm exec -- vercel"],
 )
+
+# ---------------------------------------------------------------------------
+# Git push protection added 2026-10-21 (the Vercel rules above are unchanged).
+#
+# Purpose: stop destructive or ref-wide pushes to GitHub, including pushes of
+# local hidden refs (refs/codex/*). prefix_rule matches only the LEADING tokens,
+# so a flag placed after the branch name (`git push origin main --force`) is NOT
+# forbidden here; it is still caught by the catch-all `git push` -> prompt below.
+# The strictest matching decision wins (forbidden > prompt).
+#
+# Known limits (cannot be expressed by prefix_rule, so NOT protected here):
+#   * `/usr/bin/git`, `command git`, `env X=1 git ...`, `git -c k=v push ...`
+#     with arbitrary values, `gh`, `curl` to the GitHub API, aliases and scripts
+#   * `bash -lc` / `sh -c` wrappers: `codex execpolicy check` does not unwrap
+#     them; whether the Codex app evaluates the inner command is unverified
+#   * short combined flags (`-uf`) and `--force-with-lease=<ref>` (prompt only)
+#   * whether the Codex app actually loads this file is unverified
+# Read-only git commands (status, diff, log, fetch, ls-remote, remote -v) are
+# intentionally NOT matched.
+# ---------------------------------------------------------------------------
+
+# 1. Destructive or ref-wide flag right after `push`.
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease", "--mirror", "--delete", "-d", "--prune", "--all", "--tags", "--follow-tags"]],
+    decision = "forbidden",
+    justification = "Force, mirror, delete, prune, --all and --tags pushes are forbidden for Ekusid.",
+    match = [["git", "push", "--force"], ["git", "push", "-f", "origin", "main"], ["git", "push", "--mirror", "origin"], ["git", "push", "--all", "origin"], ["git", "push", "--tags", "origin"], ["git", "push", "--delete", "origin", "x"], ["git", "push", "--prune"], ["git", "push", "--force-with-lease", "origin", "main"], ["git", "push", "--follow-tags"]],
+    not_match = [["git", "push", "origin", "main"], ["git", "status"], ["git", "fetch"], ["git", "diff"], ["git", "log"]],
+)
+
+# 2. The same flags placed right after the remote name.
+prefix_rule(
+    pattern = ["git", "push", ["origin", "suumo-demo", "suumo-response-backup", "business-plan-backup"], ["--force", "-f", "--force-with-lease", "--mirror", "--delete", "-d", "--prune", "--all", "--tags", "--follow-tags"]],
+    decision = "forbidden",
+    justification = "Force, mirror, delete, prune, --all and --tags pushes are forbidden for Ekusid.",
+    match = [["git", "push", "origin", "--force"], ["git", "push", "origin", "--all"], ["git", "push", "origin", "--tags"], ["git", "push", "suumo-demo", "--mirror"]],
+    not_match = [["git", "push", "origin", "main"], ["git", "push", "origin", "claude/ekusid-handoff-2026-10-10"]],
+)
+
+# 3. Wildcard / force / delete refspecs right after the remote name.
+prefix_rule(
+    pattern = ["git", "push", ["origin", "suumo-demo", "suumo-response-backup", "business-plan-backup"], ["refs/*:refs/*", "+refs/*:refs/*", "+main", "+HEAD", "+claude/ekusid-handoff-2026-10-10", ":main", ":claude/ekusid-handoff-2026-10-10"]],
+    decision = "forbidden",
+    justification = "Wildcard, force or delete refspec pushes are forbidden for Ekusid (local refs/codex/* must never be sent).",
+    match = [["git", "push", "origin", "refs/*:refs/*"], ["git", "push", "origin", "+main"], ["git", "push", "origin", ":main"], ["git", "push", "origin", "+refs/*:refs/*"]],
+    not_match = [["git", "push", "origin", "main"]],
+)
+
+# 4. `git -C <this repo> push` with the same destructive flags.
+prefix_rule(
+    pattern = ["git", "-C", [".", "/Users/tachibanadaisuke/works/ekusid"], "push", ["--force", "-f", "--force-with-lease", "--mirror", "--delete", "-d", "--prune", "--all", "--tags", "--follow-tags"]],
+    decision = "forbidden",
+    justification = "Destructive git push via -C is forbidden for Ekusid.",
+    match = [["git", "-C", ".", "push", "--force"], ["git", "-C", "/Users/tachibanadaisuke/works/ekusid", "push", "--mirror"]],
+)
+
+prefix_rule(
+    pattern = ["git", "-C", [".", "/Users/tachibanadaisuke/works/ekusid"], "push", ["origin", "suumo-demo", "suumo-response-backup", "business-plan-backup"], ["--force", "-f", "--force-with-lease", "--mirror", "--delete", "-d", "--prune", "--all", "--tags", "--follow-tags", "refs/*:refs/*", "+refs/*:refs/*", "+main", "+HEAD", ":main"]],
+    decision = "forbidden",
+    justification = "Destructive git push via -C is forbidden for Ekusid.",
+    match = [["git", "-C", ".", "push", "origin", "--force"], ["git", "-C", ".", "push", "origin", "refs/*:refs/*"]],
+)
+
+# 5. Every other git push needs the user's approval.
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Any git push to GitHub needs the user's approval.",
+    match = [["git", "push"], ["git", "push", "origin", "claude/ekusid-handoff-2026-10-10"], ["git", "push", "-u", "origin", "HEAD"]],
+)
+
+# 6. Global git options can hide a push; ask first.
+prefix_rule(
+    pattern = ["git", "-C"],
+    decision = "prompt",
+    justification = "git -C can hide a push; ask the user first.",
+    match = [["git", "-C", "/tmp", "status"]],
+)
+
+prefix_rule(
+    pattern = ["git", "-c"],
+    decision = "prompt",
+    justification = "git -c can hide a push; ask the user first.",
+    match = [["git", "-c", "user.name=x", "push"]],
+)
