@@ -59,7 +59,6 @@
       "Bash(git push * -d *)",
       "Bash(git push --mirror*)",
       "Bash(git push * --mirror*)",
-      "Bash(git push * :*)",
       "Bash(git push * +*)",
       "Bash(git push --all*)",
       "Bash(git push * --all*)",
@@ -69,7 +68,6 @@
       "Bash(git push * --follow-tags*)",
       "Bash(git push --prune*)",
       "Bash(git push * --prune*)",
-      "Bash(git push * refs/*:*)",
       "Bash(git -C * push*--force*)",
       "Bash(git -C * push* -f *)",
       "Bash(git -C * push*--mirror*)",
@@ -79,9 +77,7 @@
       "Bash(git -C * push*--tags*)",
       "Bash(git -C * push*--follow-tags*)",
       "Bash(git -C * push*--prune*)",
-      "Bash(git -C * push* :*)",
       "Bash(git -C * push* +*)",
-      "Bash(git -C * push*refs/*:*)",
       "Bash(git -c * push*--force*)",
       "Bash(git -c * push* -f *)",
       "Bash(git -c * push*--mirror*)",
@@ -91,9 +87,7 @@
       "Bash(git -c * push*--tags*)",
       "Bash(git -c * push*--follow-tags*)",
       "Bash(git -c * push*--prune*)",
-      "Bash(git -c * push* :*)",
-      "Bash(git -c * push* +*)",
-      "Bash(git -c * push*refs/*:*)"
+      "Bash(git -c * push* +*)"
     ]
   },
   "hooks": {
