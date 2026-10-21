@@ -8,11 +8,13 @@
 
 確認日時: 2026-10-15 16時台（JST）。確認は読み取り専用で行い、未確認の事項は「未確認」と明記しています。
 
+**2026-10-21更新**: 本番ソースのバックアップ作成、Vercel APIによる照合、10/19のautoAssign OFF、機密メモの保護（`.gitignore`）を反映しました。該当箇所は本文中で個別に修正し、まとめを「15.」に記載しています。本番のProduction IDとautoAssign設定は、今回は再確認しておらず、**2026-10-19時点の確認情報**です。本番公開の手順は **`docs/deploy-runbook.md` を正本**とします。
+
 ### 1. 要点
 
 - **現在の本番HP（https://ekusid.com）は、ユーザーが2026-10-15に意図的に更新・デプロイしたもので、正常な状態として扱う。** 以前の10月12日の本番などへ、勝手に戻さない（ロールバックは、ユーザーの明示承認があるときだけ）。
 - 現在の本番は、GitHubのHEAD（`9b6b611`）をビルドした結果と、確認した22ページで一致した（下記6）。
-- 現在の本番ソースの**永続バックアップは、まだ存在しない**（既存の永続バックアップは10月12日の本番のもの）。
+- 現在の本番ソースの**永続保存用コピーは、2026-10-15に作成済み**（`~/works/backups/ekusid-production-source-2026-10-15-FSmSto-9b6b611/`。下記8）。
 - SUUMOのデモ2ページ（`/suumo`、`/suumo-response`）は、現在**公開されている**。ユーザーにとって不要なページと確認されているが、今回は削除・非公開化を行わず、状態の記録のみとする。
 - Codex（ChatGPTアプリ）が同じリポジトリで作業している。同時編集に注意する。
 - **Claude Codeの権限設定とGit運用ルールは、2026-10-20に更新済み（下記「14. Claude Code権限設定とGit運用（2026-10-20）」）。本番HPの保護方針は従来どおり維持する。**
@@ -26,7 +28,8 @@
 | **現在のProduction ID** | **`dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY`**（2026-10-15 13:29:52 JST作成、Ready） |
 | デプロイURL | https://ekusid-ftfeqxxyn-ekusid.vercel.app |
 | デプロイ方式 | Vercel CLIによる手動デプロイ（ユーザー申告では、GitHub連携なし。**GitHubへpushしても本番は更新されない**） |
-| 10月15日のデプロイ元ディレクトリ | **未確認**（作業ツリーかどうか、どの場所かは確認できていない） |
+| 10月15日のデプロイ元ディレクトリ | 以前の調査で **`/private/tmp/ekusid-release.DFzqux`** と特定済み（デプロイされたソースファイル92件との照合による）。**このフォルダが現在も存在するかは未確認**。`/private/tmp` は消えることがあるため、永続的な保存先として扱わない |
+| `autoAssignCustomDomains` | **`false`**（2026-10-19に確認。今回は再確認していない）。デプロイと公開切り替え（promote）は別工程で、それぞれ明示承認が必要。手順は `docs/deploy-runbook.md` を参照 |
 
 直近のProductionデプロイ履歴（古い順）:
 
@@ -62,15 +65,16 @@ GitHubの `9b6b611`（`feat(site): publish updated videos and isolate dev build`
 | 項目 | 内容 |
 |---|---|
 | リポジトリ | `tachibana-d/ekusid-website`（Private。ユーザー確認済み） |
-| 作業ブランチ | `claude/ekusid-handoff-2026-10-10`、**2026-10-20時点の記録**: HEAD `c2cb297`、**push済み**（originの同ブランチと同期、upstream設定済み）。コミット `14970e7`、`63754b1`、`c2cb297` を含む。**最新のHEAD・同期状況は記録に頼らず、作業開始時に `git status --short --branch` と `git log --oneline -5` で確認する** |
+| 作業ブランチ | `claude/ekusid-handoff-2026-10-10`、**HEADは作業で変わるため、ここに書かれたIDを最新として扱わない。** 2026-10-21の確認時点では、HEAD `75a27d1`（`.gitignore` の除外ルール追加）で、ローカルのみ（**未push**）。`origin` の同ブランチは `4829dbb`。**最新のHEAD・同期状況は、作業開始時に `git status --short --branch` と `git log --oneline -5` で確認する** |
 | 他のブランチ | `main` = `ed81b05`、`codex/claude-codex-handoff-2026-10-07` = `ed68236`、`codex/hero-background-text` = `156259f`、`codex/business-realignment` = `ea31362`、`codex/business-realignment-1529` = `4e1c394`（いずれも変更なし） |
-| このブランチのコミット（`ed68236` 以降） | `63ef9a8` フォーム、`9fccde2` ロゴ、`54b8789` Codex表記、`96d236e` PR動画・プラン削除、`0ded63d` OGP、`4fa5204` ブログ、`c7400fd` SUUMOガード、`d25046c` OGP画像、`ba3726b` ロゴ・hero画像、`9b6b611` 10/15の動画・開発ビルド分離／2026-10-15以降: `0d35d90` 引き継ぎ書更新、`14970e7` 共通ナレッジ参照ルール、`63754b1` `settings.local.json` の追跡解除、`c2cb297` `git push` の承認ルール |
+| このブランチのコミット（`ed68236` 以降） | `63ef9a8` フォーム、`9fccde2` ロゴ、`54b8789` Codex表記、`96d236e` PR動画・プラン削除、`0ded63d` OGP、`4fa5204` ブログ、`c7400fd` SUUMOガード、`d25046c` OGP画像、`ba3726b` ロゴ・hero画像、`9b6b611` 10/15の動画・開発ビルド分離／2026-10-15以降: `0d35d90` 引き継ぎ書更新、`14970e7` 共通ナレッジ参照ルール、`63754b1` `settings.local.json` の追跡解除、`c2cb297` `git push` の承認ルール／2026-10-20以降: `3e5c8e2` 引き継ぎ書更新、`1935590` Codexの承認ルール強化、`4829dbb` runbook更新、`75a27d1` `.gitignore`（機密メモ・Python生成物の除外） |
 | `main` への統合・Pull Request | **未実施**（PRの有無は未確認） |
 
 ### 6. GitHubと本番の差異
 
 - **挙動の一致**: GitHubのHEAD（`9b6b611`）を `git archive` で展開してビルドし、ローカルで起動して本番と比較した結果、**22ページ（主要8＋`/suumo`＋`/suumo-response`＋記事12）の表示テキスト・OGP/Twitterのメタ・画像URL・リンクが完全に一致**した。動画2本（`ekusid-pr.mp4`、`ekusid-hero-demo-original.mp4`）もSHA-256が本番とGitで一致。主要ルートの応答も一致。
-- **限界**: デプロイされたソースそのものは取得できないため、**挙動による確認**であり、バイト単位の一致ではない。
+- **限界**: 上の22ページ比較は**挙動による確認**であり、バイト単位の一致ではない。
+- **デプロイされたソースの照合（Vercelのデプロイファイル一覧API、読み取りのGET）**: 本番デプロイのソースファイル**92件のうち91件が、コミット `9b6b611` とバイト単位で一致**した。残り1件は、Next.jsが自動生成した `next-env.d.ts`。この方法でVercelから本番のソースを取得・照合できることは確認済み。ただし、取得したソースから本番を復元する手順が完全に検証済みであるわけではない（`docs/deploy-runbook.md` の「要検証」を参照）。
 - **本番に出ていないが、手元にある未追跡のもの**: `public/videos/ekusid-pr-hero-enhanced-1080.mp4`（約44MB、本番は404）、`public/videos/ekusid-suumo-76s-v2.mp4`（約32MB、本番は404。内容は `ekusid-hero-demo-original.mp4` と同一バイト）。
 - **10月12日の永続バックアップとの差**: HEADにあって10月12日のバックアップにないもの＝SUUMOデモ2ページ、SUUMO API 2本（ガード付き）、`data/suumo/extracted/*.json`、`.eslintrc.json`、`app/favicon.ico`、`lib/og-image.tsx`、`ekusid-hero-demo-original.mp4`。内容が変わっているもの＝`app/about/page.tsx`、`app/services/page.tsx`、`next.config.mjs`、`tsconfig.json`、`.gitignore`。
 
@@ -79,7 +83,7 @@ GitHubの `9b6b611`（`feat(site): publish updated videos and isolate dev build`
 Codexまたはユーザーの作業を含む。**削除・整理・上書きしない。`git add .`、`reset`、`clean`、`stash` は使わない。**
 
 - 変更あり: なし（追跡対象の未コミット変更はない。2026-10-20時点の記録）。ただし `HANDOFF.md` の「履歴（Codex期）」以降の追記は、**削除・改変しないこと**。
-- 未追跡: SUUMO旧版4ディレクトリ（`app/api/suumo-response-before/`、`app/suumo-response-before/`、`components/suumo-response-before/`、`lib/suumo-response-before/`。別リポジトリ `ekusid-suumo-response-before` で管理）、QR素材（`public/ekusid-pr-qr.*`、`public/ekusid-qr.*`、`会社HP_QRコード.svg`）、`cashflow-slide-current.svg`、OGP画像3枚（`public/ogp-ekusid.png`、`-code-x.png`、`-line-clean-20261010.png`）、動画2本（上記）、`scripts/create_one_minute_company_flyer.py` と `scripts/__pycache__/`（Codex由来と見られる）、`2026-10-14_…`・`2026-10-15_…` で始まる面談・提案メモ（6件）。
+- 未追跡（**16件**、2026-10-21確認。今回は整理対象外）: SUUMO旧版4ディレクトリ（`app/api/suumo-response-before/`、`app/suumo-response-before/`、`components/suumo-response-before/`、`lib/suumo-response-before/`。別リポジトリ `ekusid-suumo-response-before` で管理）、QR素材（`public/ekusid-pr-qr.*`、`public/ekusid-qr.*`、`会社HP_QRコード.svg`）、`cashflow-slide-current.svg`、OGP画像3枚（`public/ogp-ekusid.png`、`-code-x.png`、`-line-clean-20261010.png`）、動画2本（上記）、`scripts/create_one_minute_company_flyer.py`（Codex由来と見られる）。`scripts/__pycache__/` と、`2026-…` で始まる面談・提案メモ26件は、`.gitignore` で通常の追加対象から除外済み（下記15）。
 - stash 1件（`stash@{0}`、2026-10-08の「backup-before-claude-code」）。現在の作業ツリーの古い一部で、内容は引き継ぎ済み。ユーザーの承認なしに適用・削除しない。
 
 ### 8. 永続バックアップ
@@ -91,9 +95,10 @@ Codexまたはユーザーの作業を含む。**削除・整理・上書きし�
 | `ekusid-contact-release-prod-source-2026-10-10`（＋`.sha256`） | 10/10 19:23の本番（`dpl_7mocpx…`）のソース。**SUUMO APIが公開される版** |
 | `ekusid-prod-baseline-before-suumo-api-off-2026-10-10.txt` | 10/10の本番の状態記録（GETのみ） |
 | `ekusid-handoff-snapshot-2026-10-10`、`ekusid-migration-2026-10-10`、`ekusid-deploy-mirror-backup-2026-10-10` | 作業ツリー・履歴・旧ミラーの保全。**古い状態を含む。デプロイ元にしない** |
+| `ekusid-production-source-2026-10-15-FSmSto-9b6b611/` | **現在の本番（`dpl_FSmSto…`、2026-10-15）のソースの永続保存用コピー**（コミット `9b6b611` の追跡済みファイル108件。`README.md`、`FILE-LIST.txt`、`SHA256SUMS.txt` 付き）。`.vercel` なし。**変更・上書き・削除、およびここからのデプロイをしない** |
 | `exponential-handoff-snapshot-2026-10-10` | 他プロジェクト（対象外） |
 
-**現在の本番（2026-10-15）のソースの永続バックアップは、まだ作成されていない（要作成）**。作成方法は `docs/deploy-runbook.md` を参照。
+現在の本番の保全は完了している（上の表の `ekusid-production-source-2026-10-15-…` の行）。Vercel APIでの照合結果は、上記6を参照。今後、本番が更新された場合は、新しい名前で新しいコピーを作る（作成方法は `docs/deploy-runbook.md` を参照）。
 
 ### 9. SUUMOデモページ・APIの公開状態（記録のみ・今回は変更しない）
 
@@ -135,13 +140,13 @@ Codexまたはユーザーの作業を含む。**削除・整理・上書きし�
 
 ### 13. 今後の作業の優先順位と未確認事項
 
-1. 現在の本番ソースの永続バックアップを作成（チェックサム付き）。
+1. **【完了】** 現在の本番ソースの永続保存用コピーを作成（2026-10-15。チェックサム付き。上記8）。
 2. **【完了】** 2026-10-15の本番反映に伴う文書更新（`0d35d90`）と、2026-10-20のClaude Code権限設定・共通ナレッジ参照ルールの更新（`14970e7`、`63754b1`、`c2cb297`）は、コミット・push済み。今後の対応が残るのは、本ファイルと `CLAUDE.md` の「14.」反映分（未コミットの場合は、ユーザーの承認後にコミット・push）と、`docs/deploy-runbook.md` の確認のみ。
-3. 未追跡ファイルの扱い（動画2本、QR、OGP画像、面談メモ、Codexのスクリプト）を、ユーザーと決める。
+3. 未追跡ファイル16件の扱い（SUUMO旧版、動画2本、QR、OGP旧画像、`cashflow-slide-current.svg`、Codexのスクリプト）を、ユーザーと決める。面談メモ26件は、除外ルールと別フォルダへの保存により対応済み（下記15）。
 4. SUUMOデモページ・APIの扱い（不要と確認済み。方法は未決定）。
 5. `.vercel` の整理と、デプロイ手順の検証（`docs/deploy-runbook.md` の「要検証」）。
 6. `main` への統合・PRの要否。
-7. 未確認: 10/15のデプロイ元、本番の環境変数の設定状況、10/14のPreviewの内容、デモページ内の図面画像の表示、XのTwitter用メタ、`AGENTS.md`・`DESIGN_SPEC.md` の古い記載（旧ドメイン、役職名、モデル表）。
+7. 未確認: 10/15のデプロイ元フォルダ（`/private/tmp/ekusid-release.DFzqux`）が現在も存在するか、本番の環境変数の設定状況、10/14のPreviewの内容、デモページ内の図面画像の表示、XのTwitter用メタ、`AGENTS.md`・`DESIGN_SPEC.md` の古い記載（旧ドメイン、役職名、モデル表）。
 
 ### 14. Claude Code権限設定とGit運用（2026-10-20）
 
@@ -153,6 +158,31 @@ Codexまたはユーザーの作業を含む。**削除・整理・上書きし�
 - **force push・ブランチ削除などのdenyルール**（`--force`、`-f`、`--force-with-lease`、`--delete`、`-d`、`--mirror`、`:ref`、`+ref`）は設定済みだが、**実動作は未検証**。拒否を確認する安全な手段がないため、確認できるまで「未検証」として扱い、これらのpushは実行しない。
 - **本番HPの保護**: Vercel関連のask設定とPreToolUseフック（`vercel-guard.py`）は維持。本番デプロイ・ロールバックはユーザーの明示承認が必要という方針は従来どおり。
 - **共通ナレッジ**: `~/works/ekusid-knowledge/INDEX.md` と、そこから明示的に参照される必要なファイルの読み取りに限り、必要な場合のみ参照する（`AGENTS.md`、`CLAUDE.md` §12 を参照）。
+
+### 15. 本番公開の安全運用と機密資料の保護（2026-10-21更新）
+
+確認日: 2026-10-21（JST）。Vercelの設定値は**2026-10-19時点の確認**で、今回は再確認していない。
+
+**本番公開の運用（正本: `docs/deploy-runbook.md`）**
+
+- `autoAssignCustomDomains=false`（2026-10-19確認）。**ONに戻さない。** デプロイ（ステージ）と公開切り替え（promote）は別工程で、それぞれユーザーの明示承認が必要。手順は runbook の14章を参照（ここには複製しない）。
+- 次回のデプロイは `--prod --skip-domain` を使う方針。**Hobbyでの `vercel promote`、`--skip-domain` の実動作、ステージ運用は未検証。**
+- Codexの実行時ルール（`.codex/rules/`）が実際に適用されるかは**未確認**。force pushなどの `deny` ルールの実動作も**未検証**。
+
+**機密資料（商談・面談メモ）の保護**
+
+- `.gitignore` に除外ルールを追加済み（コミット `75a27d1`。ローカルのみで未push）。ルート直下の日付付き `.md` 26件と `__pycache__/`・`*.pyc` が、通常の追加対象から外れる。
+- 商談・面談メモ26件は、すべて `~/Documents/Ekusid/商談・会議メモ/` に同一内容で保存済み（SHA-256照合済み。うち10/20の講演資料4件は、2026-10-21にコピーして照合）。同フォルダのファイル数は40件（このほかDocuments側にだけある資料14件を含む）。リポジトリ内の元ファイルは削除・移動していない。
+- `.gitignore` は、**未追跡の新規ファイルの誤追加を防ぐだけ**。`git add -f` による強制追加や、すでに追跡されているファイルには効かない。`git add -A` / `git add .` は引き続き使わない。
+- ローカルの隠しref `refs/codex/turn-diffs/*`（19件）のツリーに、面談メモのファイル名が含まれる。**本文もローカルのGit内に保存されている可能性がある**（本文は確認していない）。これらのrefは `origin` にはなく、通常の `git push origin <ブランチ>` では送信されない。**`git push --mirror` や `refs/*` を指定して全refを送る操作は禁止。** これらのrefには触れない・削除しない。
+- `.claude/settings.local.json` はGit管理の対象外（`.gitignore` 済み、追跡解除済み）。各Macに残る個人設定で、不要になった許可設定は整理済み（2026-10-21）。
+- その他の未追跡ファイル16件は、今回は整理対象外（上記7）。
+
+**バックアップ**
+
+- 本番ソースの永続保存用コピー: 上記8。
+- Google Driveへのrcloneバックアップ計画は**中止済み**。**再設定しない。**
+- 外付けSSDのTime Machineバックアップは**未導入**（ユーザー申告。実機では未確認）。
 
 ---
 
