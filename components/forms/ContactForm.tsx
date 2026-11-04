@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { ArrowRight, Loader2 } from "lucide-react";
+import { trackEvent } from "@/components/analytics/GoogleAnalytics";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
@@ -25,6 +26,7 @@ export default function ContactForm() {
   });
   const privacyRef = useRef<HTMLInputElement>(null);
   const submittingRef = useRef(false);
+  const leadSentRef = useRef(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -48,6 +50,10 @@ export default function ContactForm() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json().catch(() => null);
       if (!data || data.success !== true) throw new Error("Unexpected response");
+      if (!leadSentRef.current) {
+        leadSentRef.current = true;
+        trackEvent("generate_lead");
+      }
       setState("success");
     } catch {
       setState("error");
