@@ -1,20 +1,20 @@
 # Ekusid プロジェクト引き継ぎ書
 
-> **最新の状態は、この直下の「現在の状態（2026-10-15）」を参照してください。**
+> **最新の状態は、この直下の「現在の状態（2026-11-04）」を参照してください。**
 > 「履歴（Codex期）」以降は、2026-10-07〜10-10のCodex期の記録をそのまま残したものです。
 > ブランチ・HEAD・push状況・`/private/tmp` のパス・OGP方針など、**古い情報を含みます。現行の手順や現在の状態として扱わないでください。**
 
-## 現在の状態（2026-10-15）
+## 現在の状態（2026-11-04）
 
-確認日時: 2026-10-15 16時台（JST）。確認は読み取り専用で行い、未確認の事項は「未確認」と明記しています。
+確認日時: 2026-11-04 21:30台（JST）。確認は読み取り専用で行い、未確認の事項は「未確認」と明記しています。
 
-**2026-10-21更新**: 本番ソースのバックアップ作成、Vercel APIによる照合、10/19のautoAssign OFF、機密メモの保護（`.gitignore`）を反映しました。該当箇所は本文中で個別に修正し、まとめを「15.」に記載しています。本番のProduction IDとautoAssign設定は、今回は再確認しておらず、**2026-10-19時点の確認情報**です。本番公開の手順は **`docs/deploy-runbook.md` を正本**とします。
+**2026-11-04更新**: GA4導入（`G-L72662SNLL`）、プライバシーポリシー更新をデプロイ。コミット `40804ba`、Production ID `dpl_Db3pmHWX6TWYbTMTqSRrvJXU9Sf9`。autoAssign OFFのまま、promote後も `false` を確認済み。詳細は「16. 2026-11-04 GA4デプロイ」に記載。
 
 ### 1. 要点
 
-- **現在の本番HP（https://ekusid.com）は、ユーザーが2026-10-15に意図的に更新・デプロイしたもので、正常な状態として扱う。** 以前の10月12日の本番などへ、勝手に戻さない（ロールバックは、ユーザーの明示承認があるときだけ）。
-- 現在の本番は、GitHubのHEAD（`9b6b611`）をビルドした結果と、確認した22ページで一致した（下記6）。
-- 現在の本番ソースの**永続保存用コピーは、2026-10-15に作成済み**（`~/works/backups/ekusid-production-source-2026-10-15-FSmSto-9b6b611/`。下記8）。
+- **現在の本番HP（https://ekusid.com）は、ユーザーが2026-11-04に承認・デプロイしたもので、正常な状態として扱う。** 以前の本番などへ、勝手に戻さない（ロールバックは、ユーザーの明示承認があるときだけ）。
+- 現在の本番は、コミット `40804ba`（`feat(analytics): add Google Analytics 4`）をビルドした結果と一致している。
+- 現在の本番ソースの**永続保存用コピーは、2026-10-15に作成済み**（`~/works/backups/ekusid-production-source-2026-10-15-FSmSto-9b6b611/`。下記8）。今回の変更（GA4・プライバシーポリシー）はコミット `40804ba` に含まれており、GitHubリポジトリに保存済み。
 - SUUMOのデモ2ページ（`/suumo`、`/suumo-response`）は、現在**公開されている**。ユーザーにとって不要なページと確認されているが、今回は削除・非公開化を行わず、状態の記録のみとする。
 - Codex（ChatGPTアプリ）が同じリポジトリで作業している。同時編集に注意する。
 - **Claude Codeの権限設定とGit運用ルールは、2026-10-20に更新済み（下記「14. Claude Code権限設定とGit運用（2026-10-20）」）。本番HPの保護方針は従来どおり維持する。**
@@ -25,8 +25,8 @@
 |---|---|
 | 本番URL | https://ekusid.com （別名: https://ekusid.vercel.app、https://ekusid-ekusid.vercel.app） |
 | Vercelプロジェクト | `ekusid`（組織 `ekusid`、ログインアカウント `tachibana-d-8011`） |
-| **現在のProduction ID** | **`dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY`**（2026-10-15 13:29:52 JST作成、Ready） |
-| デプロイURL | https://ekusid-ftfeqxxyn-ekusid.vercel.app |
+| **現在のProduction ID** | **`dpl_Db3pmHWX6TWYbTMTqSRrvJXU9Sf9`**（2026-11-04 21:20:11 JST作成、Ready。promote済み） |
+| デプロイURL | https://ekusid-h4oxh13e9-ekusid.vercel.app |
 | デプロイ方式 | Vercel CLIによる手動デプロイ（ユーザー申告では、GitHub連携なし。**GitHubへpushしても本番は更新されない**） |
 | 10月15日のデプロイ元ディレクトリ | 以前の調査で **`/private/tmp/ekusid-release.DFzqux`** と特定済み（デプロイされたソースファイル92件との照合による）。**このフォルダが現在も存在するかは未確認**。`/private/tmp` は消えることがあるため、永続的な保存先として扱わない |
 | `autoAssignCustomDomains` | **`false`**（2026-10-19に確認。今回は再確認していない）。デプロイと公開切り替え（promote）は別工程で、それぞれ明示承認が必要。手順は `docs/deploy-runbook.md` を参照 |
@@ -38,7 +38,8 @@
 | 2026-10-10 19:23 | `dpl_7mocpx2Uo92DMGfFNYQSNonxCGWn` | 問い合わせフォームの実送信対応 |
 | 2026-10-10 20:45 | `dpl_CrfsEUKjAY3efKkFh8qYdGU3zdpn` | SUUMO API 3本の公開停止版 |
 | 2026-10-12 09:55 | `dpl_6LW1sKgVYWMaYpbzV6uPx2g7RviT` | ロゴ・OGP・ブログ修正版（HP改善版） |
-| **2026-10-15 13:29** | **`dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY`** | **現在**（ユーザーが意図的に実施。下記3） |
+| 2026-10-15 13:29 | `dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY` | 会社紹介動画・SUUMOデモ動画追加版 |
+| **2026-11-04 21:20** | **`dpl_Db3pmHWX6TWYbTMTqSRrvJXU9Sf9`** | **現在**。GA4導入・プライバシーポリシー更新（下記16） |
 
 10月14日には、Previewデプロイが2件ある（内容は未確認）。
 
@@ -525,3 +526,40 @@ Google Slidesの変更履歴、複製、バックアップを重視し、修正�
 - `public/ekusid-pr-qr.png` と `public/ekusid-pr-qr.svg` を追加。QRコードのリンク先は本番動画 `https://ekusid.com/videos/ekusid-pr.mp4`。
 - PNGは印刷・配布用、SVGは拡大して使う用途向け。Webサイトでの公開にはデプロイが必要。
 - 添付元動画と公開用動画のSHA-256は一致。commit/pushおよびデプロイは未実施。
+
+## 16. 2026-11-04 GA4導入デプロイ
+
+### 概要
+
+- **デプロイ日時**: 2026-11-04 21:20:11 JST
+- **コミット**: `40804ba`（`feat(analytics): add Google Analytics 4 (G-L72662SNLL)`）ブランチ: `claude/ekusid-handoff-2026-10-10`
+- **新Production ID**: `dpl_Db3pmHWX6TWYbTMTqSRrvJXU9Sf9`（promote確認済み ✅）
+- **旧Production ID（ロールバック先）**: `dpl_FSmStoNMLrUUSQqmRXoh4yrFPXAY`
+
+### 変更内容
+
+| ファイル | 内容 |
+|---|---|
+| `components/analytics/GoogleAnalytics.tsx`（新規） | GA4スクリプト（`NODE_ENV=production`のみ）|
+| `app/layout.tsx` | `<GoogleAnalytics />`追加 |
+| `app/privacy/page.tsx` | 「6.アクセス解析ツールについて」をGA4・オプトアウト情報に更新 |
+
+### 確認済み事項（2026-11-04 ✅）
+
+- `autoAssignCustomDomains`: promote後も `false` のまま（Node.js REST APIで確認）
+- GA4スクリプト読み込み: `googletagmanager.com/gtag/js?id=G-L72662SNLL`（1本）
+- 初回表示: `google-analytics.com/g/collect`に `en=page_view`、`tid=G-L72662SNLL`、`_s=1` のビーコン送信確認（Performance APIで）
+- SPAナビゲーション（`/` → `/about` のLinkクリック）: `page_view`を1回送信、二重計測なし（fetchインターセプトで）
+- 主要ページ全10件: 200（`/api/contact`はGETで405）
+- SUUMO状態: 変化なし（`/suumo`・`/suumo-response`公開継続）
+
+### 注意事項
+
+- GA4測定IDはコードに直書き（`G-L72662SNLL`）。環境変数には入れていない。
+- ステージURL（`ekusid-h4oxh13e9-ekusid.vercel.app`）へのアクセスも同一GA4プロパティに送信される（Vercel本番ビルドでは`NODE_ENV=production`のため）。GA4側でフィルタを設定する場合は、管理画面の「データフィルタ」でドメインを制限する。
+- SPAナビゲーション時、GA4の`dp`（document path）パラメータは初期ページ（`/`）のまま変わらない既知の挙動あり。`dl`（document location）は正しいURLを送信しており、GA4レポートの「ページの場所」（page_location）は正しく記録される。
+
+### リリースディレクトリ
+
+- 場所: `~/works/ekusid-releases/2026-11-04-40804ba/`
+- `.vercel`は退避済み（`.vercel-deployed-retired/`）。ここからは再デプロイしない。
