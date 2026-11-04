@@ -107,7 +107,7 @@ Codexまたはユーザーの作業を含む。**削除・整理・上書きし�
 
 | 対象 | 2026-10-15の状態 | 備考 |
 |---|---|---|
-| `/suumo`（「SUUMO掲載準備AI デモ」） | **公開（200）** | トップ・ナビ・フッターからのリンクは0件。`noindex` の指定は確認できず。`robots.txt`・`sitemap.xml` は404 |
+| `/suumo`（「SUUMO掲載準備AI デモ」） | **公開（200）** | トップ・ナビ・フッターからのリンクは0件。**`noindex` 未設定（2026-11-04確認）。`sitemap.xml`・`robots.txt` からは除外済み（2026-11-04〜）** |
 | `/suumo-response`（「SUUMO反響対応AI」） | **公開（200）** | 同上 |
 | `/suumo-response-before` | 非公開（404） | 未追跡のコードのみ。別リポジトリで管理 |
 | `/api/suumo/process` | GETで405（ルートは存在） | コード上は、環境変数 `ENABLE_SUUMO_API` が `"true"` のときだけ有効で、それ以外は404。**本番の `ENABLE_SUUMO_API` の設定値は未確認**（確認・変更していない）。POSTは実行していない |
@@ -115,6 +115,19 @@ Codexまたはユーザーの作業を含む。**削除・整理・上書きし�
 | `/api/suumo-response-before/image` | 404 | 同上 |
 
 注意: `ENABLE_SUUMO_API` を `true` にすると、OpenAI・Googleの処理や図面の画像が動作する（認証なし）。**勝手に設定しない。**
+
+**SUUMOデモページの検索除外・今後の対応方針（2026-11-04記録）**
+
+- サイトマップ除外だけでは検索インデックス掲載を防げない（Googlebotはサイトマップ外のURLも直接クロールする）。
+- **推奨対応**: 各ページの metadata に `robots: { index: false, follow: false }` を追加し、`noindex` タグで掲載を拒否する。`robots.txt` の Disallow は **使わない**（Googleは`noindex`をDisallowされたページから読めないため、既存インデックスを削除できなくなる）。クロールは許可しつつ`noindex`を返すのが正しい運用。
+- 実装例（`app/suumo/page.tsx` と `app/suumo-response/page.tsx`に追記）:
+  ```ts
+  export const metadata = {
+    // ...既存の title/description...
+    robots: { index: false, follow: false },
+  };
+  ```
+- 今回は変更せず、ユーザーの承認を得てから別作業として実施する。
 
 ### 10. デプロイ・ロールバック方針
 
