@@ -11,19 +11,17 @@ const footerLinks = {
     { href: "/blog", label: "ブログ" },
     { href: "/contact", label: "お問い合わせ" },
   ],
-  法的情報: [
-    { href: "/privacy", label: "プライバシーポリシー" },
-  ],
+  法的情報: [{ href: "/privacy", label: "プライバシーポリシー" }],
 };
 
 export default function Footer() {
   return (
-    <footer className="bg-navy text-white">
-      <div className="container-base py-16 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 pb-12 border-b border-white/10">
+    <footer className="bg-navy-deep text-white relative overflow-hidden">
+      <div className="container-base pt-20 lg:pt-28 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 pb-14">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4" aria-label="Ekusid ホーム">
+            <Link href="/" className="flex items-center gap-2.5 mb-5" aria-label="Ekusid ホーム">
               <Image
                 src="/ekusid-logo-mark.jpeg"
                 alt=""
@@ -31,12 +29,15 @@ export default function Footer() {
                 height={36}
                 className="h-9 w-9 -translate-y-px rounded-lg object-contain object-center"
               />
+              <span className="font-display text-xl font-semibold tracking-[0.08em]">Ekusid</span>
             </Link>
             <p className="text-white/60 text-sm leading-relaxed">
-              「ITを導入する」から、<br />「ITを成果につなげる」へ。
+              「ITを導入する」から、<br />
+              「ITを成果につなげる」へ。
             </p>
             <p className="text-white/40 text-xs mt-4 leading-relaxed">
-              Codex・AIを不動産業務に組み込み、<br />
+              Codex・AIを不動産業務に組み込み、
+              <br />
               集客から契約まで伴走するパートナー。
             </p>
           </div>
@@ -44,16 +45,17 @@ export default function Footer() {
           {/* Links */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="text-white/40 text-xs font-medium tracking-widest uppercase mb-4">
+              <h3 className="text-white/40 text-xs font-medium tracking-[0.2em] uppercase mb-5">
                 {category}
               </h3>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-3.5">
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-white/70 text-sm hover:text-emerald transition-colors duration-200"
+                      className="group inline-flex items-center gap-2.5 text-white/70 text-sm hover:text-white transition-colors duration-200"
                     >
+                      <span className="w-1 h-1 rounded-full bg-emerald transition-transform duration-300 group-hover:scale-150" />
                       {link.label}
                     </Link>
                   </li>
@@ -63,14 +65,19 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="py-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-white/40 text-xs">
             © {new Date().getFullYear()} 株式会社Ekusid. All rights reserved.
           </p>
-          <p className="text-white/30 text-xs">
-            代表取締役 橘 大輔
-          </p>
+          <p className="text-white/30 text-xs">代表取締役 橘 大輔</p>
         </div>
+      </div>
+
+      {/* Giant watermark word */}
+      <div className="relative select-none pointer-events-none overflow-hidden" aria-hidden="true">
+        <p className="font-display text-white/[0.05] font-semibold leading-[0.8] tracking-tight text-[26vw] lg:text-[340px] text-center -mb-[0.16em]">
+          Ekusid
+        </p>
       </div>
     </footer>
   );

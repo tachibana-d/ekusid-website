@@ -48,7 +48,7 @@ export default function Header() {
     >
       <div className="container-base flex items-center justify-between h-16 lg:h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group" aria-label="Ekusid ホーム">
+        <Link href="/" className="flex items-center gap-2.5 group" aria-label="Ekusid ホーム">
           <Image
             src="/ekusid-logo-mark.jpeg"
             alt=""
@@ -57,15 +57,22 @@ export default function Header() {
             priority
             className="h-9 w-9 -translate-y-px rounded-lg object-contain object-center"
           />
+          <span
+            className={`font-display text-xl font-semibold tracking-[0.08em] transition-colors duration-300 ${
+              isTransparent ? "text-white" : "text-navy"
+            }`}
+          >
+            Ekusid
+          </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-10">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium transition-colors duration-200 hover:text-emerald ${
+              className={`text-[13px] font-medium tracking-[0.14em] transition-colors duration-200 hover:text-emerald ${
                 pathname.startsWith(link.href)
                   ? isTransparent ? "text-white" : "text-navy"
                   : isTransparent ? "text-white/70" : "text-text-gray"
@@ -76,13 +83,14 @@ export default function Header() {
           ))}
           <Link
             href="/contact"
-            className={`inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium rounded-btn transition-all duration-300 hover:-translate-y-0.5 ${
+            className={`group inline-flex items-center gap-2.5 pl-6 pr-4 py-2.5 text-sm font-medium rounded-full transition-all duration-300 ${
               isTransparent
                 ? "border border-white/60 text-white hover:bg-white hover:text-navy"
-                : "bg-navy text-white hover:bg-navy-light hover:shadow-btn"
+                : "bg-navy text-white hover:bg-navy-light"
             }`}
           >
             無料相談
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald transition-transform duration-300 group-hover:translate-x-0.5" />
           </Link>
         </nav>
 

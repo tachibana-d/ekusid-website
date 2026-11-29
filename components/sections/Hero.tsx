@@ -3,105 +3,123 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import styles from "./Hero.module.css";
+import { LineReveal, Parallax } from "@/components/ui/Motion";
 
 export default function Hero() {
   const reducedMotion = useReducedMotion();
+
   return (
-    <section className="relative min-h-[100svh] flex flex-col justify-end bg-navy overflow-hidden">
-      <div aria-hidden="true" className={styles.scene}>
-        <div className={styles.photo}>
-          <Image src="/hero-realestate.webp" alt="" fill priority sizes="100vw" className="object-cover object-[60%_center]" />
-        </div>
-        <div className={styles.glow} />
-        <div className={styles.grid} />
-        <div className={styles.scan} />
-        <div className={styles.dataFlow}>
-          {Array.from({ length: 6 }, (_, index) => <span key={index} />)}
-        </div>
-        <svg className={styles.circuits} viewBox="0 0 1200 800" fill="none" preserveAspectRatio="xMidYMid slice">
-          {["M660 80V200L760 300H1100", "M1200 140H970L860 250V470", "M1180 580H1030L930 480H760"].map((path, i) => (
-            <g key={path}>
-              <path d={path} stroke="currentColor" strokeOpacity="0.18" />
-              <path d={path} pathLength="100" className={styles.signal} style={{ animationDelay: `${i * -3}s` }} />
-            </g>
-          ))}
-          <g className={styles.nodes}>
-            <circle cx="760" cy="300" r="4" />
-            <circle cx="860" cy="250" r="4" />
-            <circle cx="930" cy="480" r="4" />
-          </g>
-        </svg>
-        <div className={styles.rings}><span /><span /></div>
+    <section className="relative min-h-[100svh] flex flex-col justify-end bg-navy-deep overflow-hidden">
+      {/* Background photo with slow scroll parallax */}
+      <div className="absolute inset-0" aria-hidden="true">
+        <Parallax amount={56} className="h-full w-full">
+          <div className="relative h-[112%] w-full -mt-[3%]">
+            <Image
+              src="/hero-realestate-clean.png"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[62%_center]"
+            />
+          </div>
+        </Parallax>
+        {/* Navy wash: heavier on the left where the type sits */}
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy/70 to-navy/25" />
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-navy-deep/90 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy-deep/60 to-transparent" />
       </div>
 
-      {/* Top gradient — header readability (desktop) */}
-      <div className="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-navy/70 to-transparent pointer-events-none z-10" />
-
-      {/* Bottom gradient — content readability on both breakpoints */}
-      <div className="absolute bottom-0 inset-x-0 h-[60%] bg-gradient-to-t from-navy via-navy/80 to-transparent pointer-events-none z-10" />
-
-      {/* Content */}
-      <div className="relative z-20 w-full px-6 pb-12 pt-44 lg:container-base lg:pb-20 lg:px-10">
-        {/* Eyebrow */}
+      {/* Content — left aligned, generous air */}
+      <div className="relative z-20 w-full px-6 pt-40 pb-16 lg:container-base lg:px-10 lg:pb-24">
         <motion.div
-          initial={reducedMotion ? false : { opacity: 1, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-3 mb-5"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className="flex items-center gap-3 mb-7"
         >
-          <span className="w-6 h-px bg-emerald" />
-          <span className="text-emerald text-xs font-medium tracking-[0.2em] uppercase">
+          <span className="w-10 h-px bg-emerald" />
+          <span className="font-display text-emerald text-xs font-medium tracking-[0.3em] uppercase">
             DX × Web Marketing
           </span>
         </motion.div>
 
-        {/* Headline */}
-        <motion.h1
-          initial={reducedMotion ? false : { opacity: 1, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-[clamp(24px,7vw,38px)] lg:text-[68px] xl:text-[80px] font-bold text-white leading-[1.1] tracking-tight mb-4"
-        >
-          「ITを導入する」から、
-          <br />
-          「ITを<span className={styles.highlight}>成果につなげる</span>」へ。
-        </motion.h1>
+        <h1 className="text-white font-bold leading-[1.14] tracking-tight text-[clamp(26px,6vw,72px)] mb-6">
+          <LineReveal delay={0.25} className="whitespace-nowrap">
+            「ITを導入する」から、
+          </LineReveal>
+          <LineReveal delay={0.4} className="whitespace-nowrap">
+            <span>
+              「ITを<span className="text-emerald">成果につなげる</span>」へ。
+            </span>
+          </LineReveal>
+        </h1>
 
-        {/* Subtext */}
         <motion.p
-          initial={reducedMotion ? false : { opacity: 1, y: 16 }}
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="text-white/70 text-base lg:text-lg leading-relaxed mb-7"
+          transition={{ duration: 0.8, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="text-white/70 text-base lg:text-lg leading-[1.9] mb-10 max-w-xl"
         >
           Codex・AIを活かした業務改善と集客戦略で
           <br />
           不動産会社の成長に伴走する、DXパートナー。
         </motion.p>
 
-        {/* CTAs */}
         <motion.div
-          initial={reducedMotion ? false : { opacity: 1, y: 12 }}
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap gap-3"
+          transition={{ duration: 0.8, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center gap-4"
         >
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-emerald text-white text-sm font-medium rounded-btn hover:bg-emerald-light transition-all duration-300 hover:-translate-y-0.5 hover:shadow-btn group"
+            className="group inline-flex items-center gap-3 pl-7 pr-5 py-4 bg-emerald text-white text-sm font-medium rounded-full transition-all duration-300 hover:bg-emerald-light"
           >
             サービスを見る
-            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+            <span className="w-1.5 h-1.5 rounded-full bg-white transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3.5 border border-white/50 text-white text-sm font-medium rounded-btn hover:bg-white/10 hover:border-white transition-all duration-300 hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-3 pl-7 pr-5 py-4 border border-white/50 text-white text-sm font-medium rounded-full transition-all duration-300 hover:bg-white hover:text-navy"
           >
             無料相談
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </motion.div>
+      </div>
+
+      {/* Bottom strip: scroll cue + outline wordmark */}
+      <div className="relative z-20 px-6 lg:container-base lg:px-10 pb-8 flex items-end justify-between gap-6">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.1 }}
+          className="flex items-center gap-3 shrink-0"
+        >
+          <span className="relative flex h-9 w-[1px] overflow-hidden bg-white/20">
+            {!reducedMotion && (
+              <motion.span
+                className="absolute left-0 top-0 h-3 w-[1px] bg-emerald"
+                animate={{ y: [-12, 36] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+              />
+            )}
+          </span>
+          <span className="font-display text-white/50 text-[11px] tracking-[0.3em] uppercase">
+            Scroll
+          </span>
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, delay: 1 }}
+          aria-hidden="true"
+          className="font-display text-outline-white font-semibold uppercase leading-none tracking-tight text-[clamp(28px,6vw,72px)] select-none"
+        >
+          Real Estate × Technology
+        </motion.p>
       </div>
     </section>
   );

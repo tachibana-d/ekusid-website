@@ -46,9 +46,25 @@ body {
   overflow: hidden;
 }
 
+::selection {
+  background: #12b886;
+  color: #ffffff;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Outline-only display type, used for oversized background words */
+  .text-outline-white {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+    color: transparent;
+  }
+
+  .text-outline-navy {
+    -webkit-text-stroke: 1px rgba(15, 39, 71, 0.14);
+    color: transparent;
   }
 
   .container-base {

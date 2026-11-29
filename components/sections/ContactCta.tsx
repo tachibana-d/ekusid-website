@@ -1,40 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { LineReveal, Reveal } from "@/components/ui/Motion";
 
 export default function ContactCta() {
   return (
-    <section className="section-padding bg-white">
-      <div className="container-base">
-        <div className="max-w-2xl mx-auto text-center">
-          <AnimatedSection>
-            <h2 className="text-3xl lg:text-5xl font-bold text-navy leading-tight tracking-tight mb-6">
-              まずはお気軽に
-              <br />
-              ご相談ください。
-            </h2>
-          </AnimatedSection>
+    <section className="bg-navy-deep py-28 lg:py-40 relative overflow-hidden">
+      <span
+        aria-hidden="true"
+        className="font-display text-outline-white absolute -bottom-8 left-0 text-[20vw] lg:text-[220px] font-semibold leading-none select-none pointer-events-none"
+      >
+        Contact
+      </span>
 
-          <AnimatedSection delay={0.1}>
-            <p className="text-text-gray text-base leading-relaxed mb-10">
-              課題が明確でなくても構いません。
-              <br />
-              現状をお聞かせいただくことから始めます。
-            </p>
-          </AnimatedSection>
+      <div className="container-base relative">
+        <Reveal>
+          <p className="font-display text-emerald text-xs font-medium tracking-[0.3em] uppercase mb-8">
+            Contact
+          </p>
+        </Reveal>
 
-          <AnimatedSection delay={0.2}>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-navy text-white text-sm font-medium rounded-btn hover:bg-navy-light transition-all duration-300 hover:-translate-y-0.5 hover:shadow-btn group"
-            >
-              30分無料相談はこちら
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </AnimatedSection>
-        </div>
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.25] tracking-tight mb-8">
+          <LineReveal>まずはお気軽に</LineReveal>
+          <LineReveal delay={0.12}>ご相談ください。</LineReveal>
+        </h2>
+
+        <Reveal delay={0.2}>
+          <p className="text-white/60 text-base leading-[2] mb-12">
+            課題が明確でなくても構いません。
+            <br />
+            現状をお聞かせいただくことから始めます。
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.3}>
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-3 pl-8 pr-6 py-4 bg-emerald text-white text-sm font-medium rounded-full transition-colors duration-300 hover:bg-emerald-light"
+          >
+            30分無料相談はこちら
+            <span className="w-1.5 h-1.5 rounded-full bg-white transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );
