@@ -187,6 +187,10 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
         />
       </svg>
 
+      {/* Radial glow behind the lockup, echoing the light around the
+          mark in the brand banner so the photo sits in the same gradient */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_58%_48%_at_50%_38%,rgba(10,50,120,0.55),rgba(7,25,60,0.25)_55%,transparent_78%)]" />
+
       {/* Center stage: mark + wordmark, grid-centered on the full viewport */}
       <motion.div
         className="relative z-10 grid h-full w-full place-items-center px-6"
@@ -233,9 +237,9 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
                 src="/ekusid-mark-glow.png"
                 alt=""
                 width={626}
-                height={745}
+                height={842}
                 priority
-                className="h-[17rem] w-auto sm:h-[18rem]"
+                className="h-[19rem] w-auto sm:h-[20rem]"
               />
             </motion.div>
             {!reduced && (
