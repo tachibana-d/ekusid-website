@@ -31,7 +31,7 @@ export function SectionHead({ en, ja, dark = false, className = "" }: SectionHea
   return (
     <div className={`flex flex-wrap items-end gap-x-8 gap-y-3 ${className}`}>
       <span
-        className={`font-display text-6xl sm:text-7xl lg:text-8xl font-semibold leading-[0.95] tracking-tight ${
+        className={`font-display text-7xl sm:text-8xl lg:text-9xl font-semibold leading-[0.95] tracking-tight ${
           dark ? "text-white" : "text-navy"
         }`}
       >

@@ -4,7 +4,7 @@ import { Drift, LineReveal, Reveal } from "@/components/ui/Motion";
 
 export default function Message() {
   return (
-    <section className="relative bg-[#F2F7F4] py-28 lg:py-44 overflow-hidden">
+    <section className="relative bg-[#F2F7F4] py-28 lg:py-56 overflow-hidden">
       {/* Drifting outline type behind the statement */}
       <Drift
         amount={70}

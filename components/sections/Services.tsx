@@ -42,7 +42,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="bg-white py-28 lg:py-44 border-t border-border-base">
+    <section className="bg-white py-28 lg:py-56 border-t border-border-base">
       <div className="container-base">
         <Reveal>
           <SectionHead en="Services" ja="サービス" className="mb-6" />
@@ -54,10 +54,10 @@ export default function Services() {
         <div className="flex flex-col gap-24 lg:gap-36">
           {services.map((service) => (
             <article key={service.number}>
-              {/* Panoramic photo at (near-)native ratio — edges stay intact */}
+              {/* Full-bleed panoramic photo at (near-)native ratio — edges stay intact */}
               <Reveal y={52} className="mb-10 lg:mb-12">
                 <Link href={service.href} className="group block" aria-label={service.title}>
-                  <div className={`relative ${service.imageRatio} overflow-hidden`}>
+                  <div className={`relative ${service.imageRatio} overflow-hidden w-screen max-w-none left-1/2 -translate-x-1/2`}>
                     <Parallax amount={20} className="absolute inset-0">
                       <div className="relative h-[108%] w-full -mt-[2%]">
                         <Image

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionHead } from "@/components/ui/SectionLabel";
-import { LineReveal, Parallax, Reveal } from "@/components/ui/Motion";
+import { LineReveal, Reveal } from "@/components/ui/Motion";
 
 const pillars = [
   { label: "AI・IT導入", sub: "業務に組み込む設計" },
@@ -14,7 +14,7 @@ const pillars = [
 
 export default function About() {
   return (
-    <section className="bg-white py-28 lg:py-44">
+    <section className="bg-white py-28 lg:py-56">
       <div className="container-base">
         <Reveal>
           <SectionHead en="About" ja="会社について" className="mb-14 lg:mb-20" />
@@ -27,20 +27,16 @@ export default function About() {
           </LineReveal>
         </h2>
 
-        {/* Panoramic photo at its native wide ratio — no hard cropping */}
+        {/* Full-bleed panoramic photo at exactly its native ratio — zero cropping */}
         <Reveal y={48} className="mb-14 lg:mb-20">
-          <div className="relative aspect-[1920/660] overflow-hidden">
-            <Parallax amount={22} className="absolute inset-0">
-              <div className="relative h-[108%] w-full -mt-[2%]">
-                <Image
-                  src="/about-bg.webp"
-                  alt="Ekusidの支援イメージ"
-                  fill
-                  sizes="100vw"
-                  className="object-cover"
-                />
-              </div>
-            </Parallax>
+          <div className="relative aspect-[1920/660] overflow-hidden w-screen max-w-none left-1/2 -translate-x-1/2">
+            <Image
+              src="/about-bg.webp"
+              alt="Ekusidの支援イメージ"
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
           </div>
         </Reveal>
 

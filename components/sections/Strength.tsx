@@ -28,7 +28,7 @@ const strengths = [
 
 export default function Strength() {
   return (
-    <section className="relative bg-navy py-28 lg:py-44 overflow-hidden">
+    <section className="relative bg-navy py-28 lg:py-56 overflow-hidden">
       {/* Oversized ghost type in the background */}
       <span
         aria-hidden="true"
