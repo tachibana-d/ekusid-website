@@ -155,16 +155,10 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
             <Image
               src="/ekusid-mark-glow.png"
               alt=""
-              width={368}
+              width={354}
               height={357}
               priority
               className="h-24 w-auto sm:h-32"
-              style={{
-                WebkitMaskImage:
-                  "radial-gradient(ellipse 68% 68% at 50% 50%, black 58%, transparent 78%)",
-                maskImage:
-                  "radial-gradient(ellipse 68% 68% at 50% 50%, black 58%, transparent 78%)",
-              }}
             />
           </motion.div>
 
