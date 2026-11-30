@@ -3,8 +3,8 @@ import Image from "next/image";
 
 const footerLinks = {
   サービス: [
-    { href: "/services/dx-consulting", label: "Codex導入・活用支援" },
-    { href: "/services/web-marketing", label: "集客・マーケティング支援" },
+    { href: "/services/dx-consulting", label: "AI・IT導入支援" },
+    { href: "/services/web-marketing", label: "SNS集客支援" },
   ],
   会社情報: [
     { href: "/about", label: "会社概要" },
@@ -36,7 +36,7 @@ export default function Footer() {
               「ITを成果につなげる」へ。
             </p>
             <p className="text-white/40 text-xs mt-4 leading-relaxed">
-              Codex・AIを不動産業務に組み込み、
+              AI・ITを不動産業務に組み込み、
               <br />
               集客から契約まで伴走するパートナー。
             </p>

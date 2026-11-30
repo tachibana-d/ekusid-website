@@ -9,8 +9,8 @@ type FormState = "idle" | "loading" | "success" | "error";
 
 const inquiryTypes = [
   { value: "", label: "選択してください" },
-  { value: "codex-consulting", label: "Codex導入・活用コンサルティング" },
-  { value: "marketing-support", label: "集客・マーケティング支援" },
+  { value: "codex-consulting", label: "AI・IT導入支援" },
+  { value: "marketing-support", label: "SNS集客支援" },
   { value: "other", label: "その他" },
 ];
 

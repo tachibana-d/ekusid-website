@@ -30,7 +30,7 @@ export default function Message() {
         <Reveal delay={0.2}>
           <p className="text-text-gray text-base lg:text-lg leading-[2] max-w-2xl">
             私たちは、お客様とともに未来を創るパートナーであり続けます。
-            不動産業界の知見とCodex・AIを融合し、
+            不動産業界の知見とAI・ITを融合し、
             集客から契約までの業務を、成果へつなげ続けます。
           </p>
         </Reveal>
