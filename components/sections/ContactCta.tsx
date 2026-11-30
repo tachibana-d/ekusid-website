@@ -9,7 +9,7 @@ export default function ContactCta() {
     <section className="bg-navy-deep py-28 lg:py-40 relative overflow-hidden">
       <span
         aria-hidden="true"
-        className="font-display text-outline-white absolute -bottom-8 left-0 text-[20vw] lg:text-[220px] font-semibold leading-none select-none pointer-events-none"
+        className="font-display text-outline-white block mt-20 lg:mt-28 text-[20vw] lg:text-[220px] font-semibold leading-none select-none pointer-events-none"
       >
         Contact
       </span>

@@ -1,8 +1,8 @@
 const words = [
   { text: "Real Estate", outline: false },
   { text: "×", outline: false },
-  { text: "Technology", outline: true },
-  { text: "AI Support", outline: true },
+  { text: "Technology", outline: false },
+  { text: "AI Support", outline: false },
   { text: "×", outline: false },
   { text: "SNS Marketing", outline: false },
 ];
@@ -14,7 +14,7 @@ function Row({ ariaHidden = false }: { ariaHidden?: boolean }) {
         <span key={i} className="flex items-center">
           <span
             className={`font-display text-[clamp(30px,4.6vw,58px)] font-semibold uppercase leading-none tracking-tight ${
-              word.outline ? "text-outline-white" : "text-white/85"
+              word.outline ? "text-outline-white" : "text-white"
             }`}
           >
             {word.text}

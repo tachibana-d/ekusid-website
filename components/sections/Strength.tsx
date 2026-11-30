@@ -32,7 +32,7 @@ export default function Strength() {
       {/* Oversized ghost type in the background */}
       <span
         aria-hidden="true"
-        className="font-display text-outline-white absolute -top-4 right-0 text-[22vw] lg:text-[240px] font-semibold leading-none select-none pointer-events-none"
+        className="font-display text-outline-white absolute top-0 right-0 text-[22vw] lg:text-[240px] font-semibold leading-none select-none pointer-events-none"
       >
         Why
       </span>

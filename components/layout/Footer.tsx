@@ -77,7 +77,7 @@ export default function Footer() {
 
       {/* Giant watermark word */}
       <div className="relative select-none pointer-events-none overflow-hidden" aria-hidden="true">
-        <p className="font-display text-white/[0.05] font-semibold leading-[0.8] tracking-tight text-[22vw] lg:text-[340px] text-center -mb-[0.24em]">
+        <p className="font-display text-white/[0.05] font-semibold leading-none tracking-tight text-[22vw] lg:text-[340px] text-center">
           Ekusid
         </p>
       </div>
