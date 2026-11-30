@@ -104,27 +104,6 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
       transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
       aria-hidden="true"
     >
-      {/* Ambient glows drifting slowly */}
-      {!reduced && (
-        <>
-          <motion.div
-            className="absolute left-1/2 top-[-32%] h-[36rem] w-[62rem] -translate-x-1/2 rounded-full bg-[#003991]/45 blur-[120px]"
-            animate={{ y: [0, 36, 0], opacity: [0.6, 0.95, 0.6] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.div
-            className="absolute -left-48 top-[16%] h-[30rem] w-[30rem] rounded-full bg-emerald/20 blur-[120px]"
-            animate={{ x: [0, 70, 0], y: [0, 30, 0], opacity: [0.4, 0.7, 0.4] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.div
-            className="absolute -right-48 bottom-[-25%] h-[38rem] w-[38rem] rounded-full bg-[#0042A1]/30 blur-[130px]"
-            animate={{ x: [0, -80, 0], y: [0, -30, 0], opacity: [0.6, 1, 0.6] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </>
-      )}
-
       {/* Light trails drawing themselves across the screen */}
       <svg
         className="absolute inset-0 h-full w-full"
