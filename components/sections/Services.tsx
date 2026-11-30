@@ -18,7 +18,7 @@ const services = [
       "研修・運用定着",
     ],
     href: "/services/dx-consulting",
-    image: "/dx-consulting-bg.webp",
+    image: "/service-ai-photo.webp",
     imageAlt: "AI・IT導入支援のイメージ",
     imageRatio: "aspect-[1920/780]",
   },
@@ -34,9 +34,14 @@ const services = [
       "HP・LINEへの導線設計",
     ],
     href: "/services/web-marketing",
-    image: "/web-marketing-bg.webp",
+    image: "/service-sns-photo.webp",
     imageAlt: "SNS集客支援のイメージ",
     imageRatio: "aspect-[1920/640]",
+    platforms: [
+      { name: "Instagram", caption: "物件と会社の魅力を発信" },
+      { name: "TikTok", caption: "物件紹介動画で届ける" },
+      { name: "Meta広告", caption: "商圏エリアに絞って配信" },
+    ],
   },
 ];
 
@@ -93,6 +98,22 @@ export default function Services() {
                 </div>
 
                 <div>
+                  {"platforms" in service && service.platforms && (
+                    <Reveal delay={0.1}>
+                      <div className="grid grid-cols-3 gap-4 mb-8">
+                        {service.platforms.map((platform) => (
+                          <div key={platform.name} className="border-t-2 border-navy pt-3">
+                            <p className="font-display text-lg lg:text-[22px] font-semibold text-navy leading-tight">
+                              {platform.name}
+                            </p>
+                            <p className="text-[11px] text-text-gray mt-1.5 leading-relaxed">
+                              {platform.caption}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </Reveal>
+                  )}
                   <Reveal delay={0.12}>
                     <ul className="border-t border-border-base mb-8">
                       {service.items.map((item) => (

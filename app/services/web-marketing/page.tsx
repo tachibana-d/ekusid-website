@@ -71,7 +71,7 @@ export default function WebMarketingPage() {
       {/* Hero */}
       <section className="pt-40 pb-20 bg-navy text-white overflow-hidden relative min-h-[640px] flex items-end">
         <div className="absolute inset-0 overflow-hidden">
-          <AnimatedHeroImage src="/web-marketing-bg.webp" />
+          <AnimatedHeroImage src="/service-sns-photo.webp" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy/92 via-navy/70 to-navy/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent" />
         </div>

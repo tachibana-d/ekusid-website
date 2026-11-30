@@ -31,7 +31,7 @@ export default function About() {
         <Reveal y={48} className="mb-14 lg:mb-20">
           <div className="relative aspect-[1920/660] overflow-hidden w-screen max-w-none left-1/2 -translate-x-1/2">
             <Image
-              src="/about-bg.webp"
+              src="/about-photo.webp"
               alt="Ekusidの支援イメージ"
               fill
               sizes="100vw"
