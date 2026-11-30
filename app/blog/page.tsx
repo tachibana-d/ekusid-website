@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
-import SectionLabel from "@/components/ui/SectionLabel";
 import BlogArticleImage from "@/components/ui/BlogArticleImage";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import PageHero from "@/components/ui/PageHero";
+import ContactCta from "@/components/sections/ContactCta";
+import { Reveal } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
   title: "ブログ",
@@ -79,6 +80,20 @@ const posts = [
   },
 ];
 
+type Post = (typeof posts)[number];
+
+function PostMeta({ post, className = "" }: { post: Post; className?: string }) {
+  return (
+    <div className={`flex items-center gap-3 text-xs text-text-gray ${className}`}>
+      <span>{post.date}</span>
+      <span className="flex items-center gap-1">
+        <Clock size={12} />
+        {post.readTime}
+      </span>
+    </div>
+  );
+}
+
 export default function BlogPage({ searchParams }: { searchParams: { category?: string | string[] } }) {
   const requestedCategory = searchParams.category;
   const selectedCategory = typeof requestedCategory === "string" && categories.includes(requestedCategory)
@@ -87,39 +102,30 @@ export default function BlogPage({ searchParams }: { searchParams: { category?: 
   const filteredPosts = selectedCategory === "すべて"
     ? posts
     : posts.filter((post) => post.category === selectedCategory);
+  const featured = selectedCategory === "すべて" ? filteredPosts[0] : undefined;
+  const gridPosts = featured ? filteredPosts.slice(1) : filteredPosts;
   return (
     <>
-      {/* Hero */}
-      <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 bg-white">
-        <div className="container-base">
-          <AnimatedSection>
-            <SectionLabel>Blog</SectionLabel>
-          </AnimatedSection>
-          <AnimatedSection delay={0.1}>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mt-2">
-              お役立ち情報
-            </h1>
-          </AnimatedSection>
-          <AnimatedSection delay={0.2}>
-            <p className="text-text-gray text-lg leading-relaxed mt-4 max-w-xl">
-              DX・業務改善・Webマーケティング・不動産×ITに関する
-              実践的な情報を発信しています。
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <PageHero
+        compact
+        label="Blog"
+        ghost="Blog"
+        image="/hero-bg.webp"
+        title={["お役立ち情報"]}
+        lead="DX・業務改善・Webマーケティング・不動産×ITに関する実践的な情報を発信しています。"
+      />
 
       {/* Category Filter */}
-      <section className="pb-4 bg-white sticky top-16 lg:top-20 z-40 border-b border-border-base">
+      <section className="sticky top-16 z-40 border-b border-border-base bg-white pb-4 pt-4 lg:top-20">
         <div className="container-base">
-          <nav aria-label="ブログのカテゴリ" className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+          <nav aria-label="ブログのカテゴリ" className="scrollbar-hide flex gap-2 overflow-x-auto pb-1">
             {categories.map((cat) => (
               <Link
                 key={cat}
                 href={cat === "すべて" ? "/blog" : `/blog?category=${encodeURIComponent(cat)}`}
                 scroll={false}
                 aria-current={selectedCategory === cat ? "page" : undefined}
-                className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald focus-visible:outline-offset-2 ${
+                className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald focus-visible:outline-offset-2 ${
                   selectedCategory === cat
                     ? "bg-navy text-white"
                     : "bg-bg-light text-text-gray hover:bg-navy/5 hover:text-navy"
@@ -132,74 +138,92 @@ export default function BlogPage({ searchParams }: { searchParams: { category?: 
         </div>
       </section>
 
-      {/* Posts Grid */}
+      {/* Posts */}
       <section className="section-padding bg-bg-light">
         <div className="container-base">
-          <p role="status" className="text-text-gray text-sm mb-6">{selectedCategory}：{filteredPosts.length}件の記事</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPosts.map((post) => (
-              <div key={post.slug}>
+          <p role="status" className="mb-6 text-sm text-text-gray">{selectedCategory}：{filteredPosts.length}件の記事</p>
+
+          {/* Featured (latest) article */}
+          {featured && (
+            <Reveal className="mb-8">
+              <Link
+                href={`/${featured.slug}`}
+                className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white transition-all duration-300 hover:border-emerald hover:shadow-card-hover lg:grid-cols-5"
+              >
+                <div className="overflow-hidden lg:col-span-2">
+                  <div className="transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                    <BlogArticleImage slug={featured.slug} />
+                  </div>
+                </div>
+                <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-3">
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="font-display rounded-full bg-navy px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-white">
+                      Latest
+                    </span>
+                    <span className="text-xs font-medium text-emerald">{featured.category}</span>
+                  </div>
+                  <h2 className="mb-3 text-xl font-bold leading-snug text-navy transition-colors group-hover:text-emerald sm:text-2xl lg:text-[28px]">
+                    {featured.title}
+                  </h2>
+                  <p className="mb-6 text-sm leading-[1.9] text-text-gray line-clamp-3">
+                    {featured.excerpt}
+                  </p>
+                  <div className="flex items-center justify-between border-t border-border-base pt-4">
+                    <PostMeta post={featured} />
+                    <span className="inline-flex items-center gap-2 text-sm font-medium text-emerald">
+                      記事を読む
+                      <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </Reveal>
+          )}
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {gridPosts.map((post, i) => (
+              <Reveal key={post.slug} delay={(i % 3) * 0.08} className="h-full">
                 <Link
                   href={`/${post.slug}`}
-                  className="group flex flex-col bg-white rounded-card border border-border-base hover:border-emerald hover:shadow-card-hover transition-all duration-300 overflow-hidden h-full"
+                  className="group flex h-full flex-col overflow-hidden rounded-card border border-border-base bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emerald hover:shadow-card-hover"
                 >
-                  <BlogArticleImage slug={post.slug} />
+                  <div className="overflow-hidden">
+                    <div className="transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                      <BlogArticleImage slug={post.slug} />
+                    </div>
+                  </div>
 
-                  <div className="p-6 flex flex-col flex-1">
-                    <h2 className="text-navy font-bold text-base leading-snug mb-3 group-hover:text-emerald transition-colors line-clamp-2">
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="mb-3 text-xs font-medium text-emerald">{post.category}</span>
+                    <h2 className="mb-3 text-base font-bold leading-snug text-navy transition-colors line-clamp-2 group-hover:text-emerald">
                       {post.title}
                     </h2>
-                    <p className="text-text-gray text-sm leading-relaxed mb-4 flex-1 line-clamp-3">
+                    <p className="mb-4 flex-1 text-sm leading-relaxed text-text-gray line-clamp-3">
                       {post.excerpt}
                     </p>
-                    <div className="flex items-center justify-between pt-4 border-t border-border-base">
-                      <div className="flex items-center gap-3 text-xs text-text-gray">
-                        <span>{post.date}</span>
-                        <span className="flex items-center gap-1">
-                          <Clock size={12} />
-                          {post.readTime}
-                        </span>
-                      </div>
+                    <div className="flex items-center justify-between border-t border-border-base pt-4">
+                      <PostMeta post={post} />
                       <ArrowRight
                         size={14}
-                        className="text-emerald opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200"
+                        className="text-emerald opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100"
                       />
                     </div>
                   </div>
                 </Link>
-              </div>
+              </Reveal>
             ))}
           </div>
 
           {/* Coming Soon note */}
-          <AnimatedSection delay={0.3}>
-            <p className="text-center text-text-gray text-sm mt-12">
+          <Reveal delay={0.2}>
+            <p className="mt-12 text-center text-sm text-text-gray">
               新しい記事を定期的に更新していきます。
             </p>
-          </AnimatedSection>
+          </Reveal>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-24 bg-white text-center">
-        <div className="container-base">
-          <AnimatedSection>
-            <h2 className="text-3xl font-bold text-navy mb-4">
-              DXやWebのことでお困りですか？
-            </h2>
-            <p className="text-text-gray mb-8">
-              まずはお気軽にご相談ください。
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-navy text-white text-sm font-medium rounded-btn hover:bg-navy-light transition-all duration-300 hover:-translate-y-0.5 group"
-            >
-              無料相談はこちら
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </AnimatedSection>
-        </div>
-      </section>
+      <ContactCta />
     </>
   );
 }

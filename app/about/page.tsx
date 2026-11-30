@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import SectionLabel from "@/components/ui/SectionLabel";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
-import AboutHero from "@/components/sections/AboutHero";
-import Link from "next/link";
+import PageHero, { GhostText } from "@/components/ui/PageHero";
+import ContactCta from "@/components/sections/ContactCta";
+import { Reveal } from "@/components/ui/Motion";
 import Image from "next/image";
-import { ArrowRight, Award, TrendingUp, Building2 } from "lucide-react";
+import { Award, TrendingUp, Building2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "会社概要",
@@ -74,45 +74,52 @@ const career = [
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <AboutHero />
+      <PageHero
+        label="About Ekusid"
+        ghost="About"
+        image="/about-photo.webp"
+        title={["ITで、企業を", "進化させる。"]}
+        lead="不動産業界の現場を知るプロが、テクノロジーで課題を解決します。"
+      />
 
       {/* Mission / Vision / Value */}
-      <section className="py-20 bg-bg-light">
-        <div className="container-base">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="section-padding relative overflow-hidden bg-bg-light">
+        <GhostText word="Values" className="right-0 top-4 lg:top-0" />
+        <div className="container-base relative">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {values.map((v, i) => (
-              <AnimatedSection key={v.title} delay={i * 0.1}>
-                <div className="bg-white rounded-card p-8 h-full border border-border-base">
-                  <p className="text-emerald text-xs font-medium tracking-[0.15em] uppercase mb-4">
+              <Reveal key={v.title} delay={i * 0.1} className="h-full">
+                <div className="h-full rounded-card border border-border-base bg-white p-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:shadow-card-hover">
+                  <p className="font-display mb-4 text-xs font-medium uppercase tracking-[0.15em] text-emerald">
                     {v.title}
                   </p>
-                  <p className="text-navy font-medium text-base leading-relaxed">{v.body}</p>
+                  <p className="text-base font-medium leading-[1.9] text-navy">{v.body}</p>
                 </div>
-              </AnimatedSection>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Company PR video */}
-      <section id="company-pr" className="section-padding bg-white">
-        <div className="container-base">
-          <div className="max-w-4xl mx-auto">
-            <AnimatedSection>
-              <div className="text-center mb-8 sm:mb-10">
-                <div className="flex justify-center mb-2">
+      <section id="company-pr" className="section-padding relative overflow-hidden bg-white">
+        <GhostText word="Company" className="right-0 top-4 lg:top-0" />
+        <div className="container-base relative">
+          <div className="mx-auto max-w-4xl">
+            <Reveal>
+              <div className="mb-8 text-center sm:mb-10">
+                <div className="mb-2 flex justify-center">
                   <SectionLabel>Company PR</SectionLabel>
                 </div>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy mt-2">
+                <h2 className="mt-2 text-2xl font-bold text-navy sm:text-3xl lg:text-4xl">
                   会社紹介動画
                 </h2>
-                <p className="mt-4 text-text-gray text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                <p className="mx-auto mt-4 max-w-2xl text-sm leading-[1.9] text-text-gray sm:text-base">
                   Ekusidが不動産会社向けに提供するAI・IT導入支援を、音声付きの映像でご紹介します。業務効率化と集客支援を通じて、問い合わせから契約までの流れを整え、現場に定着する仕組みづくりを支援します。
                 </p>
               </div>
-            </AnimatedSection>
-            <AnimatedSection delay={0.1}>
+            </Reveal>
+            <Reveal delay={0.1}>
               <div className="overflow-hidden rounded-card border border-border-base bg-black shadow-card">
                 <video
                   className="aspect-video w-full"
@@ -125,49 +132,50 @@ export default function AboutPage() {
                   お使いのブラウザは動画再生に対応していません。
                 </video>
               </div>
-            </AnimatedSection>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* Representative Profile */}
-      <section className="section-padding bg-white">
-        <div className="container-base">
-          <AnimatedSection>
-            <div className="flex justify-center mb-2">
+      <section className="section-padding relative overflow-hidden bg-bg-light">
+        <GhostText word="Profile" className="right-0 top-4 lg:top-0" />
+        <div className="container-base relative">
+          <Reveal>
+            <div className="mb-2 flex justify-center">
               <SectionLabel>Representative</SectionLabel>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy text-center mt-2 mb-10 sm:mb-14">
+            <h2 className="mb-10 mt-2 text-center text-2xl font-bold text-navy sm:mb-14 sm:text-3xl lg:text-4xl">
               代表者プロフィール
             </h2>
-          </AnimatedSection>
+          </Reveal>
 
-          <div className="max-w-4xl mx-auto">
+          <div className="mx-auto max-w-4xl">
             {/* Profile header */}
-            <AnimatedSection delay={0.1}>
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 mb-10 sm:mb-12 p-6 sm:p-10 bg-bg-light rounded-card border border-border-base">
-                <div className="relative shrink-0 w-32 h-32 overflow-hidden rounded-full bg-white">
+            <Reveal delay={0.1}>
+              <div className="mb-10 flex flex-col items-center gap-6 rounded-card border border-border-base bg-white p-6 sm:mb-12 sm:flex-row sm:items-start sm:gap-8 sm:p-10">
+                <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full bg-bg-light">
                   <Image
                     src="/representative-profile-white.png"
                     alt="代表取締役 橘大輔"
                     width={2432}
                     height={3648}
-                    className="w-full h-full object-contain"
+                    className="h-full w-full object-contain"
                   />
                 </div>
                 <div className="text-center sm:text-left">
-                  <p className="text-emerald text-xs font-medium tracking-[0.2em] uppercase mb-1">
+                  <p className="mb-1 text-xs font-medium uppercase tracking-[0.2em] text-emerald">
                     Representative
                   </p>
-                  <h3 className="text-2xl font-bold text-navy mb-0.5">橘 大輔</h3>
-                  <p className="text-text-gray text-sm mb-5">Daisuke Tachibana — 代表取締役 / 株式会社Ekusid</p>
+                  <h3 className="mb-0.5 text-2xl font-bold text-navy">橘 大輔</h3>
+                  <p className="mb-5 text-sm text-text-gray">Daisuke Tachibana — 代表取締役 / 株式会社Ekusid</p>
                   {/* License badges */}
-                  <div className="flex flex-wrap justify-center sm:justify-start gap-2">
+                  <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
                     {licenses.map((license) => (
                       <span
                         key={license}
                         title={license}
-                        className="text-[11px] font-medium text-navy bg-navy/8 border border-navy/15 px-3 py-1 rounded-full"
+                        className="rounded-full border border-navy/15 bg-navy/5 px-3 py-1 text-[11px] font-medium text-navy"
                       >
                         {license}
                       </span>
@@ -175,22 +183,22 @@ export default function AboutPage() {
                   </div>
                 </div>
               </div>
-            </AnimatedSection>
+            </Reveal>
 
             {/* Career highlights */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {career.map((c, i) => {
                 const Icon = c.icon;
                 return (
-                  <AnimatedSection key={c.title} delay={0.1 + i * 0.1}>
-                    <div className="bg-bg-light rounded-card p-7 border border-border-base h-full">
-                      <div className="w-10 h-10 rounded-xl bg-emerald/10 flex items-center justify-center mb-5">
+                  <Reveal key={c.title} delay={0.1 + i * 0.1} className="h-full">
+                    <div className="h-full rounded-card border border-border-base bg-white p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:shadow-card-hover">
+                      <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald/10">
                         <Icon size={20} className="text-emerald" />
                       </div>
-                      <h4 className="text-base font-bold text-navy mb-3 leading-snug">{c.title}</h4>
-                      <p className="text-text-gray text-sm leading-relaxed">{c.body}</p>
+                      <h4 className="mb-3 text-base font-bold leading-snug text-navy">{c.title}</h4>
+                      <p className="text-sm leading-[1.9] text-text-gray">{c.body}</p>
                     </div>
-                  </AnimatedSection>
+                  </Reveal>
                 );
               })}
             </div>
@@ -199,14 +207,14 @@ export default function AboutPage() {
       </section>
 
       {/* Company Info */}
-      <section className="section-padding bg-bg-light">
+      <section className="section-padding bg-white">
         <div className="container-base max-w-3xl">
-          <AnimatedSection>
+          <Reveal>
             <SectionLabel>Company Info</SectionLabel>
-            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">会社情報</h2>
-          </AnimatedSection>
+            <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">会社情報</h2>
+          </Reveal>
 
-          <AnimatedSection delay={0.1}>
+          <Reveal delay={0.1}>
             <table className="w-full table-fixed">
               <tbody>
                 {companyInfo.map((row, i) => (
@@ -214,30 +222,31 @@ export default function AboutPage() {
                     key={row.label}
                     className={`border-b border-border-base ${i === 0 ? "border-t" : ""}`}
                   >
-                    <th className="text-left align-top py-4 sm:py-5 pr-4 sm:pr-8 text-text-gray text-xs sm:text-sm font-medium w-28 sm:w-36">
+                    <th className="w-28 py-4 pr-4 text-left align-top text-xs font-medium text-text-gray sm:w-36 sm:py-5 sm:pr-8 sm:text-sm">
                       {row.label}
                     </th>
-                    <td className="py-4 sm:py-5 text-navy text-sm font-medium break-words">{row.value}</td>
+                    <td className="break-words py-4 text-sm font-medium text-navy sm:py-5">{row.value}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </AnimatedSection>
+          </Reveal>
         </div>
       </section>
 
       {/* Representative Message */}
-      <section className="section-padding bg-white">
-        <div className="container-base">
-          <div className="max-w-3xl mx-auto">
-            <AnimatedSection>
+      <section className="section-padding relative overflow-hidden bg-bg-light">
+        <GhostText word="Message" className="right-0 top-4 lg:top-0" />
+        <div className="container-base relative">
+          <div className="mx-auto max-w-3xl">
+            <Reveal>
               <SectionLabel>Message</SectionLabel>
-              <h2 className="text-3xl font-bold text-navy mt-2 mb-10">代表メッセージ</h2>
-            </AnimatedSection>
+              <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">代表メッセージ</h2>
+            </Reveal>
 
-            <AnimatedSection delay={0.1}>
-              <div className="bg-bg-light rounded-card p-6 sm:p-10 lg:p-12 border border-border-base">
-                <div className="space-y-5 text-text-gray text-base leading-[1.9] mb-10">
+            <Reveal delay={0.1}>
+              <div className="rounded-card border border-border-base bg-white p-6 sm:p-10 lg:p-12">
+                <div className="mb-10 space-y-5 text-base leading-[1.9] text-text-gray">
                   <p>
                     私がこの会社を立ち上げた背景には、不動産業界で感じた「もったいなさ」があります。
                   </p>
@@ -248,45 +257,29 @@ export default function AboutPage() {
                     一方で、ITツールは導入するだけでは業務は変わりません。「どの業務を変えるべきか」「何を導入すべきか」「どうすれば現場に定着するのか」。不動産の現場とITの両方を知っているからこそ、企業ごとに本当に必要な仕組みを考え、実行まで支援できると考えています。
                   </p>
                   <p>
-                    <strong>ITは手段です。目的は、企業が本来の仕事に集中し、成長できる環境をつくること。</strong>
+                    <strong className="text-navy">ITは手段です。目的は、企業が本来の仕事に集中し、成長できる環境をつくること。</strong>
                   </p>
                   <p>
                     その想いから、2026年にEkusidを創業しました。AI・ITによる業務効率化とSNS集客を一気通貫で支援し、提案だけで終わるのではなく、実行・社員研修・運用定着まで伴走します。
                   </p>
                 </div>
 
-                <div className="flex items-center gap-4 pt-8 border-t border-border-base">
-                  <div className="w-12 h-12 rounded-full bg-navy flex items-center justify-center shrink-0">
-                    <span className="text-white font-bold text-sm">橘</span>
+                <div className="flex items-center gap-4 border-t border-border-base pt-8">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy">
+                    <span className="text-sm font-bold text-white">橘</span>
                   </div>
                   <div>
-                    <p className="text-navy font-bold text-base">橘 大輔</p>
-                    <p className="text-text-gray text-sm">代表取締役 / 株式会社Ekusid</p>
+                    <p className="text-base font-bold text-navy">橘 大輔</p>
+                    <p className="text-sm text-text-gray">代表取締役 / 株式会社Ekusid</p>
                   </div>
                 </div>
               </div>
-            </AnimatedSection>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 bg-navy text-center">
-        <div className="container-base">
-          <AnimatedSection>
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
-              まずはお気軽にご相談ください。
-            </h2>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-emerald text-white text-sm font-medium rounded-btn hover:bg-emerald-light transition-all duration-300 hover:-translate-y-0.5 group"
-            >
-              無料相談はこちら
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </AnimatedSection>
-        </div>
-      </section>
+      <ContactCta />
     </>
   );
 }

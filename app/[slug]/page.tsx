@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Clock, ArrowRight } from "lucide-react";
+import { ArrowLeft, Clock } from "lucide-react";
 import { getPostBySlug, getAllSlugs, posts } from "@/lib/blog-posts";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import BlogArticleImage from "@/components/ui/BlogArticleImage";
+import { GhostText } from "@/components/ui/PageHero";
+import ContactCta from "@/components/sections/ContactCta";
+import { LineReveal, Reveal } from "@/components/ui/Motion";
 
 type Props = { params: { slug: string } };
 
@@ -48,142 +50,122 @@ export default function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="pt-40 pb-12 bg-white">
-        <div className="container-base max-w-3xl">
-          <AnimatedSection>
+      {/* Header band */}
+      <section className="relative overflow-hidden bg-navy-deep text-white">
+        <GhostText word="Blog" tone="white" className="right-0 top-16 lg:top-10" />
+        <div className="container-base relative max-w-3xl pb-14 pt-32 sm:pt-36">
+          <Reveal>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-text-gray hover:text-navy transition-colors mb-8"
+              className="mb-10 inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
             >
               <ArrowLeft size={14} />
               ブログ一覧に戻る
             </Link>
-          </AnimatedSection>
+          </Reveal>
 
-          <AnimatedSection delay={0.05}>
-            <span
-              className={`inline-block text-xs font-medium px-3 py-1.5 rounded-full mb-4 ${
-                categoryColors[post.category] ?? "bg-bg-light text-navy"
-              }`}
-            >
+          <Reveal delay={0.05}>
+            <span className="mb-5 inline-block rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-white">
               {post.category}
             </span>
-          </AnimatedSection>
+          </Reveal>
 
-          <AnimatedSection delay={0.1}>
-            <h1 className="text-3xl lg:text-4xl font-bold text-navy leading-snug tracking-tight mb-6">
-              {post.title}
-            </h1>
-          </AnimatedSection>
+          <h1 className="mb-7 text-3xl font-bold leading-snug tracking-tight lg:text-4xl">
+            <LineReveal delay={0.1}>{post.title}</LineReveal>
+          </h1>
 
-          <AnimatedSection delay={0.15}>
-            <div className="flex items-center gap-4 text-sm text-text-gray pb-8 border-b border-border-base">
+          <Reveal delay={0.2}>
+            <div className="flex items-center gap-4 border-b border-white/15 pb-9 text-sm text-white/60">
               <span>{post.date}</span>
               <span className="flex items-center gap-1">
                 <Clock size={13} />
                 {post.readTime}で読める
               </span>
             </div>
-          </AnimatedSection>
+          </Reveal>
         </div>
       </section>
 
       {/* Article body */}
-      <section className="pb-20 bg-white">
+      <section className="bg-white pb-20 pt-12">
         <div className="container-base max-w-3xl">
-          <BlogArticleImage slug={post.slug} detail />
-          <AnimatedSection delay={0.2}>
-            {/* Lead paragraph */}
-            <p className="text-text-gray text-lg leading-[1.9] mb-10 pb-10 border-b border-border-base font-medium">
+          <Reveal>
+            <BlogArticleImage slug={post.slug} detail />
+          </Reveal>
+
+          {/* Lead paragraph */}
+          <Reveal>
+            <p className="mb-10 border-b border-border-base pb-10 text-lg font-medium leading-[1.9] text-text-gray">
               {post.excerpt}
             </p>
+          </Reveal>
 
-            <div className="space-y-10">
-              {post.content.map((section, i) => (
-                <div key={i}>
+          <div className="space-y-10">
+            {post.content.map((section, i) => (
+              <Reveal key={i} y={24}>
+                <div>
                   {section.heading && (
-                    <h2 className="text-xl font-bold text-navy mb-4 pb-3 border-b-2 border-emerald/30">
+                    <h2 className="mb-4 border-b-2 border-emerald/30 pb-3 text-xl font-bold text-navy">
                       {section.heading}
                     </h2>
                   )}
-                  <p className="text-text-gray leading-[1.95] text-base">
+                  <p className="text-base leading-[1.95] text-text-gray">
                     {section.body}
                   </p>
                 </div>
-              ))}
-            </div>
-          </AnimatedSection>
+              </Reveal>
+            ))}
+          </div>
 
           {/* Author */}
-          <AnimatedSection delay={0.1}>
-            <div className="mt-16 pt-10 border-t border-border-base flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-navy flex items-center justify-center shrink-0">
-                <span className="text-white font-bold text-sm">橘</span>
+          <Reveal>
+            <div className="mt-16 flex items-center gap-4 border-t border-border-base pt-10">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy">
+                <span className="text-sm font-bold text-white">橘</span>
               </div>
               <div>
-                <p className="text-navy font-bold text-sm">橘 大輔</p>
-                <p className="text-text-gray text-xs mt-0.5">
+                <p className="text-sm font-bold text-navy">橘 大輔</p>
+                <p className="mt-0.5 text-xs text-text-gray">
                   代表取締役 / 株式会社Ekusid｜宅地建物取引士・賃貸不動産経営管理士・2級FP技能士
                 </p>
               </div>
             </div>
-          </AnimatedSection>
+          </Reveal>
         </div>
       </section>
 
       {/* Related posts */}
       {related.length > 0 && (
-        <section className="py-16 bg-bg-light">
+        <section className="bg-bg-light py-16">
           <div className="container-base max-w-3xl">
-            <AnimatedSection>
-              <h2 className="text-lg font-bold text-navy mb-6">関連記事</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Reveal>
+              <h2 className="mb-6 text-lg font-bold text-navy">関連記事</h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {related.map((p) => (
                   <Link
                     key={p.slug}
                     href={`/${p.slug}`}
-                    className="group bg-white rounded-card p-6 border border-border-base hover:border-emerald hover:shadow-card-hover transition-all duration-300"
+                    className="group rounded-card border border-border-base bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:shadow-card-hover"
                   >
                     <span
-                      className={`text-[11px] font-medium px-2.5 py-1 rounded-full ${
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
                         categoryColors[p.category] ?? "bg-bg-light text-navy"
                       }`}
                     >
                       {p.category}
                     </span>
-                    <h3 className="text-navy font-bold text-sm leading-snug mt-3 group-hover:text-emerald transition-colors line-clamp-2">
+                    <h3 className="mt-3 text-sm font-bold leading-snug text-navy transition-colors line-clamp-2 group-hover:text-emerald">
                       {p.title}
                     </h3>
                   </Link>
                 ))}
               </div>
-            </AnimatedSection>
+            </Reveal>
           </div>
         </section>
       )}
 
-      {/* CTA */}
-      <section className="py-20 bg-navy text-center">
-        <div className="container-base">
-          <AnimatedSection>
-            <p className="text-emerald text-xs font-medium tracking-widest uppercase mb-4">Contact</p>
-            <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">
-              この記事について相談したい方へ
-            </h2>
-            <p className="text-white/60 text-sm mb-8">
-              まずは30分・無料でお話しします。
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-emerald text-white text-sm font-medium rounded-btn hover:bg-emerald-light transition-all duration-300 hover:-translate-y-0.5 group"
-            >
-              無料相談を申し込む
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </AnimatedSection>
-        </div>
-      </section>
+      <ContactCta />
     </>
   );
 }

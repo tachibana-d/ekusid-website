@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import AnimatedHeroImage from "@/components/ui/AnimatedHeroImage";
-import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import SectionLabel from "@/components/ui/SectionLabel";
-import { AnimatedSection, AnimatedGroup, AnimatedItem } from "@/components/ui/AnimatedSection";
+import PageHero, { GhostText } from "@/components/ui/PageHero";
+import ContactCta from "@/components/sections/ContactCta";
+import { ClipReveal, Parallax, Reveal } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
   title: "SNS集客支援",
@@ -68,163 +69,150 @@ const flowSteps = ["集客設計", "制作・発信", "広告・SNS", "問い合
 export default function WebMarketingPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="pt-40 pb-20 bg-navy text-white overflow-hidden relative min-h-[640px] flex items-end">
-        <div className="absolute inset-0 overflow-hidden">
-          <AnimatedHeroImage src="/service-sns-photo.webp" />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy/92 via-navy/70 to-navy/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent" />
-        </div>
-        <div className="container-base relative z-10 pb-4">
-          <AnimatedSection>
-            <SectionLabel>SNS Marketing</SectionLabel>
-          </AnimatedSection>
-          <AnimatedSection delay={0.1}>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mt-2 max-w-2xl">
-              集客から契約まで、
-              <br />
-              導線をつなぐ。
-            </h1>
-          </AnimatedSection>
-          <AnimatedSection delay={0.2}>
-            <p className="text-white/80 text-lg leading-relaxed mt-6 max-w-xl">
-              Instagram・TikTokの発信と物件紹介動画、Meta広告を組み合わせ、問い合わせ後の顧客対応まで一気通貫で整えます。
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <PageHero
+        label="SNS Marketing"
+        ghost="Marketing"
+        image="/service-sns-photo.webp"
+        title={["集客から契約まで、", "導線をつなぐ。"]}
+        lead="Instagram・TikTokの発信と物件紹介動画、Meta広告を組み合わせ、問い合わせ後の顧客対応まで一気通貫で整えます。"
+      />
 
       {/* Pain Points */}
       <section className="section-padding bg-bg-light">
         <div className="container-base">
-          <AnimatedSection>
+          <Reveal>
             <SectionLabel>こんなお悩みはありませんか？</SectionLabel>
-            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">
+            <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">
               集客の課題、一緒に解決します。
             </h2>
-          </AnimatedSection>
-          <AnimatedGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {pains.map((pain) => (
-              <AnimatedItem
-                key={pain}
-                className="bg-white rounded-card p-6 border border-border-base flex items-start gap-3"
-              >
-                <CheckCircle2 size={18} className="text-emerald shrink-0 mt-0.5" />
-                <p className="text-navy text-sm font-medium leading-relaxed">{pain}</p>
-              </AnimatedItem>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {pains.map((pain, i) => (
+              <Reveal key={pain} delay={(i % 3) * 0.08} className="h-full">
+                <div className="flex h-full items-start gap-3 rounded-card border border-border-base bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:shadow-card-hover">
+                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald" />
+                  <p className="text-sm font-medium leading-relaxed text-navy">{pain}</p>
+                </div>
+              </Reveal>
             ))}
-          </AnimatedGroup>
+          </div>
         </div>
       </section>
 
       {/* Service Flow */}
-      <section className="section-padding bg-white">
-        <div className="container-base">
-          <AnimatedSection>
+      <section className="section-padding relative overflow-hidden bg-white">
+        <GhostText word="Flow" className="right-0 top-4 lg:top-0" />
+        <div className="container-base relative">
+          <Reveal>
             <SectionLabel>Service Flow</SectionLabel>
-            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">集客から問い合わせ後までの導線</h2>
-          </AnimatedSection>
-          <AnimatedSection delay={0.1}>
-            <div className="flex flex-wrap items-center justify-center gap-3 p-8 bg-bg-light rounded-card border border-border-base">
+            <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">集客から問い合わせ後までの導線</h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="flex flex-wrap items-center justify-center gap-3 rounded-card border border-border-base bg-bg-light p-8">
               {flowSteps.map((step, i) => (
                 <div key={step} className="flex items-center gap-3">
-                  <span className="bg-navy text-white text-sm font-medium px-4 py-2 rounded-full whitespace-nowrap">
+                  <span className="whitespace-nowrap rounded-full bg-navy px-4 py-2 text-sm font-medium text-white">
                     {step}
                   </span>
                   {i < flowSteps.length - 1 && (
-                    <ArrowRight size={16} className="text-emerald shrink-0" />
+                    <ArrowRight size={16} className="shrink-0 text-emerald" />
                   )}
                 </div>
               ))}
               <div className="flex items-center gap-2">
                 <ArrowRight size={16} className="text-emerald/50" />
-                <span className="text-emerald text-sm font-medium">（繰り返し）</span>
+                <span className="text-sm font-medium text-emerald">（繰り返し）</span>
               </div>
             </div>
-          </AnimatedSection>
+          </Reveal>
         </div>
       </section>
 
       {/* Service Items */}
       <section className="section-padding bg-bg-light">
         <div className="container-base">
-          <AnimatedSection>
+          <Reveal>
             <SectionLabel>提供サービス</SectionLabel>
-            <h2 className="text-3xl font-bold text-navy mt-2 mb-10">サービス内容</h2>
-          </AnimatedSection>
-          <AnimatedGroup className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">サービス内容</h2>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {serviceItems.map((group, i) => (
-              <AnimatedItem
-                key={group.category}
-                className="bg-white rounded-card p-8 border border-border-base"
-              >
-                <span className="text-emerald text-xs font-bold tracking-widest">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-navy font-bold text-lg mt-3 mb-4">{group.category}</h3>
-                <ul className="space-y-2">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-text-gray text-sm">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </AnimatedItem>
+              <Reveal key={group.category} delay={(i % 2) * 0.08} className="h-full">
+                <div className="h-full rounded-card border border-border-base bg-white p-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:shadow-card-hover">
+                  <span className="text-xs font-bold tracking-widest text-emerald">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mb-4 mt-3 text-lg font-bold text-navy">{group.category}</h3>
+                  <ul className="space-y-2">
+                    {group.items.map((item) => (
+                      <li key={item} className="flex items-center gap-2 text-sm text-text-gray">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
             ))}
-          </AnimatedGroup>
+          </div>
         </div>
       </section>
 
-      {/* AI Feature Section */}
-      <section className="section-padding bg-navy text-white">
-        <div className="container-base">
-          <AnimatedSection>
+      {/* Photo band */}
+      <div className="relative bg-bg-light">
+        <ClipReveal className="relative h-[300px] overflow-hidden lg:h-[400px]">
+          <Parallax amount={32} className="absolute inset-0">
+            <div className="relative -mt-[4%] h-[115%] w-full">
+              <Image
+                src="/web-marketing-bg.webp"
+                alt=""
+                fill
+                sizes="100vw"
+                className="object-cover"
+              />
+            </div>
+          </Parallax>
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/85 via-navy/55 to-navy/15" />
+          <div className="container-base relative flex h-full items-end pb-10 lg:items-center lg:pb-0">
+            <p className="max-w-xl text-xl font-bold leading-relaxed text-white sm:text-2xl lg:text-3xl">
+              ポータルだけに頼らない、
+              <br />
+              集客の入口を設計します。
+            </p>
+          </div>
+        </ClipReveal>
+      </div>
+
+      {/* Growth Support */}
+      <section className="section-padding relative overflow-hidden bg-navy text-white">
+        <GhostText word="Growth" tone="white" className="right-0 top-4 lg:top-0" />
+        <div className="container-base relative">
+          <Reveal>
             <SectionLabel>Growth Support</SectionLabel>
-            <h2 className="text-3xl font-bold text-white mt-2 mb-4">
+            <h2 className="mb-4 mt-2 text-3xl font-bold text-white">
               集客と顧客対応を、業務改善につなげる。
             </h2>
-            <p className="text-white/60 text-sm leading-relaxed mb-10 max-w-xl">
+            <p className="mb-10 max-w-xl text-sm leading-[1.9] text-white/60">
               月次レポートと改善提案を通じ、集客施策だけでなく、増えた問い合わせをどう処理し、追客し、契約につなげるかまで継続的に支援します。
             </p>
-          </AnimatedSection>
-          <AnimatedGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          </Reveal>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {aiFeatures.map((f, i) => (
-              <AnimatedItem
-                key={f.title}
-                className="border border-white/10 rounded-card p-7 hover:border-emerald transition-colors duration-300"
-              >
-                <span className="text-emerald text-xs font-bold tracking-widest mb-4 block">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-white font-bold text-base mb-3 leading-snug">{f.title}</h3>
-                <p className="text-white/60 text-sm leading-relaxed">{f.body}</p>
-              </AnimatedItem>
+              <Reveal key={f.title} delay={i * 0.08} className="h-full">
+                <div className="h-full rounded-card border border-white/10 p-7 transition-colors duration-300 hover:border-emerald">
+                  <span className="mb-4 block text-xs font-bold tracking-widest text-emerald">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mb-3 text-base font-bold leading-snug text-white">{f.title}</h3>
+                  <p className="text-sm leading-[1.9] text-white/60">{f.body}</p>
+                </div>
+              </Reveal>
             ))}
-          </AnimatedGroup>
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-24 bg-white text-center">
-        <div className="container-base">
-          <AnimatedSection>
-            <h2 className="text-3xl lg:text-4xl font-bold text-navy mb-4">
-              集客から契約まで、仕組みを整えませんか？
-            </h2>
-            <p className="text-text-gray mb-8">
-              まずは不動産業務と集客の現状をお聞かせください。
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-navy text-white text-sm font-medium rounded-btn hover:bg-navy-light transition-all duration-300 hover:-translate-y-0.5 group"
-            >
-              無料相談はこちら
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </AnimatedSection>
-        </div>
-      </section>
+      <ContactCta />
     </>
   );
 }
