@@ -189,7 +189,7 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
 
       {/* Radial glow behind the lockup, echoing the light around the
           mark in the brand banner so the photo sits in the same gradient */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_58%_48%_at_50%_38%,rgba(10,50,120,0.55),rgba(7,25,60,0.25)_55%,transparent_78%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_38%,rgba(18,78,168,0.8),rgba(9,38,92,0.38)_55%,transparent_80%)]" />
 
       {/* Center stage: mark + wordmark, grid-centered on the full viewport */}
       <motion.div
