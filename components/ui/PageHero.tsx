@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { ReactNode } from "react";
-import { Drift, LineReveal, Parallax, Reveal } from "@/components/ui/Motion";
+import { Drift, LineReveal, Reveal } from "@/components/ui/Motion";
+import HeroPhoto from "@/components/ui/HeroPhoto";
 
 interface PageHeroProps {
   /** Small English label shown above the title, e.g. "Services" */
@@ -35,18 +35,7 @@ export default function PageHero({
     <section className="relative overflow-hidden bg-navy-deep text-white">
       {/* Background photo with parallax + navy washes */}
       <div className="absolute inset-0" aria-hidden="true">
-        <Parallax amount={40} className="h-full w-full">
-          <div className="relative h-[112%] w-full -mt-[3%]">
-            <Image
-              src={image}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className={`object-cover ${imagePosition}`}
-            />
-          </div>
-        </Parallax>
+        <HeroPhoto src={image} position={imagePosition} />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy/70 to-navy/25" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-navy-deep/90 to-transparent" />
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy-deep/60 to-transparent" />
@@ -79,7 +68,7 @@ export default function PageHero({
           </div>
         </Reveal>
 
-        <h1 className="mb-6 text-[clamp(30px,6vw,58px)] font-bold leading-[1.2] tracking-tight">
+        <h1 className="mb-6 text-[clamp(32px,6.5vw,64px)] font-bold leading-[1.18] tracking-tight">
           {title.map((line, i) => (
             <LineReveal key={i} delay={0.08 + i * 0.13}>
               {line}

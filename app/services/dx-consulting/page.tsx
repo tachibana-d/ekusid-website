@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
-import SectionLabel from "@/components/ui/SectionLabel";
-import PageHero, { GhostText } from "@/components/ui/PageHero";
+import SectionLabel, { SectionHead } from "@/components/ui/SectionLabel";
+import PageHero from "@/components/ui/PageHero";
 import ContactCta from "@/components/sections/ContactCta";
-import { ClipReveal, Parallax, Reveal } from "@/components/ui/Motion";
+import { ClipReveal, Parallax, Reveal, SlideReveal } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
   title: "AI・IT導入支援",
@@ -83,26 +83,44 @@ export default function DxConsultingPage() {
               多くの企業が抱える、業務の課題。
             </h2>
           </Reveal>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {pains.map((pain, i) => (
-              <Reveal key={pain} delay={(i % 3) * 0.08} className="h-full">
-                <div className="flex h-full items-start gap-3 rounded-card border border-border-base bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:shadow-card-hover">
-                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald" />
-                  <p className="text-sm font-medium leading-relaxed text-navy">{pain}</p>
-                </div>
-              </Reveal>
-            ))}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-12">
+            <Reveal className="lg:col-span-2">
+              <div className="relative min-h-[240px] overflow-hidden rounded-card lg:h-full lg:min-h-[430px]">
+                <Parallax amount={24} className="absolute inset-0">
+                  <div className="relative -mt-[4%] h-[115%] w-full">
+                    <Image
+                      src="/dx-pains-photo.webp"
+                      alt="書類とノートパソコンに向き合う不動産会社のスタッフ"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </Parallax>
+              </div>
+            </Reveal>
+            <div className="grid grid-cols-1 content-center gap-4 sm:grid-cols-2 lg:col-span-3">
+              {pains.map((pain, i) => (
+                <Reveal key={pain} delay={(i % 2) * 0.08} className="h-full">
+                  <div className="flex h-full items-start gap-3 rounded-card border border-border-base bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:shadow-card-hover">
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald" />
+                    <p className="text-sm font-medium leading-relaxed text-navy">{pain}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Service Details */}
       <section className="section-padding relative overflow-hidden bg-white">
-        <GhostText word="Support" className="right-0 top-4 lg:top-0" />
         <div className="container-base relative">
+          <SlideReveal className="mb-8">
+            <SectionHead en="Service" ja="提供サービス" />
+          </SlideReveal>
           <Reveal>
-            <SectionLabel>提供サービス</SectionLabel>
-            <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">業務効率化・コスト削減の支援</h2>
+            <h2 className="mb-10 text-2xl font-bold text-navy sm:text-3xl">業務効率化・コスト削減の支援</h2>
           </Reveal>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {serviceItems.map((item, i) => (
@@ -152,7 +170,7 @@ export default function DxConsultingPage() {
             <SectionLabel>AI-powered Support</SectionLabel>
             <h2 className="mb-4 mt-2 text-3xl font-bold text-navy">AI活用型の伴走支援</h2>
             <p className="mb-10 max-w-2xl text-base leading-[1.9] text-text-gray">
-              現場の課題を整理し、AIを活かして検証・改善します。ツールの使い方だけでなく、業務に組み込み、成果が出るまで共に取り組みます。
+              現場の課題を整理し、AIを活かして検証・改善。ツールの使い方だけでなく、業務に組み込み、成果が出るまで共に取り組みます。
             </p>
           </Reveal>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -173,26 +191,42 @@ export default function DxConsultingPage() {
 
       {/* How We Work */}
       <section className="section-padding relative overflow-hidden bg-white">
-        <GhostText word="Flow" className="right-0 top-4 lg:top-0" />
         <div className="container-base relative">
-          <Reveal>
-            <SectionLabel>How We Work</SectionLabel>
-            <h2 className="mb-12 mt-2 text-3xl font-bold text-navy">支援の流れ</h2>
-          </Reveal>
-          <div className="max-w-3xl space-y-6">
-            {steps.map((step, i) => (
-              <Reveal key={step.label} delay={i * 0.08}>
-                <div className="flex items-start gap-5 sm:gap-6">
-                  <div className="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-semibold text-white">
-                    {i + 1}
+          <h2 className="sr-only">支援の流れ</h2>
+          <SlideReveal className="mb-12">
+            <SectionHead en="Flow" ja="支援の流れ" />
+          </SlideReveal>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-14">
+            <div className="space-y-6 lg:col-span-3">
+              {steps.map((step, i) => (
+                <Reveal key={step.label} delay={i * 0.08}>
+                  <div className="flex items-start gap-5 sm:gap-6">
+                    <div className="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-semibold text-white">
+                      {i + 1}
+                    </div>
+                    <div className="flex-1 rounded-card border border-border-base bg-bg-light p-6">
+                      <p className="mb-1 text-base font-bold text-navy">{step.label}</p>
+                      <p className="text-sm leading-[1.9] text-text-gray">{step.desc}</p>
+                    </div>
                   </div>
-                  <div className="flex-1 rounded-card border border-border-base bg-bg-light p-6">
-                    <p className="mb-1 text-base font-bold text-navy">{step.label}</p>
-                    <p className="text-sm leading-[1.9] text-text-gray">{step.desc}</p>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal className="lg:col-span-2">
+              <div className="relative min-h-[240px] overflow-hidden rounded-card lg:sticky lg:top-28 lg:h-[460px]">
+                <Parallax amount={24} className="absolute inset-0">
+                  <div className="relative -mt-[4%] h-[115%] w-full">
+                    <Image
+                      src="/dx-training-photo.webp"
+                      alt="社員研修でAIツールの活用方法を学ぶ様子"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
                   </div>
-                </div>
-              </Reveal>
-            ))}
+                </Parallax>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

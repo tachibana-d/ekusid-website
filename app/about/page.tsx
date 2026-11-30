@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import SectionLabel from "@/components/ui/SectionLabel";
+import SectionLabel, { SectionHead } from "@/components/ui/SectionLabel";
 import PageHero, { GhostText } from "@/components/ui/PageHero";
 import ContactCta from "@/components/sections/ContactCta";
-import { Reveal } from "@/components/ui/Motion";
+import { Parallax, Reveal, SlideReveal } from "@/components/ui/Motion";
 import Image from "next/image";
 import { Award, TrendingUp, Building2 } from "lucide-react";
 
@@ -115,7 +115,7 @@ export default function AboutPage() {
                   会社紹介動画
                 </h2>
                 <p className="mx-auto mt-4 max-w-2xl text-sm leading-[1.9] text-text-gray sm:text-base">
-                  Ekusidが不動産会社向けに提供するAI・IT導入支援を、音声付きの映像でご紹介します。業務効率化と集客支援を通じて、問い合わせから契約までの流れを整え、現場に定着する仕組みづくりを支援します。
+                  EkusidのAI・IT導入支援を、音声付きの映像でご紹介します。問い合わせから契約までの流れを整え、現場に定着する仕組みづくりを支援します。
                 </p>
               </div>
             </Reveal>
@@ -139,16 +139,13 @@ export default function AboutPage() {
 
       {/* Representative Profile */}
       <section className="section-padding relative overflow-hidden bg-bg-light">
-        <GhostText word="Profile" className="right-0 top-4 lg:top-0" />
         <div className="container-base relative">
-          <Reveal>
-            <div className="mb-2 flex justify-center">
-              <SectionLabel>Representative</SectionLabel>
-            </div>
-            <h2 className="mb-10 mt-2 text-center text-2xl font-bold text-navy sm:mb-14 sm:text-3xl lg:text-4xl">
-              代表者プロフィール
-            </h2>
-          </Reveal>
+          <div className="mx-auto max-w-4xl">
+            <h2 className="sr-only">代表者プロフィール</h2>
+            <SlideReveal className="mb-10 sm:mb-14">
+              <SectionHead en="Profile" ja="代表者プロフィール" />
+            </SlideReveal>
+          </div>
 
           <div className="mx-auto max-w-4xl">
             {/* Profile header */}
@@ -209,10 +206,10 @@ export default function AboutPage() {
       {/* Company Info */}
       <section className="section-padding bg-white">
         <div className="container-base max-w-3xl">
-          <Reveal>
-            <SectionLabel>Company Info</SectionLabel>
-            <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">会社情報</h2>
-          </Reveal>
+          <h2 className="sr-only">会社情報</h2>
+          <SlideReveal className="mb-10">
+            <SectionHead en="Company" ja="会社情報" />
+          </SlideReveal>
 
           <Reveal delay={0.1}>
             <table className="w-full table-fixed">
@@ -236,15 +233,15 @@ export default function AboutPage() {
 
       {/* Representative Message */}
       <section className="section-padding relative overflow-hidden bg-bg-light">
-        <GhostText word="Message" className="right-0 top-4 lg:top-0" />
         <div className="container-base relative">
-          <div className="mx-auto max-w-3xl">
-            <Reveal>
-              <SectionLabel>Message</SectionLabel>
-              <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">代表メッセージ</h2>
-            </Reveal>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-14">
+            <div className="lg:col-span-3">
+              <Reveal>
+                <SectionLabel>Message</SectionLabel>
+                <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">代表メッセージ</h2>
+              </Reveal>
 
-            <Reveal delay={0.1}>
+              <Reveal delay={0.1}>
               <div className="rounded-card border border-border-base bg-white p-6 sm:p-10 lg:p-12">
                 <div className="mb-10 space-y-5 text-base leading-[1.9] text-text-gray">
                   <p>
@@ -273,6 +270,23 @@ export default function AboutPage() {
                     <p className="text-sm text-text-gray">代表取締役 / 株式会社Ekusid</p>
                   </div>
                 </div>
+              </div>
+              </Reveal>
+            </div>
+
+            <Reveal className="lg:col-span-2">
+              <div className="relative min-h-[240px] overflow-hidden rounded-card lg:sticky lg:top-28 lg:h-[480px]">
+                <Parallax amount={24} className="absolute inset-0">
+                  <div className="relative -mt-[4%] h-[115%] w-full">
+                    <Image
+                      src="/about-meeting-photo.webp"
+                      alt="クライアントとの打ち合わせの様子"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </Parallax>
               </div>
             </Reveal>
           </div>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import SectionLabel from "@/components/ui/SectionLabel";
+import SectionLabel, { SectionHead } from "@/components/ui/SectionLabel";
 import PageHero, { GhostText } from "@/components/ui/PageHero";
 import ContactCta from "@/components/sections/ContactCta";
-import { ClipReveal, Parallax, Reveal } from "@/components/ui/Motion";
+import { ClipReveal, Parallax, Reveal, SlideReveal } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
   title: "SNS集客支援",
@@ -86,15 +86,32 @@ export default function WebMarketingPage() {
               集客の課題、一緒に解決します。
             </h2>
           </Reveal>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {pains.map((pain, i) => (
-              <Reveal key={pain} delay={(i % 3) * 0.08} className="h-full">
-                <div className="flex h-full items-start gap-3 rounded-card border border-border-base bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:shadow-card-hover">
-                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald" />
-                  <p className="text-sm font-medium leading-relaxed text-navy">{pain}</p>
-                </div>
-              </Reveal>
-            ))}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-12">
+            <div className="grid grid-cols-1 content-center gap-4 sm:grid-cols-2 lg:col-span-3">
+              {pains.map((pain, i) => (
+                <Reveal key={pain} delay={(i % 2) * 0.08} className="h-full">
+                  <div className="flex h-full items-start gap-3 rounded-card border border-border-base bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:shadow-card-hover">
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald" />
+                    <p className="text-sm font-medium leading-relaxed text-navy">{pain}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal className="lg:col-span-2">
+              <div className="relative min-h-[240px] overflow-hidden rounded-card lg:h-full lg:min-h-[430px]">
+                <Parallax amount={24} className="absolute inset-0">
+                  <div className="relative -mt-[4%] h-[115%] w-full">
+                    <Image
+                      src="/sns-pains-photo.webp"
+                      alt="物件の室内をスマートフォンで撮影する不動産会社のスタッフ"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </Parallax>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -131,10 +148,10 @@ export default function WebMarketingPage() {
       {/* Service Items */}
       <section className="section-padding bg-bg-light">
         <div className="container-base">
-          <Reveal>
-            <SectionLabel>提供サービス</SectionLabel>
-            <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">サービス内容</h2>
-          </Reveal>
+          <h2 className="sr-only">サービス内容</h2>
+          <SlideReveal className="mb-10">
+            <SectionHead en="Service" ja="サービス内容" />
+          </SlideReveal>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {serviceItems.map((group, i) => (
               <Reveal key={group.category} delay={(i % 2) * 0.08} className="h-full">
@@ -185,11 +202,12 @@ export default function WebMarketingPage() {
 
       {/* Growth Support */}
       <section className="section-padding relative overflow-hidden bg-navy text-white">
-        <GhostText word="Growth" tone="white" className="right-0 top-4 lg:top-0" />
         <div className="container-base relative">
+          <SlideReveal className="mb-8">
+            <SectionHead en="Growth" ja="成長支援" dark />
+          </SlideReveal>
           <Reveal>
-            <SectionLabel>Growth Support</SectionLabel>
-            <h2 className="mb-4 mt-2 text-3xl font-bold text-white">
+            <h2 className="mb-4 text-2xl font-bold text-white sm:text-3xl">
               集客と顧客対応を、業務改善につなげる。
             </h2>
             <p className="mb-10 max-w-xl text-sm leading-[1.9] text-white/60">

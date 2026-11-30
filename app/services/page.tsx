@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import SectionLabel from "@/components/ui/SectionLabel";
+import SectionLabel, { SectionHead } from "@/components/ui/SectionLabel";
 import PageHero, { GhostText } from "@/components/ui/PageHero";
 import Marquee from "@/components/sections/Marquee";
 import ContactCta from "@/components/sections/ContactCta";
-import { Parallax, Reveal } from "@/components/ui/Motion";
+import { Parallax, Reveal, SlideReveal } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
   title: "サービス",
@@ -98,6 +98,11 @@ export default function ServicesPage() {
 
       {/* Services */}
       <section className="section-padding bg-white">
+        <div className="container-base">
+          <SlideReveal className="mb-12 lg:mb-16">
+            <SectionHead en="Services" ja="サービス" />
+          </SlideReveal>
+        </div>
         <div className="container-base space-y-10 lg:space-y-16">
           {services.map((service, i) => (
             <Reveal key={service.title} delay={0.05}>
@@ -163,12 +168,11 @@ export default function ServicesPage() {
 
       {/* Flow */}
       <section className="section-padding relative overflow-hidden bg-bg-light">
-        <GhostText word="Flow" className="right-0 top-4 lg:top-0" />
         <div className="container-base relative">
-          <Reveal>
-            <SectionLabel>Flow</SectionLabel>
-            <h2 className="mb-12 mt-2 text-3xl font-bold text-navy">支援の流れ</h2>
-          </Reveal>
+          <h2 className="sr-only">支援の流れ</h2>
+          <SlideReveal className="mb-12">
+            <SectionHead en="Flow" ja="支援の流れ" />
+          </SlideReveal>
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {steps.map((step, i) => (
               <Reveal key={step.title} delay={i * 0.12}>
