@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SectionLabel, { SectionHead } from "@/components/ui/SectionLabel";
 import PageHero, { GhostText } from "@/components/ui/PageHero";
 import ContactCta from "@/components/sections/ContactCta";
-import { Parallax, Reveal, SlideReveal } from "@/components/ui/Motion";
+import { Reveal, SlideReveal } from "@/components/ui/Motion";
 import Image from "next/image";
 import { Award, TrendingUp, Building2 } from "lucide-react";
 
@@ -78,6 +78,7 @@ export default function AboutPage() {
         label="About Ekusid"
         ghost="About"
         image="/about-photo.webp"
+        mobileImage="/about-photo-mobile.webp"
         title={["ITで、企業を", "進化させる。"]}
         lead="不動産業界の現場を知るプロが、テクノロジーで課題を解決します。"
       />
@@ -234,14 +235,13 @@ export default function AboutPage() {
       {/* Representative Message */}
       <section className="section-padding relative overflow-hidden bg-bg-light">
         <div className="container-base relative">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-14">
-            <div className="lg:col-span-3">
-              <Reveal>
-                <SectionLabel>Message</SectionLabel>
-                <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">代表メッセージ</h2>
-              </Reveal>
+          <div className="mx-auto max-w-3xl">
+            <Reveal>
+              <SectionLabel>Message</SectionLabel>
+              <h2 className="mb-10 mt-2 text-3xl font-bold text-navy">代表メッセージ</h2>
+            </Reveal>
 
-              <Reveal delay={0.1}>
+            <Reveal delay={0.1}>
               <div className="rounded-card border border-border-base bg-white p-6 sm:p-10 lg:p-12">
                 <div className="mb-10 space-y-5 text-base leading-[1.9] text-text-gray">
                   <p>
@@ -270,23 +270,6 @@ export default function AboutPage() {
                     <p className="text-sm text-text-gray">代表取締役 / 株式会社Ekusid</p>
                   </div>
                 </div>
-              </div>
-              </Reveal>
-            </div>
-
-            <Reveal className="lg:col-span-2">
-              <div className="relative min-h-[240px] overflow-hidden rounded-card lg:sticky lg:top-28 lg:h-[480px]">
-                <Parallax amount={24} className="absolute inset-0">
-                  <div className="relative -mt-[4%] h-[115%] w-full">
-                    <Image
-                      src="/about-meeting-photo.webp"
-                      alt="クライアントとの打ち合わせの様子"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </Parallax>
               </div>
             </Reveal>
           </div>

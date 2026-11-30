@@ -109,7 +109,7 @@ export default function ServicesPage() {
               <article className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover lg:grid-cols-2">
                 {/* Photo */}
                 <div
-                  className={`relative min-h-[260px] overflow-hidden lg:min-h-[440px] ${
+                  className={`relative aspect-video overflow-hidden lg:aspect-auto lg:min-h-[440px] ${
                     i % 2 === 1 ? "lg:order-2" : ""
                   }`}
                 >

@@ -9,6 +9,8 @@ interface PageHeroProps {
   ghost: string;
   /** Background photo path */
   image: string;
+  /** Optional portrait-cropped photo variant for small screens */
+  mobileImage?: string;
   /** Tailwind object-position class for the photo */
   imagePosition?: string;
   /** Title lines, one LineReveal per entry */
@@ -26,6 +28,7 @@ export default function PageHero({
   label,
   ghost,
   image,
+  mobileImage,
   imagePosition = "object-center",
   title,
   lead,
@@ -35,7 +38,7 @@ export default function PageHero({
     <section className="relative overflow-hidden bg-navy-deep text-white">
       {/* Background photo with parallax + navy washes */}
       <div className="absolute inset-0" aria-hidden="true">
-        <HeroPhoto src={image} position={imagePosition} />
+        <HeroPhoto src={image} mobileSrc={mobileImage} position={imagePosition} />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy/70 to-navy/25" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-navy-deep/90 to-transparent" />
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy-deep/60 to-transparent" />
