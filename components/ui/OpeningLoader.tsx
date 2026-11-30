@@ -140,10 +140,10 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
             <Image
               src="/ekusid-mark-glow.png"
               alt=""
-              width={526}
-              height={710}
+              width={341}
+              height={461}
               priority
-              className="h-96 w-auto sm:h-[28rem]"
+              className="h-[17rem] w-auto sm:h-[19rem]"
             />
           </motion.div>
 
