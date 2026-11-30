@@ -98,7 +98,7 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
   // ancestor creates a containing block, so the loader escapes the tree.
   return createPortal(
     <motion.div
-      className="fixed left-0 top-0 z-[100] h-[100dvh] w-[100dvw] overflow-hidden bg-navy-deep"
+      className="fixed left-0 top-0 z-[100] h-[100dvh] w-[100dvw] overflow-hidden bg-[#07142D]"
       initial={{ y: 0 }}
       animate={phase === "leave" ? { y: "-100%" } : { y: 0 }}
       transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
@@ -108,12 +108,17 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
       {!reduced && (
         <>
           <motion.div
-            className="absolute -left-40 top-[-20%] h-[34rem] w-[34rem] rounded-full bg-emerald/25 blur-[120px]"
-            animate={{ x: [0, 90, 0], y: [0, 40, 0], opacity: [0.5, 0.9, 0.5] }}
+            className="absolute left-1/2 top-[-32%] h-[36rem] w-[62rem] -translate-x-1/2 rounded-full bg-[#003991]/45 blur-[120px]"
+            animate={{ y: [0, 36, 0], opacity: [0.6, 0.95, 0.6] }}
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
-            className="absolute -right-48 bottom-[-25%] h-[38rem] w-[38rem] rounded-full bg-[#1B5FC4]/30 blur-[130px]"
+            className="absolute -left-48 top-[16%] h-[30rem] w-[30rem] rounded-full bg-emerald/20 blur-[120px]"
+            animate={{ x: [0, 70, 0], y: [0, 30, 0], opacity: [0.4, 0.7, 0.4] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute -right-48 bottom-[-25%] h-[38rem] w-[38rem] rounded-full bg-[#0042A1]/30 blur-[130px]"
             animate={{ x: [0, -80, 0], y: [0, -30, 0], opacity: [0.6, 1, 0.6] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -140,6 +145,26 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
             <stop offset="100%" stopColor="#12B886" stopOpacity="0" />
           </linearGradient>
         </defs>
+        <motion.path
+          d="M -60 690 C 380 590, 760 800, 1080 640 S 1420 470, 1520 430"
+          stroke="url(#trail-a)"
+          strokeWidth="13"
+          strokeLinecap="round"
+          style={{ filter: "blur(7px)" }}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 0.38 }}
+          transition={{ duration: reduced ? 0.2 : 1.7, delay: 0.15, ease: "easeInOut" }}
+        />
+        <motion.path
+          d="M -60 240 C 300 320, 700 180, 1040 260 S 1400 330, 1520 300"
+          stroke="url(#trail-b)"
+          strokeWidth="9"
+          strokeLinecap="round"
+          style={{ filter: "blur(6px)" }}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 0.3 }}
+          transition={{ duration: reduced ? 0.2 : 1.9, delay: 0.35, ease: "easeInOut" }}
+        />
         <motion.path
           d="M -60 690 C 380 590, 760 800, 1080 640 S 1420 470, 1520 430"
           stroke="url(#trail-a)"
@@ -188,7 +213,6 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
                   : {
                       opacity: 0,
                       clipPath: "inset(0 0 100% 0)",
-                      filter: "blur(8px) brightness(1.9)",
                     }
               }
               animate={
@@ -197,7 +221,6 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
                   : {
                       opacity: 1,
                       clipPath: "inset(0 0 0% 0)",
-                      filter: "blur(0px) brightness(1)",
                     }
               }
               transition={{
@@ -209,8 +232,8 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
               <Image
                 src="/ekusid-mark-glow.png"
                 alt=""
-                width={606}
-                height={740}
+                width={626}
+                height={745}
                 priority
                 className="h-[17rem] w-auto sm:h-[18rem]"
               />
