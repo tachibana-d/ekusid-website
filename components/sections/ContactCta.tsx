@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { LineReveal, Reveal } from "@/components/ui/Motion";
+import LineButton from "@/components/ui/LineButton";
 
 export default function ContactCta() {
   return (
@@ -34,13 +35,19 @@ export default function ContactCta() {
         </Reveal>
 
         <Reveal delay={0.3}>
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-3 pl-8 pr-6 py-4 bg-emerald text-white text-sm font-medium rounded-full transition-colors duration-300 hover:bg-emerald-light"
-          >
-            30分無料相談はこちら
-            <span className="w-1.5 h-1.5 rounded-full bg-white transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-3 pl-8 pr-6 py-4 bg-emerald text-white text-sm font-medium rounded-full transition-colors duration-300 hover:bg-emerald-light"
+            >
+              30分無料相談はこちら
+              <span className="w-1.5 h-1.5 rounded-full bg-white transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <LineButton />
+          </div>
+          <p className="text-white/50 text-xs mt-5">
+            LINEは友だち追加後、トークでそのまま相談できます。
+          </p>
         </Reveal>
       </div>
     </section>

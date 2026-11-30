@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import ContactForm from "@/components/forms/ContactForm";
+import LineButton from "@/components/ui/LineButton";
 import { Clock, CheckCircle2, ArrowRight, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -132,6 +133,15 @@ export default function ContactPage() {
                 メールアプリで申し込む
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
               </a>
+
+              <div className="flex flex-wrap items-center gap-4 mt-7 pt-7 border-t border-emerald/20">
+                <LineButton className="!py-3.5" />
+                <p className="text-text-gray text-xs leading-relaxed">
+                  LINEの方が手軽な方はこちら。
+                  <br />
+                  友だち追加後、トークでそのまま相談できます。
+                </p>
+              </div>
             </div>
           </AnimatedSection>
         </div>

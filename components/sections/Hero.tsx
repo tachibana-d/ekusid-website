@@ -72,7 +72,7 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <h1 className="text-white font-bold leading-[1.14] tracking-tight text-[clamp(28px,6.4vw,84px)] mb-6">
+        <h1 className="text-white font-bold leading-[1.14] tracking-tight text-[clamp(24px,7vw,84px)] mb-6">
           <LineReveal active={introDone} delay={0.1} className="whitespace-nowrap">
             「ITを導入する」から、
           </LineReveal>

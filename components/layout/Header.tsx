@@ -43,7 +43,7 @@ export default function Header() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isTransparent
           ? "bg-transparent"
-          : "bg-white/97 backdrop-blur-sm border-b border-border-base shadow-sm"
+          : "bg-white/95 backdrop-blur-sm border-b border-border-base shadow-sm"
       }`}
     >
       <div className="container-base flex items-center justify-between h-16 lg:h-20">
