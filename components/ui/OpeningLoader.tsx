@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 const SESSION_KEY = "ekusid-intro-done";
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -22,7 +23,12 @@ const wordmark = ["E", "k", "u", "s", "i", "d"];
  */
 export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
   const [phase, setPhase] = useState<"show" | "leave" | "gone">("show");
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (sessionStorage.getItem(SESSION_KEY)) {
@@ -47,11 +53,14 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (phase === "gone") return null;
+  if (phase === "gone" || !mounted) return null;
 
-  return (
+  // Rendered through a portal at body level with explicit viewport sizing:
+  // a fixed overlay nested inside page sections can be offset when any
+  // ancestor creates a containing block, so the loader escapes the tree.
+  return createPortal(
     <motion.div
-      className="fixed inset-0 z-[100] overflow-hidden bg-navy-deep"
+      className="fixed left-0 top-0 z-[100] h-[100dvh] w-[100dvw] overflow-hidden bg-navy-deep"
       initial={{ y: 0 }}
       animate={phase === "leave" ? { y: "-100%" } : { y: 0 }}
       transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
@@ -115,12 +124,13 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
         />
       </svg>
 
-      {/* Center stage: mark + wordmark */}
+      {/* Center stage: mark + wordmark, grid-centered on the full viewport */}
       <motion.div
-        className="relative z-10 flex h-full flex-col items-center justify-center px-6"
+        className="relative z-10 grid h-full w-full place-items-center px-6"
         animate={phase === "leave" ? { opacity: 0, scale: 0.985 } : { opacity: 1, scale: 1 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
       >
+        <div className="flex flex-col items-center">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -191,10 +201,12 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
         >
           Real Estate × Technology
         </motion.p>
+        </div>
       </motion.div>
 
       {/* Emerald leading edge while the curtain lifts */}
       <span className="absolute inset-x-0 bottom-0 h-[3px] bg-emerald" />
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 }
