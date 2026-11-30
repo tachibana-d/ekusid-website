@@ -131,16 +131,7 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
         transition={{ duration: 0.4, ease: "easeOut" }}
       >
         <div className="flex flex-col items-center">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
-          className="mb-4 text-sm font-medium tracking-[0.5em] text-white/70"
-        >
-          株式会社
-        </motion.p>
-
-        <div className="flex items-center gap-5 sm:gap-7">
+          {/* Stacked lockup: every element is centered on its own axis */}
           <motion.div
             initial={
               reduced
@@ -168,39 +159,47 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
               width={401}
               height={451}
               priority
-              className="h-32 w-auto sm:h-44"
+              className="h-36 w-auto sm:h-48"
             />
           </motion.div>
 
-          <h2 className="flex overflow-hidden font-display text-6xl font-semibold tracking-wide text-white sm:text-7xl">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
+            className="mt-7 text-sm font-medium tracking-[0.5em] text-white/70"
+          >
+            株式会社
+          </motion.p>
+
+          <h2 className="mt-2 flex overflow-hidden font-display text-6xl font-semibold tracking-wide text-white sm:text-7xl">
             {wordmark.map((letter, i) => (
               <motion.span
                 key={i}
                 className="inline-block"
                 initial={reduced ? { opacity: 0 } : { opacity: 0, y: "60%" }}
                 animate={reduced ? { opacity: 1 } : { opacity: 1, y: "0%" }}
-                transition={{ duration: 0.7, delay: 0.45 + i * 0.06, ease: EASE }}
+                transition={{ duration: 0.7, delay: 0.65 + i * 0.06, ease: EASE }}
               >
                 {letter}
               </motion.span>
             ))}
           </h2>
-        </div>
 
-        <motion.span
-          className="mt-8 block h-[2px] w-52 origin-left bg-gradient-to-r from-emerald via-emerald to-sky-400"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: reduced ? 0.2 : 1.1, delay: 0.7, ease: EASE }}
-        />
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 1.05 }}
-          className="mt-5 font-display text-[11px] font-medium uppercase tracking-[0.4em] text-white/50"
-        >
-          Real Estate × Technology
-        </motion.p>
+          <motion.span
+            className="mt-8 block h-[2px] w-52 bg-gradient-to-r from-emerald via-emerald to-sky-400"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: reduced ? 0.2 : 1.1, delay: 0.95, ease: EASE }}
+          />
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 1.25 }}
+            className="mt-5 font-display text-[11px] font-medium uppercase tracking-[0.4em] text-white/50"
+          >
+            Real Estate × Technology
+          </motion.p>
         </div>
       </motion.div>
 
