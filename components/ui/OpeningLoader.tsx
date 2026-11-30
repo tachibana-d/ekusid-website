@@ -13,18 +13,56 @@ interface OpeningLoaderProps {
   onDone: () => void;
 }
 
-const wordmark = ["E", "k", "u", "s", "i", "d"];
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$";
+
+/** Decodes text out of random glyphs, locking the letters in one by one. */
+function useScramble(text: string, startDelayMs: number, disabled: boolean) {
+  const [out, setOut] = useState(disabled ? text : "");
+  useEffect(() => {
+    if (disabled) {
+      setOut(text);
+      return;
+    }
+    let interval: number | undefined;
+    const start = window.setTimeout(() => {
+      let frame = 0;
+      interval = window.setInterval(() => {
+        frame += 1;
+        const locked = Math.floor(frame / 3);
+        if (locked >= text.length) {
+          setOut(text);
+          window.clearInterval(interval);
+          return;
+        }
+        let s = "";
+        for (let i = 0; i < text.length; i++) {
+          s +=
+            i < locked
+              ? text[i]
+              : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        }
+        setOut(s);
+      }, 30);
+    }, startDelayMs);
+    return () => {
+      window.clearTimeout(start);
+      if (interval) window.clearInterval(interval);
+    };
+  }, [text, startDelayMs, disabled]);
+  return out;
+}
 
 /**
- * Brand intro shown once per session, staged after the company's key
- * visual: light trails draw themselves across a deep-navy screen, the
- * glowing logo mark sharpens into focus, the wordmark rises letter by
- * letter, and the screen lifts away like a curtain.
+ * Brand intro shown once per session. Nothing is on screen at first:
+ * light trails draw themselves across a deep-navy screen, a scanline
+ * materializes the logo mark out of blur and brightness, the wordmark
+ * decodes itself letter by letter, and the screen lifts like a curtain.
  */
 export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
   const reduced = useReducedMotion();
   const [mounted, setMounted] = useState(false);
   const [phase, setPhase] = useState<"show" | "leave" | "gone">("show");
+  const scrambled = useScramble("Ekusid", 700, !!reduced);
 
   useEffect(() => {
     setMounted(true);
@@ -37,7 +75,7 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
       return;
     }
     document.body.style.overflow = "hidden";
-    const hold = reduced ? 300 : 2050;
+    const hold = reduced ? 300 : 2500;
     const t1 = setTimeout(() => {
       sessionStorage.setItem(SESSION_KEY, "1");
       document.body.style.overflow = "";
@@ -131,55 +169,93 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
         transition={{ duration: 0.4, ease: "easeOut" }}
       >
         <div className="flex flex-col items-center">
-          {/* Stacked lockup: every element is centered on its own axis */}
+          {/* Stacked lockup: every element is centered on its own axis.
+              The mark materializes under a scanline, then glitches once
+              as it locks in; the wordmark decodes itself beneath it. */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
+            className="relative"
+            animate={reduced ? undefined : { x: [0, 0, -5, 3, -1, 0] }}
+            transition={{
+              duration: 0.3,
+              delay: 1.18,
+              times: [0, 0.55, 0.65, 0.78, 0.9, 1],
+            }}
           >
-            <Image
-              src="/ekusid-mark-glow.png"
-              alt=""
-              width={341}
-              height={461}
-              priority
-              className="h-[17rem] w-auto sm:h-[19rem]"
-            />
+            <motion.div
+              initial={
+                reduced
+                  ? { opacity: 0 }
+                  : {
+                      opacity: 0,
+                      clipPath: "inset(0 0 100% 0)",
+                      filter: "blur(8px) brightness(1.9)",
+                    }
+              }
+              animate={
+                reduced
+                  ? { opacity: 1 }
+                  : {
+                      opacity: 1,
+                      clipPath: "inset(0 0 0% 0)",
+                      filter: "blur(0px) brightness(1)",
+                    }
+              }
+              transition={{
+                duration: reduced ? 0.3 : 0.85,
+                delay: 0.25,
+                ease: "easeOut",
+              }}
+            >
+              <Image
+                src="/ekusid-mark-glow.png"
+                alt=""
+                width={341}
+                height={461}
+                priority
+                className="h-[17rem] w-auto sm:h-[19rem]"
+              />
+            </motion.div>
+            {!reduced && (
+              <motion.span
+                className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-emerald to-transparent shadow-[0_0_14px_rgba(18,184,134,0.95)]"
+                initial={{ top: "2%", opacity: 0 }}
+                animate={{ top: "98%", opacity: [0, 1, 1, 0] }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.25,
+                  ease: "easeInOut",
+                  times: [0, 0.15, 0.85, 1],
+                }}
+              />
+            )}
           </motion.div>
 
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
+            transition={{ duration: 0.7, delay: 1.05, ease: EASE }}
             className="mt-7 text-sm font-medium tracking-[0.5em] text-white/70"
           >
             株式会社
           </motion.p>
 
-          <h2 className="mt-2 flex overflow-hidden font-display text-6xl font-semibold tracking-wide text-white sm:text-7xl">
-            {wordmark.map((letter, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: "60%" }}
-                animate={reduced ? { opacity: 1 } : { opacity: 1, y: "0%" }}
-                transition={{ duration: 0.7, delay: 0.65 + i * 0.06, ease: EASE }}
-              >
-                {letter}
-              </motion.span>
-            ))}
+          <h2
+            aria-label="Ekusid"
+            className="mt-2 min-h-[1.1em] font-display text-6xl font-semibold tracking-wide text-white sm:text-7xl"
+          >
+            <span aria-hidden="true">{scrambled}</span>
           </h2>
 
           <motion.span
             className="mt-8 block h-[2px] w-52 bg-gradient-to-r from-emerald via-emerald to-sky-400"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: reduced ? 0.2 : 1.1, delay: 0.95, ease: EASE }}
+            transition={{ duration: reduced ? 0.2 : 1.1, delay: 1.5, ease: EASE }}
           />
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 1.25 }}
+            transition={{ duration: 0.7, delay: 1.8 }}
             className="mt-5 font-display text-[11px] font-medium uppercase tracking-[0.4em] text-white/50"
           >
             Real Estate × Technology
