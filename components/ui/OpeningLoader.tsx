@@ -133,26 +133,10 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
         <div className="flex flex-col items-center">
           {/* Stacked lockup: every element is centered on its own axis */}
           <motion.div
-            initial={
-              reduced
-                ? { opacity: 0 }
-                : { opacity: 0, scale: 0.88, filter: "blur(10px)" }
-            }
-            animate={
-              reduced
-                ? { opacity: 1 }
-                : { opacity: 1, scale: 1, filter: "blur(0px)" }
-            }
-            transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-            className="relative"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
           >
-            {!reduced && (
-              <motion.span
-                className="absolute inset-0 -z-10 rounded-full bg-emerald/35 blur-2xl"
-                animate={{ opacity: [0.35, 0.75, 0.35], scale: [0.9, 1.08, 0.9] }}
-                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              />
-            )}
             <Image
               src="/ekusid-mark-glow.png"
               alt=""
