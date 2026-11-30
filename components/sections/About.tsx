@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionHead } from "@/components/ui/SectionLabel";
-import { LineReveal, Reveal } from "@/components/ui/Motion";
+import { ClipReveal, LineReveal, Reveal, SlideReveal } from "@/components/ui/Motion";
 
 const pillars = [
   { label: "AI・IT導入", sub: "業務に組み込む設計" },
@@ -16,9 +16,9 @@ export default function About() {
   return (
     <section className="bg-white py-28 lg:py-56">
       <div className="container-base">
-        <Reveal>
+        <SlideReveal>
           <SectionHead en="About" ja="会社について" className="mb-14 lg:mb-20" />
-        </Reveal>
+        </SlideReveal>
 
         <h2 className="text-[clamp(28px,4.6vw,52px)] font-bold text-navy leading-[1.3] tracking-tight mb-14 lg:mb-20">
           <LineReveal className="whitespace-nowrap">ITを導入するのではなく、</LineReveal>
@@ -27,9 +27,10 @@ export default function About() {
           </LineReveal>
         </h2>
 
-        {/* Full-bleed panoramic photo at exactly its native ratio — zero cropping */}
+        {/* Full-bleed panoramic photo at exactly its native ratio — zero cropping,
+            opening up with a circular clip as it scrolls into view */}
         <Reveal y={48} className="mb-14 lg:mb-20">
-          <div className="relative aspect-[1920/660] overflow-hidden w-screen max-w-none left-1/2 -translate-x-1/2">
+          <ClipReveal className="relative aspect-[1920/660] w-screen max-w-none left-1/2 -translate-x-1/2">
             <Image
               src="/about-photo.webp"
               alt="Ekusidの支援イメージ"
@@ -37,7 +38,7 @@ export default function About() {
               sizes="100vw"
               className="object-cover"
             />
-          </div>
+          </ClipReveal>
         </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">

@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { SectionHead } from "@/components/ui/SectionLabel";
-import { Reveal } from "@/components/ui/Motion";
+import { Reveal, SlideReveal } from "@/components/ui/Motion";
 
 const partners = [
   {
@@ -20,9 +20,9 @@ export default function Partners() {
   return (
     <section className="bg-white py-28 lg:py-44">
       <div className="container-base">
-        <Reveal>
+        <SlideReveal>
           <SectionHead en="Partners" ja="提携パートナー" className="mb-8" />
-        </Reveal>
+        </SlideReveal>
         <Reveal delay={0.1}>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy leading-snug tracking-tight mb-5">
             信頼できるパートナーと、より高い成果を。

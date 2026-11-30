@@ -1,17 +1,45 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useRef, useState } from "react";
 import { LineReveal, Parallax } from "@/components/ui/Motion";
+import OpeningLoader from "@/components/ui/OpeningLoader";
 
 export default function Hero() {
   const reducedMotion = useReducedMotion();
+  const [introDone, setIntroDone] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // As the hero scrolls away, its photo softens, swells and dims —
+  // a smooth hand-off into the next section.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.09]);
+  const mediaBlur = useTransform(scrollYProgress, [0, 1], [0, 12]);
+  const mediaFilter = useTransform(mediaBlur, (v) => `blur(${v.toFixed(1)}px)`);
+  const mediaOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.3]);
 
   return (
-    <section className="relative min-h-[100svh] flex flex-col justify-end bg-navy-deep overflow-hidden">
-      {/* Background photo with slow scroll parallax */}
-      <div className="absolute inset-0" aria-hidden="true">
+    <section
+      ref={sectionRef}
+      className="relative min-h-[100svh] flex flex-col justify-end bg-navy-deep overflow-hidden"
+    >
+      <OpeningLoader onDone={() => setIntroDone(true)} />
+
+      {/* Background photo: parallax inside, blur/scale/dim as the section leaves */}
+      <motion.div
+        className="absolute inset-0"
+        style={
+          reducedMotion
+            ? undefined
+            : { scale: mediaScale, filter: mediaFilter, opacity: mediaOpacity }
+        }
+        aria-hidden="true"
+      >
         <Parallax amount={56} className="h-full w-full">
           <div className="relative h-[112%] w-full -mt-[3%]">
             <Image
@@ -28,14 +56,14 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy/70 to-navy/25" />
         <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-navy-deep/90 to-transparent" />
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy-deep/60 to-transparent" />
-      </div>
+      </motion.div>
 
-      {/* Content — left aligned, generous air */}
+      {/* Content — left aligned, generous air. Reveals are gated on the intro loader. */}
       <div className="relative z-20 w-full px-6 pt-40 pb-16 lg:container-base lg:px-10 lg:pb-24">
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.15 }}
+          animate={introDone ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.8, delay: 0.05 }}
           className="flex items-center gap-3 mb-7"
         >
           <span className="w-10 h-px bg-emerald" />
@@ -45,10 +73,10 @@ export default function Hero() {
         </motion.div>
 
         <h1 className="text-white font-bold leading-[1.14] tracking-tight text-[clamp(28px,6.4vw,84px)] mb-6">
-          <LineReveal delay={0.25} className="whitespace-nowrap">
+          <LineReveal active={introDone} delay={0.1} className="whitespace-nowrap">
             「ITを導入する」から、
           </LineReveal>
-          <LineReveal delay={0.4} className="whitespace-nowrap">
+          <LineReveal active={introDone} delay={0.26} className="whitespace-nowrap">
             <span>
               「ITを<span className="text-emerald">成果につなげる</span>」へ。
             </span>
@@ -57,8 +85,8 @@ export default function Hero() {
 
         <motion.p
           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: reducedMotion ? 0 : 18 }}
+          transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-white/70 text-base lg:text-lg leading-[1.9] mb-10 max-w-xl"
         >
           AI・ITを活かした業務改善とSNS集客で
@@ -68,8 +96,8 @@ export default function Hero() {
 
         <motion.div
           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: reducedMotion ? 0 : 14 }}
+          transition={{ duration: 0.8, delay: 0.68, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-wrap items-center gap-4"
         >
           <Link
@@ -93,8 +121,8 @@ export default function Hero() {
       <div className="relative z-20 px-6 lg:container-base lg:px-10 pb-8 flex items-end justify-between gap-6">
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.1 }}
+          animate={introDone ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 1, delay: 0.95 }}
           className="flex items-center gap-3 shrink-0"
         >
           <span className="relative flex h-9 w-[1px] overflow-hidden bg-white/20">
@@ -113,8 +141,8 @@ export default function Hero() {
 
         <motion.p
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 1 }}
+          animate={introDone ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 1.2, delay: 0.85 }}
           aria-hidden="true"
           className="font-display text-outline-white font-semibold uppercase leading-none tracking-tight text-[clamp(28px,6vw,72px)] select-none"
         >

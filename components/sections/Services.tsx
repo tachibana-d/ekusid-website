@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SectionHead } from "@/components/ui/SectionLabel";
-import { LineReveal, Parallax, Reveal } from "@/components/ui/Motion";
+import { ClipReveal, LineReveal, Parallax, Reveal, SlideReveal } from "@/components/ui/Motion";
 
 const services = [
   {
@@ -49,9 +49,9 @@ export default function Services() {
   return (
     <section className="bg-white py-28 lg:py-56 border-t border-border-base">
       <div className="container-base">
-        <Reveal>
+        <SlideReveal>
           <SectionHead en="Services" ja="サービス" className="mb-6" />
-        </Reveal>
+        </SlideReveal>
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy leading-snug tracking-tight mb-20 lg:mb-28">
           <LineReveal>業務にはAIを、集客にはSNSを。</LineReveal>
         </h2>
@@ -62,7 +62,7 @@ export default function Services() {
               {/* Full-bleed panoramic photo at (near-)native ratio — edges stay intact */}
               <Reveal y={52} className="mb-10 lg:mb-12">
                 <Link href={service.href} className="group block" aria-label={service.title}>
-                  <div className={`relative ${service.imageRatio} overflow-hidden w-screen max-w-none left-1/2 -translate-x-1/2`}>
+                  <ClipReveal className={`relative ${service.imageRatio} w-screen max-w-none left-1/2 -translate-x-1/2`}>
                     <Parallax amount={20} className="absolute inset-0">
                       <div className="relative h-[108%] w-full -mt-[2%]">
                         <Image
@@ -74,7 +74,7 @@ export default function Services() {
                         />
                       </div>
                     </Parallax>
-                  </div>
+                  </ClipReveal>
                 </Link>
               </Reveal>
 

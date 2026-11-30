@@ -71,6 +71,26 @@ body {
     @apply max-w-container mx-auto px-6 lg:px-20;
   }
 
+  /* Slow infinite marquee for the display-type strip under the hero */
+  @keyframes marquee-x {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee-track {
+    animation: marquee-x 36s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+
   .section-padding {
     @apply py-20 lg:py-32;
   }

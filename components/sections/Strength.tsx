@@ -1,7 +1,7 @@
 "use client";
 
 import { SectionHead } from "@/components/ui/SectionLabel";
-import { Reveal } from "@/components/ui/Motion";
+import { Reveal, SlideReveal } from "@/components/ui/Motion";
 
 const strengths = [
   {
@@ -38,9 +38,9 @@ export default function Strength() {
       </span>
 
       <div className="container-base relative">
-        <Reveal>
+        <SlideReveal>
           <SectionHead en="Why Ekusid" ja="選ばれる理由" dark className="mb-8" />
-        </Reveal>
+        </SlideReveal>
         <Reveal delay={0.1}>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug tracking-tight mb-16 lg:mb-24">
             Ekusidが選ばれる4つの理由。
