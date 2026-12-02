@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 
 const MESSAGES = [
-  "こんにちは！Ekusidの案内役です",
+  "こんにちは！案内役のエクシアです",
   "AI導入・SNS集客のご相談はこちら",
   "お気軽にお問い合わせください",
 ];
@@ -21,6 +21,7 @@ export default function MascotWidget() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [msgIndex, setMsgIndex] = useState(0);
+  const [poseB, setPoseB] = useState(false);
 
   useEffect(() => {
     if (sessionStorage.getItem(DISMISS_KEY) === "1") {
@@ -36,6 +37,12 @@ export default function MascotWidget() {
     const id = setInterval(() => setMsgIndex((i) => (i + 1) % MESSAGES.length), 4500);
     return () => clearInterval(id);
   }, [visible, dismissed]);
+
+  useEffect(() => {
+    if (!visible || dismissed || reduceMotion) return;
+    const id = setInterval(() => setPoseB((p) => !p), 1500);
+    return () => clearInterval(id);
+  }, [visible, dismissed, reduceMotion]);
 
   if (pathname === "/contact" || dismissed) return null;
 
@@ -85,15 +92,24 @@ export default function MascotWidget() {
               <motion.span
                 animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
                 transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                className="block transition-transform duration-300 group-hover:scale-105"
+                className="block rounded-[26%] bg-white p-1.5 shadow-xl ring-1 ring-[#0F2747]/10 transition-transform duration-300 group-hover:scale-105"
               >
-                <Image
-                  src="/mascot-e.webp"
-                  alt="Ekusidの案内役"
-                  width={560}
-                  height={830}
-                  className="h-28 w-auto drop-shadow-[0_10px_16px_rgba(8,20,38,0.35)] sm:h-36"
-                />
+                <span className="relative block h-24 w-24 sm:h-28 sm:w-28">
+                  <Image
+                    src="/mascot-exia-a.webp"
+                    alt="Ekusidの案内役エクシア"
+                    width={680}
+                    height={680}
+                    className={`absolute inset-0 h-full w-full rounded-[22%] object-cover transition-opacity duration-300 ${poseB ? "opacity-0" : "opacity-100"}`}
+                  />
+                  <Image
+                    src="/mascot-exia-b.webp"
+                    alt=""
+                    width={680}
+                    height={680}
+                    className={`absolute inset-0 h-full w-full rounded-[22%] object-cover transition-opacity duration-300 ${poseB ? "opacity-100" : "opacity-0"}`}
+                  />
+                </span>
               </motion.span>
             </Link>
           </div>
