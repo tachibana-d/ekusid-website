@@ -69,7 +69,7 @@ export default function MascotWidget() {
               aria-label="お問い合わせページへ（Ekusidの案内役）"
               className="group flex flex-col items-end gap-2"
             >
-              <span className="relative block max-w-[220px] rounded-2xl rounded-br-md border border-[#0F2747]/10 bg-white px-3.5 py-2.5 text-[13px] font-medium leading-snug text-[#0F2747] shadow-lg">
+              <span className="relative block max-w-[168px] rounded-xl rounded-br-md border border-[#0F2747]/10 bg-white px-2.5 py-1.5 text-[11px] font-medium leading-snug text-[#0F2747] shadow-lg">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={msgIndex}
