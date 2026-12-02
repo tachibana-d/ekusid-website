@@ -65,6 +65,7 @@ export default function MascotWidget() {
             </button>
             <Link
               href="/contact"
+              onClick={() => sessionStorage.setItem("ekusid-force-top", "1")}
               aria-label="お問い合わせページへ（Ekusidの案内役）"
               className="group flex flex-col items-end gap-2"
             >
@@ -101,7 +102,7 @@ export default function MascotWidget() {
                   alt="Ekusidの案内キャラクター"
                   width={560}
                   height={716}
-                  className="h-36 w-auto drop-shadow-[0_10px_16px_rgba(8,20,38,0.35)] sm:h-44"
+                  className="h-[4.5rem] w-auto drop-shadow-[0_10px_16px_rgba(8,20,38,0.35)] sm:h-[5.5rem]"
                 />
               </motion.span>
             </Link>
