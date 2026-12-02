@@ -5,6 +5,8 @@ export type Post = {
   excerpt: string;
   date: string;
   readTime: string;
+  /** Optional thumbnail photo (public path). Legacy articles use sprite panels instead. */
+  image?: string;
   content: Section[];
 };
 
@@ -16,6 +18,7 @@ type Section = {
 export const posts: Post[] = [
   {
     slug: "meeting-memo-ai-summary",
+    image: "/blog/meeting-memo-ai-summary.webp",
     category: "DX・業務改善",
     title: "打ち合わせメモの整理はAIに任せる｜要約と共有文の下書きで会議後の時間を減らす",
     excerpt:
@@ -42,6 +45,7 @@ export const posts: Post[] = [
   },
   {
     slug: "reel-property-video-tips",
+    image: "/blog/reel-property-video-tips.webp",
     category: "Webマーケティング",
     title: "物件紹介リールで魅力を伝える3つの工夫｜写真だけでは伝わらない広さと動線",
     excerpt:
@@ -68,6 +72,7 @@ export const posts: Post[] = [
   },
   {
     slug: "property-email-auto-organize",
+    image: "/blog/property-email-auto-organize.webp",
     category: "DX・業務改善",
     title: "物件情報メールの整理を自動化する｜AIで分類・一覧化して探す時間をなくす",
     excerpt:
@@ -278,6 +283,7 @@ export const posts: Post[] = [
   },
   {
     slug: "chatgpt-real-estate-practical-use",
+    image: "/blog/chatgpt-real-estate-practical-use.webp",
     category: "不動産×IT",
     title: "不動産営業がChatGPTを使いこなすための実践ガイド",
     excerpt:
@@ -316,6 +322,7 @@ export const posts: Post[] = [
   },
   {
     slug: "dx-cost-misconception",
+    image: "/blog/dx-cost-misconception.webp",
     category: "DX・業務改善",
     title: "「DXは高い」は本当か？中小企業が誤解しているコストの実態",
     excerpt:
@@ -350,6 +357,7 @@ export const posts: Post[] = [
   },
   {
     slug: "google-business-profile-real-estate",
+    image: "/blog/google-business-profile-real-estate.webp",
     category: "Webマーケティング",
     title: "Googleビジネスプロフィールで地域の不動産集客を強化する方法",
     excerpt:
@@ -384,6 +392,7 @@ export const posts: Post[] = [
   },
   {
     slug: "electronic-contract-real-estate",
+    image: "/blog/electronic-contract-real-estate.webp",
     category: "不動産×IT",
     title: "不動産の電子契約導入ガイド：重要事項説明のオンライン化で業務を変える",
     excerpt:
@@ -418,6 +427,7 @@ export const posts: Post[] = [
   },
   {
     slug: "sns-marketing-real-estate",
+    image: "/blog/sns-marketing-real-estate.webp",
     category: "Webマーケティング",
     title: "不動産会社のSNS活用術：Instagram・Xで見込み客と繋がる方法",
     excerpt:
@@ -452,6 +462,7 @@ export const posts: Post[] = [
   },
   {
     slug: "homepage-improvement-roi",
+    image: "/blog/homepage-improvement-roi.webp",
     category: "Webマーケティング",
     title: "ホームページをリニューアルする前に確認すべき5つのこと",
     excerpt:

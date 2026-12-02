@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { posts } from "@/lib/blog-posts";
 
 // Display each supplied panel without changing its embedded typography or artwork.
 const panels: Record<string, { x: number; y: number; width: number; height: number }> = {
@@ -12,7 +13,23 @@ const panels: Record<string, { x: number; y: number; width: number; height: numb
 
 export default function BlogArticleImage({ slug, detail = false }: { slug: string; detail?: boolean }) {
   const panel = panels[slug];
-  if (!panel) return null;
+
+  // Articles without a sprite panel use their own photo (Post.image) when set.
+  if (!panel) {
+    const photo = posts.find((p) => p.slug === slug)?.image;
+    if (!photo) return null;
+    return (
+      <div className={`relative aspect-[3/2] overflow-hidden bg-bg-light ${detail ? "rounded-card border border-border-base mb-8" : "border-b border-border-base"}`}>
+        <Image
+          src={photo}
+          alt=""
+          fill
+          sizes={detail ? "(max-width: 768px) 100vw, 880px" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"}
+          className="object-cover"
+        />
+      </div>
+    );
+  }
 
   return (
     <div className={`relative overflow-hidden bg-bg-light ${detail ? "rounded-card border border-border-base mb-8" : "border-b border-border-base"}`} style={{ aspectRatio: `${panel.width} / ${panel.height}` }}>
