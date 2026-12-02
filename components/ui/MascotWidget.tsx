@@ -92,22 +92,22 @@ export default function MascotWidget() {
               <motion.span
                 animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
                 transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                className="block rounded-[26%] bg-white p-1.5 shadow-xl ring-1 ring-[#0F2747]/10 transition-transform duration-300 group-hover:scale-105"
+                className="block transition-transform duration-300 group-hover:scale-105"
               >
-                <span className="relative block h-24 w-24 sm:h-28 sm:w-28">
+                <span className="relative block aspect-[441/680] h-36 sm:h-44">
                   <Image
                     src="/mascot-exia-a.webp"
                     alt="Ekusidの案内役エクシア"
-                    width={680}
+                    width={363}
                     height={680}
-                    className={`absolute inset-0 h-full w-full rounded-[22%] object-cover transition-opacity duration-300 ${poseB ? "opacity-0" : "opacity-100"}`}
+                    className={`absolute bottom-0 right-0 h-full w-auto drop-shadow-[0_10px_16px_rgba(8,20,38,0.35)] transition-opacity duration-300 ${poseB ? "opacity-0" : "opacity-100"}`}
                   />
                   <Image
                     src="/mascot-exia-b.webp"
                     alt=""
-                    width={680}
+                    width={441}
                     height={680}
-                    className={`absolute inset-0 h-full w-full rounded-[22%] object-cover transition-opacity duration-300 ${poseB ? "opacity-100" : "opacity-0"}`}
+                    className={`absolute bottom-0 right-0 h-full w-auto drop-shadow-[0_10px_16px_rgba(8,20,38,0.35)] transition-opacity duration-300 ${poseB ? "opacity-100" : "opacity-0"}`}
                   />
                 </span>
               </motion.span>
