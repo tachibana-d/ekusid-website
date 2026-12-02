@@ -20,7 +20,15 @@ import re
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 W, H = 1200, 800
-FONT = "/home/hatch/workspace/instagram/fonts/NotoSansCJKjp-Bold.otf"
+FONT = "/home/hatch/workspace/instagram/fonts/NotoSansJP-Variable.ttf"
+
+
+def load_font(size: int) -> ImageFont.FreeTypeFont:
+    # Noto Sans JP variable font pinned to Black (900), the heaviest weight,
+    # to match the ultra-bold look of the reference thumbnails.
+    font = ImageFont.truetype(FONT, size)
+    font.set_variation_by_axes([900])
+    return font
 
 SEG_RE = re.compile(r"\{(!?)([ryw]):([^}]*)\}")
 
@@ -68,7 +76,7 @@ def draw_text_block(base: Image.Image, lines: list[str]) -> None:
             parts = []
             line_w, line_h = 0.0, 0.0
             for text, color, scale in segs:
-                font = ImageFont.truetype(FONT, round(size * scale))
+                font = load_font(round(size * scale))
                 w = probe.textlength(text, font=font)
                 parts.append((text, color, font, w))
                 line_w += w
@@ -91,6 +99,7 @@ def draw_text_block(base: Image.Image, lines: list[str]) -> None:
         for text, color, font, w in parts:
             m = Image.new("L", (W, H), 0)
             ImageDraw.Draw(m).text((x, baseline), text, font=font, fill=255, anchor="ls")
+            m = dilate(m, 2)  # slight emboldening on top of the Black weight
             seg_masks.append((m, color))
             union = ImageChops.lighter(union, m)
             x += w
