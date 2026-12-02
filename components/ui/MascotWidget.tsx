@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 
 const MESSAGES = [
-  "こんにちは！案内役のエクシアです",
+  "こんにちは！Ekusidの案内役です",
   "AI導入・SNS集客のご相談はこちら",
   "お気軽にお問い合わせください",
 ];
@@ -97,10 +97,10 @@ export default function MascotWidget() {
                 className="block"
               >
                 <Image
-                  src="/mascot-exia-a.webp"
-                  alt="Ekusidの案内役エクシア"
+                  src="/mascot-penguin.webp"
+                  alt="Ekusidの案内キャラクター"
                   width={560}
-                  height={1008}
+                  height={716}
                   className="h-36 w-auto drop-shadow-[0_10px_16px_rgba(8,20,38,0.35)] sm:h-44"
                 />
               </motion.span>
