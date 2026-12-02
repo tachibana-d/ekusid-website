@@ -21,7 +21,6 @@ export default function MascotWidget() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [msgIndex, setMsgIndex] = useState(0);
-  const [poseB, setPoseB] = useState(false);
 
   useEffect(() => {
     if (sessionStorage.getItem(DISMISS_KEY) === "1") {
@@ -37,12 +36,6 @@ export default function MascotWidget() {
     const id = setInterval(() => setMsgIndex((i) => (i + 1) % MESSAGES.length), 4500);
     return () => clearInterval(id);
   }, [visible, dismissed]);
-
-  useEffect(() => {
-    if (!visible || dismissed || reduceMotion) return;
-    const id = setInterval(() => setPoseB((p) => !p), 1500);
-    return () => clearInterval(id);
-  }, [visible, dismissed, reduceMotion]);
 
   if (pathname === "/contact" || dismissed) return null;
 
@@ -90,26 +83,26 @@ export default function MascotWidget() {
                 </AnimatePresence>
               </span>
               <motion.span
-                animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                className="block transition-transform duration-300 group-hover:scale-105"
+                animate={
+                  reduceMotion
+                    ? undefined
+                    : { y: [0, -6, 0], rotate: [-1.3, 1.3, -1.3], scale: [1, 1.018, 1] }
+                }
+                transition={{
+                  y: { duration: 2.4, repeat: Infinity, ease: "easeInOut" },
+                  rotate: { duration: 3.9, repeat: Infinity, ease: "easeInOut" },
+                  scale: { duration: 4.6, repeat: Infinity, ease: "easeInOut" },
+                }}
+                style={{ transformOrigin: "50% 100%" }}
+                className="block"
               >
-                <span className="relative block aspect-[441/680] h-36 sm:h-44">
-                  <Image
-                    src="/mascot-exia-a.webp"
-                    alt="Ekusidの案内役エクシア"
-                    width={363}
-                    height={680}
-                    className={`absolute bottom-0 right-0 h-full w-auto drop-shadow-[0_10px_16px_rgba(8,20,38,0.35)] transition-opacity duration-300 ${poseB ? "opacity-0" : "opacity-100"}`}
-                  />
-                  <Image
-                    src="/mascot-exia-b.webp"
-                    alt=""
-                    width={441}
-                    height={680}
-                    className={`absolute bottom-0 right-0 h-full w-auto drop-shadow-[0_10px_16px_rgba(8,20,38,0.35)] transition-opacity duration-300 ${poseB ? "opacity-100" : "opacity-0"}`}
-                  />
-                </span>
+                <Image
+                  src="/mascot-exia-a.webp"
+                  alt="Ekusidの案内役エクシア"
+                  width={560}
+                  height={1008}
+                  className="h-36 w-auto drop-shadow-[0_10px_16px_rgba(8,20,38,0.35)] sm:h-44"
+                />
               </motion.span>
             </Link>
           </div>
