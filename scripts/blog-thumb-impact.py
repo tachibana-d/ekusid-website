@@ -12,7 +12,7 @@ Usage:
 """
 import argparse
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 W, H = 1200, 800
 DEFAULT_FONT = "/home/hatch/workspace/instagram/fonts/NotoSansCJKjp-Bold.otf"
@@ -56,9 +56,11 @@ def dilate(mask: Image.Image, px: int) -> Image.Image:
 
 
 def yellow_gradient() -> Image.Image:
+    # Yellow all the way down (bright lemon -> golden yellow), matching the
+    # reference style the user approved; no orange at the bottom.
     grad = Image.new("RGB", (1, H))
-    top = (255, 242, 0)      # vivid yellow
-    bottom = (255, 145, 0)   # deep orange-yellow
+    top = (255, 247, 0)      # bright lemon yellow
+    bottom = (255, 183, 0)   # golden yellow
     for y in range(H):
         t = y / H
         grad.putpixel((0, y), tuple(round(top[i] + (bottom[i] - top[i]) * t) for i in range(3)))
@@ -108,6 +110,13 @@ def main() -> None:
     # yellow gradient fill
     grad = yellow_gradient().convert("RGBA")
     base = Image.composite(grad, base, mask)
+    # glossy sheen across the upper part of the glyphs
+    sheen_alpha = Image.new("L", (1, H))
+    for y in range(H):
+        t = y / H
+        sheen_alpha.putpixel((0, y), int(90 * max(0.0, 1.0 - t / 0.55)))
+    sheen = Image.new("RGBA", (W, H), (255, 255, 255, 255))
+    base = Image.composite(sheen, base, ImageChops.multiply(mask, sheen_alpha.resize((W, H))))
 
     base.convert("RGB").save(args.out, "WEBP", quality=88)
     print(f"wrote {args.out} (font {size}px)")
