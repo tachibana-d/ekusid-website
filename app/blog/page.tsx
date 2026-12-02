@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import BlogArticleImage from "@/components/ui/BlogArticleImage";
+import { posts as allPosts, type Post } from "@/lib/blog-posts";
 import PageHero from "@/components/ui/PageHero";
 import ContactCta from "@/components/sections/ContactCta";
 import { Reveal } from "@/components/ui/Motion";
@@ -23,64 +24,9 @@ export const metadata: Metadata = {
 
 const categories = ["すべて", "DX・業務改善", "Webマーケティング", "不動産×IT"];
 
-const posts = [
-  {
-    category: "DX・業務改善",
-    title: "不動産会社がDXを始めるときに最初にやるべき3つのこと",
-    excerpt:
-      "「DXを進めたい」と思っても、何から手をつければいいか分からない方がほとんどです。本記事では、不動産会社がDXを進める際の実践的な第一歩を解説します。",
-    date: "2026-06-20",
-    readTime: "5分",
-    slug: "real-estate-dx-first-steps",
-  },
-  {
-    category: "Webマーケティング",
-    title: "AIO対策とは？AI検索時代にWebサイトが選ばれるために必要なこと",
-    excerpt:
-      "ChatGPTやPerplexityなどのAI検索が普及する中、従来のSEOだけでは不十分になってきています。AIO（AI Optimization）の基本と実践方法を解説します。",
-    date: "2026-06-10",
-    readTime: "7分",
-    slug: "what-is-aio",
-  },
-  {
-    category: "不動産×IT",
-    title: "不動産業務の属人化を解消するクラウドツール活用法",
-    excerpt:
-      "「担当者が休むと業務が止まる」「ノウハウが引き継げない」——こうした属人化の問題は、適切なクラウドツールの導入で大きく改善できます。",
-    date: "2026-05-28",
-    readTime: "6分",
-    slug: "cloud-tools-for-real-estate",
-  },
-  {
-    category: "Webマーケティング",
-    title: "AIを活用した問い合わせ対応を業務に組み込む方法",
-    excerpt:
-      "問い合わせ前の疑問をAIで受け止め、顧客対応の効率化とWeb改善につなげる考え方を解説します。",
-    date: "2026-05-15",
-    readTime: "8分",
-    slug: "ai-consultation-page-effects",
-  },
-  {
-    category: "DX・業務改善",
-    title: "IT導入補助金2026：中小企業が活用できる補助金の最新情報",
-    excerpt:
-      "DX推進に活用できるIT導入補助金の最新情報をまとめました。申請スケジュールや対象ツール、採択のポイントを分かりやすく解説します。",
-    date: "2026-05-01",
-    readTime: "5分",
-    slug: "it-subsidy-2026",
-  },
-  {
-    category: "不動産×IT",
-    title: "不動産会社のWebサイトで問い合わせを増やす導線設計の基本",
-    excerpt:
-      "不動産会社のWebサイトは「物件情報を載せるだけ」になっていませんか？問い合わせにつながる導線設計のポイントをUI/UXの観点から解説します。",
-    date: "2026-04-18",
-    readTime: "6分",
-    slug: "real-estate-website-cta-design",
-  },
-];
-
-type Post = (typeof posts)[number];
+// The index reads the shared article data (lib/blog-posts.ts), newest first,
+// so publishing an article automatically lists it here.
+const posts: Post[] = [...allPosts].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
 function PostMeta({ post, className = "" }: { post: Post; className?: string }) {
   return (
