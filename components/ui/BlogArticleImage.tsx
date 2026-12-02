@@ -12,12 +12,9 @@ const panels: Record<string, { x: number; y: number; width: number; height: numb
 };
 
 export default function BlogArticleImage({ slug, detail = false }: { slug: string; detail?: boolean }) {
-  const panel = panels[slug];
-
-  // Articles without a sprite panel use their own photo (Post.image) when set.
-  if (!panel) {
-    const photo = posts.find((p) => p.slug === slug)?.image;
-    if (!photo) return null;
+  // A dedicated thumbnail (Post.image) takes precedence over the sprite panel.
+  const photo = posts.find((p) => p.slug === slug)?.image;
+  if (photo) {
     return (
       <div className={`relative aspect-[3/2] overflow-hidden bg-bg-light ${detail ? "rounded-card border border-border-base mb-8" : "border-b border-border-base"}`}>
         <Image
@@ -30,6 +27,9 @@ export default function BlogArticleImage({ slug, detail = false }: { slug: strin
       </div>
     );
   }
+
+  const panel = panels[slug];
+  if (!panel) return null;
 
   return (
     <div className={`relative overflow-hidden bg-bg-light ${detail ? "rounded-card border border-border-base mb-8" : "border-b border-border-base"}`} style={{ aspectRatio: `${panel.width} / ${panel.height}` }}>

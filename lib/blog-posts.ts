@@ -95,6 +95,7 @@ export const posts: Post[] = [
   },
   {
     slug: "real-estate-dx-first-steps",
+    image: "/blog/real-estate-dx-first-steps.webp",
     category: "DX・業務改善",
     title: "不動産会社がDXを始めるときに最初にやるべき3つのこと",
     excerpt:
@@ -125,6 +126,7 @@ export const posts: Post[] = [
   },
   {
     slug: "what-is-aio",
+    image: "/blog/what-is-aio.webp",
     category: "Webマーケティング",
     title: "AIO対策とは？AI検索時代にWebサイトが選ばれるために必要なこと",
     excerpt:
@@ -155,6 +157,7 @@ export const posts: Post[] = [
   },
   {
     slug: "cloud-tools-for-real-estate",
+    image: "/blog/cloud-tools-for-real-estate.webp",
     category: "不動産×IT",
     title: "不動産業務の属人化を解消するクラウドツール活用法",
     excerpt:
@@ -185,6 +188,7 @@ export const posts: Post[] = [
   },
   {
     slug: "ai-consultation-page-effects",
+    image: "/blog/ai-consultation-page-effects.webp",
     category: "Webマーケティング",
     title: "AIを活用した問い合わせ対応を業務に組み込む方法",
     excerpt:
@@ -219,6 +223,7 @@ export const posts: Post[] = [
   },
   {
     slug: "it-subsidy-2026",
+    image: "/blog/it-subsidy-2026.webp",
     category: "DX・業務改善",
     title: "IT導入補助金2026：中小企業が活用できる補助金の最新情報",
     excerpt:
@@ -253,6 +258,7 @@ export const posts: Post[] = [
   },
   {
     slug: "real-estate-website-cta-design",
+    image: "/blog/real-estate-website-cta-design.webp",
     category: "不動産×IT",
     title: "不動産会社のWebサイトで問い合わせを増やす導線設計の基本",
     excerpt:
