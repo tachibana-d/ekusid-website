@@ -85,14 +85,14 @@ export default function MascotWidget() {
               <motion.span
                 animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
                 transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                className="block rounded-[26%] bg-white p-1.5 shadow-xl ring-1 ring-[#0F2747]/10 transition-transform duration-300 group-hover:scale-105"
+                className="block transition-transform duration-300 group-hover:scale-105"
               >
                 <Image
                   src="/mascot-e.webp"
                   alt="Ekusidの案内役"
-                  width={600}
-                  height={602}
-                  className="h-20 w-20 rounded-[22%] object-cover sm:h-24 sm:w-24"
+                  width={560}
+                  height={830}
+                  className="h-28 w-auto drop-shadow-[0_10px_16px_rgba(8,20,38,0.35)] sm:h-36"
                 />
               </motion.span>
             </Link>
