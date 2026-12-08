@@ -6,6 +6,7 @@ import { getPostBySlug, getAllSlugs, posts } from "@/lib/blog-posts";
 import BlogArticleImage from "@/components/ui/BlogArticleImage";
 import { GhostText } from "@/components/ui/PageHero";
 import ContactCta from "@/components/sections/ContactCta";
+import LineConsultBlock from "@/components/ui/LineConsultBlock";
 import { LineReveal, Reveal } from "@/components/ui/Motion";
 
 type Props = { params: { slug: string } };
@@ -130,6 +131,11 @@ export default function BlogPostPage({ params }: Props) {
                 </p>
               </div>
             </div>
+          </Reveal>
+
+          {/* LINE consult */}
+          <Reveal>
+            <LineConsultBlock className="mt-12" />
           </Reveal>
         </div>
       </section>
