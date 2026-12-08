@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import ContactForm from "@/components/forms/ContactForm";
@@ -141,6 +142,14 @@ export default function ContactPage() {
                   <br />
                   友だち追加後、トークでそのまま相談できます。
                 </p>
+                <div className="shrink-0 rounded-xl border border-emerald/30 bg-white p-2 sm:ml-auto">
+                  <Image
+                    src="/line-qr.png"
+                    alt="株式会社Ekusid 公式LINE 友だち追加用QRコード"
+                    width={96}
+                    height={96}
+                  />
+                </div>
               </div>
             </div>
           </AnimatedSection>
