@@ -118,7 +118,7 @@ body {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: shimmer-x 5.5s ease-in-out infinite;
+    animation: shimmer-x 3.6s ease-in-out infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
