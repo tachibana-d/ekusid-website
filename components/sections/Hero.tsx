@@ -55,6 +55,8 @@ export default function Hero() {
         </Parallax>
         {/* Navy wash: heavier on the left where the type sits */}
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/95 via-navy/70 to-navy/25" />
+        {/* On mobile the type is centred, so even the wash out a little */}
+        <div className="absolute inset-0 bg-navy-deep/35 lg:hidden" />
         <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-navy-deep/90 to-transparent" />
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy-deep/60 to-transparent" />
       </motion.div>
@@ -68,7 +70,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={introDone ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 0.8, delay: 0.05 }}
-          className="flex items-center gap-3 mb-7"
+          className="flex items-center justify-center gap-3 mb-7 lg:justify-start"
         >
           <span className="w-10 h-px bg-emerald" />
           <span className="font-display text-emerald text-xs font-medium tracking-[0.3em] uppercase">
@@ -76,7 +78,7 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <h1 className="text-white font-bold leading-[1.14] tracking-tight text-[clamp(24px,7vw,84px)] mb-6">
+        <h1 className="text-white font-bold leading-[1.14] tracking-tight text-[clamp(24px,7vw,84px)] mb-6 text-center lg:text-left">
           <LineReveal active={introDone} delay={0.1} className="whitespace-nowrap">
             「ITを導入する」から、
           </LineReveal>
@@ -91,7 +93,7 @@ export default function Hero() {
           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
           animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: reducedMotion ? 0 : 18 }}
           transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-white/70 text-base lg:text-lg leading-[1.9] mb-10 max-w-xl"
+          className="text-white/70 text-base lg:text-lg leading-[1.9] mb-10 max-w-xl mx-auto text-center lg:mx-0 lg:text-left"
         >
           AI・ITを活かした業務改善とSNS集客で
           <br />
@@ -102,7 +104,7 @@ export default function Hero() {
           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
           animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: reducedMotion ? 0 : 14 }}
           transition={{ duration: 0.8, delay: 0.68, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center gap-4"
+          className="flex flex-wrap items-center justify-center gap-4 lg:justify-start"
         >
           <Link
             href="/services"
