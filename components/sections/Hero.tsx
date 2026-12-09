@@ -65,7 +65,7 @@ export default function Hero() {
       <HeroTech active={introDone} />
 
       {/* Content — left aligned, generous air. Reveals are gated on the intro loader. */}
-      <div className="relative z-20 w-full px-6 pt-40 pb-16 lg:container-base lg:px-10 lg:pb-24">
+      <div className="relative z-20 w-full px-6 pt-24 pb-16 my-auto lg:container-base lg:px-10 lg:pt-40 lg:pb-24 lg:my-0">
         <motion.div
           initial={{ opacity: 0 }}
           animate={introDone ? { opacity: 1 } : { opacity: 0 }}
