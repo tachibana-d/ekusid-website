@@ -94,4 +94,38 @@ body {
   .section-padding {
     @apply py-20 lg:py-32;
   }
+
+  /* Light sweep that travels across the hero's emerald keyword */
+  @keyframes shimmer-x {
+    from {
+      background-position: 210% center;
+    }
+    to {
+      background-position: -110% center;
+    }
+  }
+
+  .text-shimmer-emerald {
+    background: linear-gradient(
+      100deg,
+      #12b886 25%,
+      #8ff5d2 42%,
+      #d9fff2 50%,
+      #8ff5d2 58%,
+      #12b886 75%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer-x 5.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text-shimmer-emerald {
+      animation: none;
+      background: none;
+      color: #12b886;
+    }
+  }
 }

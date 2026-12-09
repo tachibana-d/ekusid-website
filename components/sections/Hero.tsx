@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { LineReveal, Parallax } from "@/components/ui/Motion";
 import OpeningLoader from "@/components/ui/OpeningLoader";
+import HeroTech from "@/components/ui/HeroTech";
 
 export default function Hero() {
   const reducedMotion = useReducedMotion();
@@ -58,6 +59,9 @@ export default function Hero() {
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy-deep/60 to-transparent" />
       </motion.div>
 
+      {/* High-tech overlay: grid, circuit trace, scanline, particles */}
+      <HeroTech active={introDone} />
+
       {/* Content — left aligned, generous air. Reveals are gated on the intro loader. */}
       <div className="relative z-20 w-full px-6 pt-40 pb-16 lg:container-base lg:px-10 lg:pb-24">
         <motion.div
@@ -78,7 +82,7 @@ export default function Hero() {
           </LineReveal>
           <LineReveal active={introDone} delay={0.26} className="whitespace-nowrap">
             <span>
-              「ITを<span className="text-emerald">成果につなげる</span>」へ。
+              「ITを<span className="text-shimmer-emerald">成果につなげる</span>」へ。
             </span>
           </LineReveal>
         </h1>
