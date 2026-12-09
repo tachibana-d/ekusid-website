@@ -80,7 +80,7 @@ export default function HeroTech({ active }: { active: boolean }) {
 
       {/* Circuit trace on the right side */}
       <svg
-        className="absolute right-0 top-0 h-full w-[46%] min-w-[340px] opacity-90"
+        className="absolute right-0 top-0 h-full w-[46%] min-w-[340px] opacity-50 [mask-image:linear-gradient(to_bottom,transparent_0%,transparent_44%,black_64%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,transparent_44%,black_64%)] lg:opacity-90 lg:[mask-image:none] lg:[-webkit-mask-image:none]"
         viewBox="0 0 600 810"
         preserveAspectRatio="xMaxYMid slice"
         fill="none"
