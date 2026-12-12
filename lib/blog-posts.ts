@@ -7,6 +7,14 @@ export type Post = {
   readTime: string;
   /** Optional thumbnail photo (public path). Legacy articles use sprite panels instead. */
   image?: string;
+  /** Key points shown in a box at the top of the article (about 3 items). */
+  points?: string[];
+  /** Action checklist shown at the end of the article (2-3 items). */
+  checklist?: string[];
+  /** FAQ entries shown at the end of the article; also emitted as FAQPage JSON-LD. */
+  faq?: { q: string; a: string }[];
+  /** Sources (primary/official references) listed at the end of the article. */
+  sources?: { label: string; url: string }[];
   content: Section[];
 };
 
@@ -25,6 +33,40 @@ export const posts: Post[] = [
       "AIがもっともらしい誤った情報を作り出す「ハルシネーション」。不動産業務で気をつけたい場面と、元の資料で確認する進め方をまとめました。",
     date: "2026-12-11",
     readTime: "4分",
+    points: [
+      "ハルシネーションとは、AIがもっともらしい誤った情報を作り出してしまう現象のこと",
+      "文章の読みやすさと内容の正しさは別もの。自信たっぷりでも間違っていることがある",
+      "数字・固有名詞・法律の話は元の資料で確認し、お客様への回答は人が目を通してから送る",
+    ],
+    checklist: [
+      "物件の条件や金額は、AIの答えではなく元の資料で確認する",
+      "法令や制度の内容は、公式の資料と見比べてから使う",
+      "お客様への回答文は、人が目を通してから送る",
+    ],
+    faq: [
+      {
+        q: "ハルシネーションは防げますか？",
+        a: "完全には防げません。総務省の情報通信白書でも、技術的な対策が検討されているものの完全に抑制できるものではないとされています。起きる可能性を前提に、元の資料で確認する運用が大切です。",
+      },
+      {
+        q: "不動産業務では、どんな場面で注意が必要ですか？",
+        a: "物件の条件や金額をAIに聞いたとき、法令や制度の内容を確認したとき、お客様への回答文を作らせたときです。間違ったまま外に出ると、お客様との信頼に関わります。",
+      },
+      {
+        q: "AIの答えは、どう使えばよいですか？",
+        a: "あくまで「たたき台」として使い、正しいかどうかは人が確かめる形が安全です。数字・固有名詞・法律の話は、必ず元の資料と見比べてください。",
+      },
+    ],
+    sources: [
+      {
+        label: "総務省 令和6年版 情報通信白書「生成AIが抱える課題」",
+        url: "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r06/html/nd141100.html",
+      },
+      {
+        label: "IPA「AI利用者のためのセキュリティ豆知識」（2026年3月）",
+        url: "https://www.ipa.go.jp/digital/ai/security/rcu1hd0000009h9u-att/1-1.pdf",
+      },
+    ],
     content: [
       {
         body: "「ハルシネーション」とは、AIがもっともらしい誤った情報を作り出してしまう現象のことです。生成AIを業務で使ううえで、知っておきたい言葉の一つです。",
