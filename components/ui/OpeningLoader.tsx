@@ -197,7 +197,7 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
               width={760}
               height={936}
               priority
-              className="h-[17rem] w-auto sm:h-[18rem]"
+              className="h-[17rem] w-auto translate-x-3 sm:h-[18rem] sm:translate-x-4"
             />
           </motion.div>
 
