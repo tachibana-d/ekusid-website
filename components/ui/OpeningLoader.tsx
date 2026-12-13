@@ -216,7 +216,7 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
               src="/ekusid-mark-glow.webp"
               alt=""
               width={760}
-              height={918}
+              height={936}
               priority
               className="h-[17rem] w-auto sm:h-[18rem]"
             />
