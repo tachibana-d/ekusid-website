@@ -201,7 +201,7 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
             transition={
               reduced
                 ? { duration: 0.3 }
-                : { duration: 0.45, delay: 0.7, ease: "easeOut" }
+                : { duration: 0.45, delay: 0.4, ease: "easeOut" }
             }
           >
             <Image
