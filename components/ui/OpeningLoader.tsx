@@ -180,28 +180,15 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
           {/* Stacked lockup: every element is centered on its own axis.
               
               The wordmark decodes itself beneath the mark. */}
-          {/* The mark is invisible while the wordmark decodes, then
-              emerges from nothing as the letters settle. */}
+          {/* The mark fades in from nothing shortly after opening,
+              just before the wordmark starts decoding. */}
           <motion.div
-            initial={
-              reduced
-                ? { opacity: 0 }
-                : {
-                    opacity: 0,
-                    scale: 0.96,
-                    y: 10,
-                    filter: "brightness(1.15)",
-                  }
-            }
-            animate={
-              reduced
-                ? { opacity: 1 }
-                : { opacity: 1, scale: 1, y: 0, filter: "brightness(1)" }
-            }
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={
               reduced
                 ? { duration: 0.3 }
-                : { duration: 0.45, delay: 0.4, ease: "easeOut" }
+                : { duration: 0.8, delay: 0.55, ease: "easeInOut" }
             }
           >
             <Image
