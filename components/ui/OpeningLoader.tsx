@@ -62,9 +62,14 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
   const reduced = useReducedMotion();
   const [mounted, setMounted] = useState(false);
   const [phase, setPhase] = useState<"show" | "leave" | "gone">("show");
+  // Preview switcher for the mark entrance timing (?loader=1|2|3).
+  // Removed once a variant is chosen; the chosen timing becomes the default.
+  const [variant, setVariant] = useState(1);
   const scrambled = useScramble("Ekusid", 700, !!reduced);
 
   useEffect(() => {
+    const v = Number(new URLSearchParams(window.location.search).get("loader"));
+    if (v === 1 || v === 2 || v === 3) setVariant(v);
     setMounted(true);
   }, []);
 
@@ -185,7 +190,7 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
             animate={reduced ? undefined : { x: [0, 0, -5, 3, -1, 0] }}
             transition={{
               duration: 0.3,
-              delay: 1.18,
+              delay: variant === 3 ? 1.55 : 1.32,
               times: [0, 0.55, 0.65, 0.78, 0.9, 1],
             }}
           >
@@ -193,42 +198,59 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
               initial={
                 reduced
                   ? { opacity: 0 }
-                  : {
-                      opacity: 0,
-                      clipPath: "inset(0 0 100% 0)",
-                    }
+                  : variant === 1
+                    ? { opacity: 0, scale: 0.94, filter: "blur(10px)" }
+                    : variant === 2
+                      ? { opacity: 0, clipPath: "inset(0 0 100% 0)" }
+                      : { opacity: 0.16, filter: "brightness(0.55)" }
               }
               animate={
                 reduced
                   ? { opacity: 1 }
-                  : {
-                      opacity: 1,
-                      clipPath: "inset(0 0 0% 0)",
-                    }
+                  : variant === 1
+                    ? { opacity: 1, scale: 1, filter: "blur(0px)" }
+                    : variant === 2
+                      ? { opacity: 1, clipPath: "inset(0 0 0% 0)" }
+                      : {
+                          opacity: [0.16, 0.16, 1, 1],
+                          filter: [
+                            "brightness(0.55)",
+                            "brightness(0.55)",
+                            "brightness(1.3)",
+                            "brightness(1)",
+                          ],
+                        }
               }
-              transition={{
-                duration: reduced ? 0.3 : 0.85,
-                delay: 0.25,
-                ease: "easeOut",
-              }}
+              transition={
+                reduced
+                  ? { duration: 0.3 }
+                  : variant === 3
+                    ? {
+                        duration: 1.6,
+                        delay: 0.1,
+                        times: [0, 0.71, 0.87, 1],
+                        ease: "easeOut",
+                      }
+                    : { duration: 0.55, delay: 0.7, ease: "easeOut" }
+              }
             >
               <Image
-                src="/ekusid-mark-glow.png"
+                src="/ekusid-mark-glow.webp"
                 alt=""
-                width={925}
-                height={1131}
+                width={760}
+                height={928}
                 priority
                 className="h-[22rem] w-auto sm:h-[23rem]"
               />
             </motion.div>
-            {!reduced && (
+            {!reduced && variant === 2 && (
               <motion.span
                 className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-emerald to-transparent shadow-[0_0_14px_rgba(18,184,134,0.95)]"
                 initial={{ top: "2%", opacity: 0 }}
                 animate={{ top: "98%", opacity: [0, 1, 1, 0] }}
                 transition={{
-                  duration: 0.85,
-                  delay: 0.25,
+                  duration: 0.55,
+                  delay: 0.7,
                   ease: "easeInOut",
                   times: [0, 0.15, 0.85, 1],
                 }}
