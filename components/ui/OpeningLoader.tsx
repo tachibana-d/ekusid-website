@@ -54,22 +54,17 @@ function useScramble(text: string, startDelayMs: number, disabled: boolean) {
 
 /**
  * Brand intro shown once per session. Nothing is on screen at first:
- * light trails draw themselves across a deep-navy screen, a scanline
- * materializes the logo mark out of blur and brightness, the wordmark
+ * light trails draw themselves across a deep-navy screen, the mark
+ * waits as a faint silhouette and lights up as the wordmark
  * decodes itself letter by letter, and the screen lifts like a curtain.
  */
 export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
   const reduced = useReducedMotion();
   const [mounted, setMounted] = useState(false);
   const [phase, setPhase] = useState<"show" | "leave" | "gone">("show");
-  // Preview switcher for the mark entrance timing (?loader=1|2|3).
-  // Removed once a variant is chosen; the chosen timing becomes the default.
-  const [variant, setVariant] = useState(1);
   const scrambled = useScramble("Ekusid", 700, !!reduced);
 
   useEffect(() => {
-    const v = Number(new URLSearchParams(window.location.search).get("loader"));
-    if (v === 1 || v === 2 || v === 3) setVariant(v);
     setMounted(true);
   }, []);
 
@@ -173,7 +168,7 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
 
       {/* Radial glow behind the lockup, echoing the light around the
           mark in the brand banner so the photo sits in the same gradient */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_38%,rgba(18,78,168,0.8),rgba(9,38,92,0.38)_55%,transparent_80%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_95%_75%_at_50%_40%,rgba(16,66,140,0.55),rgba(9,38,92,0.25)_55%,transparent_78%)]" />
 
       {/* Center stage: mark + wordmark, grid-centered on the full viewport */}
       <motion.div
@@ -183,79 +178,48 @@ export default function OpeningLoader({ onDone }: OpeningLoaderProps) {
       >
         <div className="flex flex-col items-center">
           {/* Stacked lockup: every element is centered on its own axis.
-              The mark materializes under a scanline, then glitches once
-              as it locks in; the wordmark decodes itself beneath it. */}
+              
+              The wordmark decodes itself beneath the mark. */}
+          {/* The mark sits as a faint silhouette while the wordmark
+              decodes, then lights up gently as the letters settle. */}
           <motion.div
-            className="relative"
-            animate={reduced ? undefined : { x: [0, 0, -5, 3, -1, 0] }}
-            transition={{
-              duration: 0.3,
-              delay: variant === 3 ? 1.55 : 1.32,
-              times: [0, 0.55, 0.65, 0.78, 0.9, 1],
-            }}
+            initial={
+              reduced
+                ? { opacity: 0 }
+                : { opacity: 0.22, filter: "brightness(0.6)" }
+            }
+            animate={
+              reduced
+                ? { opacity: 1 }
+                : {
+                    opacity: [0.22, 0.22, 1, 1],
+                    filter: [
+                      "brightness(0.6)",
+                      "brightness(0.6)",
+                      "brightness(1.12)",
+                      "brightness(1)",
+                    ],
+                  }
+            }
+            transition={
+              reduced
+                ? { duration: 0.3 }
+                : {
+                    duration: 1.55,
+                    delay: 0.1,
+                    times: [0, 0.61, 0.84, 1],
+                    ease: "easeInOut",
+                  }
+            }
           >
-            <motion.div
-              initial={
-                reduced
-                  ? { opacity: 0 }
-                  : variant === 1
-                    ? { opacity: 0, scale: 0.94, filter: "blur(10px)" }
-                    : variant === 2
-                      ? { opacity: 0, clipPath: "inset(0 0 100% 0)" }
-                      : { opacity: 0.16, filter: "brightness(0.55)" }
-              }
-              animate={
-                reduced
-                  ? { opacity: 1 }
-                  : variant === 1
-                    ? { opacity: 1, scale: 1, filter: "blur(0px)" }
-                    : variant === 2
-                      ? { opacity: 1, clipPath: "inset(0 0 0% 0)" }
-                      : {
-                          opacity: [0.16, 0.16, 1, 1],
-                          filter: [
-                            "brightness(0.55)",
-                            "brightness(0.55)",
-                            "brightness(1.3)",
-                            "brightness(1)",
-                          ],
-                        }
-              }
-              transition={
-                reduced
-                  ? { duration: 0.3 }
-                  : variant === 3
-                    ? {
-                        duration: 1.6,
-                        delay: 0.1,
-                        times: [0, 0.71, 0.87, 1],
-                        ease: "easeOut",
-                      }
-                    : { duration: 0.55, delay: 0.7, ease: "easeOut" }
-              }
-            >
-              <Image
-                src="/ekusid-mark-glow.webp"
-                alt=""
-                width={760}
-                height={928}
-                priority
-                className="h-[22rem] w-auto sm:h-[23rem]"
-              />
-            </motion.div>
-            {!reduced && variant === 2 && (
-              <motion.span
-                className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-emerald to-transparent shadow-[0_0_14px_rgba(18,184,134,0.95)]"
-                initial={{ top: "2%", opacity: 0 }}
-                animate={{ top: "98%", opacity: [0, 1, 1, 0] }}
-                transition={{
-                  duration: 0.55,
-                  delay: 0.7,
-                  ease: "easeInOut",
-                  times: [0, 0.15, 0.85, 1],
-                }}
-              />
-            )}
+            <Image
+              src="/ekusid-mark-glow.webp"
+              alt=""
+              width={760}
+              height={918}
+              priority
+              className="h-[17rem] w-auto sm:h-[18rem]"
+            />
           </motion.div>
 
           <motion.p
