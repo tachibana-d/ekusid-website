@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 
 const MESSAGES = [
-  "こんにちは！Ekusidの案内役です",
+  "こんにちは！案内役のエクシーです",
   "AI導入・SNS集客のご相談はこちら",
   "お気軽にお問い合わせください",
 ];
@@ -58,7 +58,7 @@ export default function MascotWidget() {
             <button
               type="button"
               onClick={dismiss}
-              aria-label="案内役を閉じる"
+              aria-label="エクシーを閉じる"
               className="absolute -left-2 -top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#0F2747] text-white shadow-md transition-colors hover:bg-[#081426]"
             >
               <X size={13} />
@@ -66,7 +66,7 @@ export default function MascotWidget() {
             <Link
               href="/contact"
               onClick={() => sessionStorage.setItem("ekusid-force-top", "1")}
-              aria-label="お問い合わせページへ（Ekusidの案内役）"
+              aria-label="お問い合わせページへ（案内役のエクシー）"
               className="group flex flex-col items-end gap-2"
             >
               <span className="relative block max-w-[132px] rounded-lg rounded-br-md border border-[#0F2747]/10 bg-white px-2 py-1 text-[10px] font-medium leading-snug text-[#0F2747] shadow-md">
