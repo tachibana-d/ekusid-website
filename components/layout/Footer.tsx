@@ -24,7 +24,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 mb-5" aria-label="Ekusid ホーム">
               <Image
-                src="/ekusid-logo-mark.jpeg"
+                src="/ekusid-mark-official.png"
                 alt=""
                 width={36}
                 height={36}

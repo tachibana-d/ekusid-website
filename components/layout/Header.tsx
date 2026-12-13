@@ -50,7 +50,7 @@ export default function Header() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group" aria-label="Ekusid ホーム">
           <Image
-            src="/ekusid-logo-mark.jpeg"
+            src="/ekusid-mark-official.png"
             alt=""
             width={36}
             height={36}
