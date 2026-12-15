@@ -33,8 +33,8 @@ export default function Footer() {
               <span className="font-display text-xl font-semibold tracking-[0.08em]">Ekusid</span>
             </Link>
             <p className="text-white/60 text-sm leading-relaxed">
-              「ITを導入する」から、<br />
-              「ITを成果につなげる」へ。
+              「AIを導入する」から、<br />
+              「AIを成果につなげる」へ。
             </p>
             <p className="text-white/60 text-xs mt-4 leading-relaxed">
               AI・ITを不動産業務に組み込み、

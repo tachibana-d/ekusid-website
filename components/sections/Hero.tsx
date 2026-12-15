@@ -80,11 +80,11 @@ export default function Hero() {
 
         <h1 className="text-white font-bold leading-[1.14] tracking-tight text-[clamp(24px,7vw,84px)] mb-6 text-center lg:text-left">
           <LineReveal active={introDone} delay={0.1} className="whitespace-nowrap">
-            「ITを導入する」から、
+            「AIを導入する」から、
           </LineReveal>
           <LineReveal active={introDone} delay={0.26} className="whitespace-nowrap">
             <span>
-              「ITを<span className="text-shimmer-emerald">成果につなげる</span>」へ。
+              「AIを<span className="text-shimmer-emerald">成果につなげる</span>」へ。
             </span>
           </LineReveal>
         </h1>

@@ -21,7 +21,7 @@ export default function About() {
         </SlideReveal>
 
         <h2 className="text-[clamp(28px,4.6vw,52px)] font-bold text-navy leading-[1.3] tracking-tight mb-14 lg:mb-20">
-          <LineReveal className="whitespace-nowrap">ITを導入するのではなく、</LineReveal>
+          <LineReveal className="whitespace-nowrap">AIを導入するのではなく、</LineReveal>
           <LineReveal delay={0.12} className="whitespace-nowrap">
             企業を進化させる。
           </LineReveal>
