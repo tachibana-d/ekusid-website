@@ -1,132 +1,228 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BarChart3, Globe } from "lucide-react";
-import SectionLabel from "@/components/ui/SectionLabel";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { ArrowRight } from "lucide-react";
+import SectionLabel, { SectionHead } from "@/components/ui/SectionLabel";
+import PageHero, { GhostText } from "@/components/ui/PageHero";
+import Marquee from "@/components/sections/Marquee";
+import ContactCta from "@/components/sections/ContactCta";
+import { Parallax, Reveal, SlideReveal } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
   title: "サービス",
   description:
-    "EkusidのDXコンサルティングとWebマーケティングサービス。業務改善からAI活用、SEO・AIO対策まで一貫して支援します。",
+    "不動産会社向けAI・IT導入支援とSNS集客支援。業務効率化と集客を、導入から運用定着まで伴走します。",
   openGraph: {
     title: "サービス | Ekusid",
-    description: "EkusidのDXコンサルティングとWebマーケティングサービス。業務改善からAI活用、SEO・AIO対策まで一貫して支援します。",
-    url: "https://ekusid.co.jp/services",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "株式会社Ekusid" }],
+    description: "不動産会社向けAI・IT導入支援とSNS集客支援。業務効率化と集客を、導入から運用定着まで伴走します。",
+    url: "https://ekusid.com/services",
+    images: [{ url: "/ogp-ekusid-v2-1200x630.png", width: 1200, height: 630, alt: "株式会社Ekusid" }],
+    type: "website",
+    locale: "ja_JP",
+    siteName: "株式会社Ekusid",
   },
 };
 
 const services = [
   {
-    icon: BarChart3,
     number: "01",
-    title: "DXコンサルティング",
-    lead: "業務の課題を、ITで解決する。",
-    body: "IT担当者がいなくても大丈夫です。不動産業界の業務を理解したコンサルタントが、課題の発見から仕組みの設計・実装・改善まで、長期的に伴走します。",
+    title: "AI・IT導入支援",
+    lead: "日々の業務にAI・ITを組み込み、現場の時間を取り戻す。",
+    body: "物件情報メールの自動整理、Drive保存・AI分類、金融機関向け書類の照合、メール返信や契約書類の下書き作成などを支援。最終確認は人が行う前提で、研修から実運用まで伴走します。",
     items: [
-      "業務改善コンサルティング",
-      "DX推進支援",
-      "AI活用支援",
-      "クラウド導入",
-      "業務フロー改善",
-      "業務自動化",
-      "IT導入支援",
-      "伴走型コンサルティング",
+      "業務フロー可視化",
+      "AI活用設計",
+      "定型作業の自動化",
+      "メール・書類の自動整理",
+      "資料・文章作成",
+      "契約書類の作成補助",
+      "社員研修",
+      "運用定着支援",
     ],
     href: "/services/dx-consulting",
-    color: "bg-navy",
+    image: "/service-ai-photo.webp",
+    imageAlt: "オフィスでAI・IT活用に取り組む様子",
   },
   {
-    icon: Globe,
     number: "02",
-    title: "Webマーケティング",
-    lead: "Webサイトを、成長する営業資産へ。",
-    body: "制作して終わりではありません。SEO・AIO・AI相談ページ・質問ログ分析を組み合わせ、継続的に成果を高めるマーケティング基盤を構築します。",
+    title: "SNS集客支援",
+    lead: "集客から問い合わせ後の対応、契約までの導線を整える。",
+    body: "Instagram・TikTokの発信、物件紹介動画、Meta広告を組み合わせ、ポータルだけに頼らない集客の入口を設計。増えた問い合わせを効率的に処理する業務改善にもつなげます。",
     items: [
-      "コーポレートサイト制作",
-      "LP制作",
-      "SEO対策・AIO対策",
-      "UI/UX改善・LPO",
-      "CRO・CTA改善",
-      "AI相談ページ導入",
-      "質問ログ分析",
-      "Web改善コンサルティング",
+      "SNS企画・運用支援",
+      "物件紹介動画の制作",
+      "Meta広告・エリア配信",
+      "HP・LP改善",
+      "LINE公式への導線設計",
+      "問い合わせ後の追客設計",
+      "Instagram・TikTok",
+      "月次分析・改善提案",
     ],
     href: "/services/web-marketing",
-    color: "bg-emerald",
+    image: "/service-sns-photo.webp",
+    imageAlt: "SNS向けの物件紹介コンテンツを制作する様子",
+  },
+];
+
+const steps = [
+  {
+    title: "無料相談・ヒアリング",
+    desc: "現状の業務と課題をお聞かせください。課題が明確でなくても構いません。",
+  },
+  {
+    title: "課題整理・設計",
+    desc: "効果と実現可能性を見ながら、最初に変える業務と進め方を設計します。",
+  },
+  {
+    title: "導入・運用支援",
+    desc: "現場で使える形に整え、実装と実運用を支援します。",
+  },
+  {
+    title: "定着・改善",
+    desc: "社員研修と振り返りで、現場に定着させ、継続的に改善します。",
   },
 ];
 
 export default function ServicesPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="pt-40 pb-20 bg-white">
-        <div className="container-base">
-          <AnimatedSection>
-            <SectionLabel>Services</SectionLabel>
-          </AnimatedSection>
-          <AnimatedSection delay={0.1}>
-            <h1 className="text-5xl lg:text-6xl font-bold text-navy leading-tight tracking-tight mt-2 max-w-2xl">
-              課題の分析から、
-              <br />
-              成果の実現まで。
-            </h1>
-          </AnimatedSection>
-          <AnimatedSection delay={0.2}>
-            <p className="text-text-gray text-lg leading-relaxed mt-6 max-w-xl">
-              DXコンサルティングとWebマーケティングの2軸で、
-              企業の業務と集客を同時に改善します。
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <PageHero
+        label="Services"
+        ghost="Services"
+        image="/hero-realestate-clean.png"
+        imagePosition="object-[30%_center]"
+        title={["課題の分析から、", "成果の実現まで。"]}
+        lead="不動産会社向けAI・IT導入支援とSNS集客支援として、業務効率化と集客を一気通貫で支援します。"
+      />
+      <Marquee />
 
       {/* Services */}
-      <section className="pb-32 bg-white">
-        <div className="container-base space-y-8">
-          {services.map((service, i) => {
-            const Icon = service.icon;
-            return (
-              <AnimatedSection key={service.title} delay={i * 0.1}>
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 rounded-card border border-border-base overflow-hidden hover:shadow-card-hover transition-shadow duration-300">
-                  {/* Left accent panel */}
-                  <div className={`${service.color} lg:col-span-1 p-8 flex flex-col justify-between min-h-[200px] lg:min-h-auto`}>
-                    <span className="text-white/30 text-4xl font-bold">{service.number}</span>
-                    <Icon size={32} className="text-white/80" />
+      <section className="section-padding bg-white">
+        <div className="container-base">
+          <SlideReveal className="mb-12 lg:mb-16">
+            <SectionHead en="Services" ja="サービス" />
+          </SlideReveal>
+        </div>
+        <div className="container-base space-y-10 lg:space-y-16">
+          {services.map((service, i) => (
+            <Reveal key={service.title} delay={0.05}>
+              <article className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover lg:grid-cols-2">
+                {/* Photo */}
+                <div
+                  className={`relative aspect-video overflow-hidden lg:aspect-auto lg:min-h-[440px] ${
+                    i % 2 === 1 ? "lg:order-2" : ""
+                  }`}
+                >
+                  <Parallax amount={24} className="absolute inset-0">
+                    <div className="relative -mt-[4%] h-[115%] w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                      <Image
+                        src={service.image}
+                        alt={service.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </Parallax>
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent" />
+                  <span className="font-display absolute bottom-5 left-6 text-6xl font-semibold leading-none text-white/85">
+                    {service.number}
+                  </span>
+                </div>
+
+                {/* Content */}
+                <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+                  <h2 className="mb-2 text-2xl font-bold text-navy sm:text-3xl">{service.title}</h2>
+                  <p className="mb-4 text-sm font-medium text-emerald sm:text-base">{service.lead}</p>
+                  <p className="mb-7 text-sm leading-[1.9] text-text-gray">{service.body}</p>
+
+                  <div className="mb-9 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                    {service.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg bg-bg-light px-3 py-2 text-center text-xs font-medium text-navy"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </div>
 
-                  {/* Content */}
-                  <div className="lg:col-span-4 p-8 lg:p-10 bg-white">
-                    <h2 className="text-2xl font-bold text-navy mb-2">{service.title}</h2>
-                    <p className="text-emerald text-sm font-medium mb-4">{service.lead}</p>
-                    <p className="text-text-gray text-sm leading-relaxed mb-6">{service.body}</p>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8">
-                      {service.items.map((item) => (
-                        <span
-                          key={item}
-                          className="bg-bg-light text-navy text-xs font-medium px-3 py-2 rounded-lg text-center"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-
+                  <div>
                     <Link
                       href={service.href}
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-navy text-white text-sm font-medium rounded-btn hover:bg-navy-light transition-all duration-300 hover:-translate-y-0.5 group"
+                      className="group/btn inline-flex items-center gap-3 rounded-full bg-navy py-3.5 pl-7 pr-5 text-sm font-medium text-white transition-all duration-300 hover:bg-navy-light"
                     >
                       詳しく見る
-                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight
+                        size={14}
+                        className="transition-transform duration-300 group-hover/btn:translate-x-1"
+                      />
                     </Link>
                   </div>
                 </div>
-              </AnimatedSection>
-            );
-          })}
+              </article>
+            </Reveal>
+          ))}
         </div>
       </section>
+
+      {/* Flow */}
+      <section className="section-padding relative overflow-hidden bg-bg-light">
+        <div className="container-base relative">
+          <h2 className="sr-only">支援の流れ</h2>
+          <SlideReveal className="mb-12">
+            <SectionHead en="Flow" ja="支援の流れ" />
+          </SlideReveal>
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {steps.map((step, i) => (
+              <Reveal key={step.title} delay={i * 0.12}>
+                <div className="border-t-2 border-navy/10 pt-6">
+                  <span className="font-display block text-4xl font-semibold text-emerald">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mb-2 mt-4 text-base font-bold text-navy">{step.title}</h3>
+                  <p className="text-sm leading-[1.9] text-text-gray">{step.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Response Demo */}
+      <section className="section-padding relative overflow-hidden bg-white">
+        <GhostText word="Demo" className="right-0 top-4 lg:top-0" />
+        <div className="container-base relative">
+          <Reveal>
+            <SectionLabel>Response Demo</SectionLabel>
+            <h2 className="mb-8 mt-2 text-3xl font-bold text-navy">反響対応デモ動画</h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="overflow-hidden rounded-card border border-border-base bg-black shadow-card">
+              <video
+                className="aspect-video w-full"
+                controls
+                playsInline
+                preload="metadata"
+                aria-label="不動産会社向け反響対応デモ動画"
+              >
+                <source src="/videos/ekusid-hero-demo-original.mp4" type="video/mp4" />
+                お使いのブラウザは動画再生に対応していません。
+              </video>
+            </div>
+            <div className="mt-8 max-w-3xl md:mt-10">
+              <p className="text-lg font-bold leading-relaxed text-navy md:text-xl">
+                問い合わせへの初動を、次の対応につなげる。
+              </p>
+              <p className="mt-3 text-sm leading-7 text-text-gray md:text-base md:leading-8">
+                不動産会社に届く問い合わせ（反響）への対応を想定したデモ動画です。問い合わせ内容を整理し、返信や次の対応へつなげる流れを通じて、AIが初動対応を支援するイメージをご覧いただけます。実際の運用では、担当者が内容を確認しながら、各社の業務に合わせて活用方法を設計します。
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <ContactCta />
     </>
   );
 }

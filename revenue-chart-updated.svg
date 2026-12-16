@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <rect width="900" height="520" fill="#ffffff"/>
+  <style>
+    text { font-family: Arial, 'Noto Sans JP', sans-serif; fill: #374151; }
+    .grid { stroke: #b9c0c9; stroke-width: 2; }
+    .axis { stroke: #8b9199; stroke-width: 3; }
+    .label { font-size: 17px; }
+    .value { font-size: 19px; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; }
+    .small-value { font-size: 15px; }
+    .title { font-size: 25px; fill: #17233a; text-anchor: middle; }
+    .legend { font-size: 16px; }
+  </style>
+  <text x="450" y="30" class="title">売上（万円）</text>
+  <line x1="75" y1="70" x2="850" y2="70" class="grid"/>
+  <line x1="75" y1="130" x2="850" y2="130" class="grid"/>
+  <line x1="75" y1="190" x2="850" y2="190" class="grid"/>
+  <line x1="75" y1="250" x2="850" y2="250" class="grid"/>
+  <line x1="75" y1="310" x2="850" y2="310" class="grid"/>
+  <line x1="75" y1="370" x2="850" y2="370" class="grid"/>
+  <line x1="75" y1="430" x2="850" y2="430" class="axis"/>
+  <line x1="75" y1="70" x2="75" y2="430" class="axis"/>
+  <text x="62" y="76" class="label" text-anchor="end">7000</text>
+  <text x="62" y="136" class="label" text-anchor="end">6000</text>
+  <text x="62" y="196" class="label" text-anchor="end">5000</text>
+  <text x="62" y="256" class="label" text-anchor="end">4000</text>
+  <text x="62" y="316" class="label" text-anchor="end">3000</text>
+  <text x="62" y="376" class="label" text-anchor="end">2000</text>
+  <text x="62" y="436" class="label" text-anchor="end">0</text>
+  <!-- 2026: 720 + 360 + 120 = 1200 -->
+  <rect x="145" y="386.8" width="150" height="43.2" fill="#0f2747"/>
+  <rect x="145" y="365.2" width="150" height="21.6" fill="#12b886"/>
+  <rect x="145" y="358" width="150" height="7.2" fill="#c9d3e5"/>
+  <text x="220" y="408" class="value">720</text>
+  <text x="220" y="376" class="value small-value">360</text>
+  <text x="220" y="362" class="value small-value">120</text>
+  <!-- 2027: 1800 + 900 + 300 = 3000 -->
+  <rect x="375" y="322" width="150" height="108" fill="#0f2747"/>
+  <rect x="375" y="268" width="150" height="54" fill="#12b886"/>
+  <rect x="375" y="250" width="150" height="18" fill="#c9d3e5"/>
+  <text x="450" y="376" class="value">1800</text>
+  <text x="450" y="295" class="value">900</text>
+  <text x="450" y="259" class="value small-value">300</text>
+  <!-- 2028: 3600 + 1800 + 600 = 6000 -->
+  <rect x="605" y="214" width="150" height="216" fill="#0f2747"/>
+  <rect x="605" y="106" width="150" height="108" fill="#12b886"/>
+  <rect x="605" y="70" width="150" height="36" fill="#c9d3e5"/>
+  <text x="680" y="322" class="value">3600</text>
+  <text x="680" y="160" class="value">1800</text>
+  <text x="680" y="88" class="value">600</text>
+  <text x="220" y="458" class="label" text-anchor="middle">1</text>
+  <text x="450" y="458" class="label" text-anchor="middle">2</text>
+  <text x="680" y="458" class="label" text-anchor="middle">3</text>
+  <rect x="230" y="485" width="16" height="16" fill="#0f2747"/><text x="253" y="498" class="legend">DXコンサル</text>
+  <rect x="430" y="485" width="16" height="16" fill="#12b886"/><text x="453" y="498" class="legend">Webマーケ</text>
+  <rect x="630" y="485" width="16" height="16" fill="#c9d3e5"/><text x="653" y="498" class="legend">研修・その他</text>
+</svg>

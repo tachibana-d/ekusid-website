@@ -1,0 +1,1417 @@
+# Require a user-facing approval for Vercel commands that can publish or
+# change production state. Read-only list/status commands remain unprompted.
+
+prefix_rule(
+    pattern = ["vercel", "deploy", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production.",
+    match = ["vercel deploy --prod", "vercel deploy --prod --force"],
+)
+
+prefix_rule(
+    pattern = ["vercel", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production.",
+    match = ["vercel --prod", "vercel --prod --force"],
+)
+
+prefix_rule(
+    pattern = ["vercel", ["promote", "rollback", "redeploy", "api"]],
+    decision = "prompt",
+    justification = "This Vercel command can change production state; require user approval. `api` is prompted because its HTTP method and side effects vary.",
+    match = ["vercel promote dpl_example", "vercel rollback", "vercel redeploy dpl_example", "vercel api /v13/deployments"],
+)
+
+prefix_rule(
+    pattern = ["vercel", "env", ["add", "rm", "pull", "update"]],
+    decision = "prompt",
+    justification = "Require user approval before changing or materializing Vercel environment variables.",
+    match = ["vercel env add KEY production", "vercel env rm KEY production", "vercel env pull .env.local"],
+)
+
+prefix_rule(
+    pattern = ["vercel", "alias", ["set", "rm"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel aliases.",
+    match = ["vercel alias set deployment.example.com production.example.com", "vercel alias rm production.example.com"],
+)
+
+prefix_rule(
+    pattern = ["vercel", "domains", ["add", "rm", "move", "transfer"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel domain assignments.",
+    match = ["vercel domains add example.com", "vercel domains rm example.com", "vercel domains move example.com team"],
+)
+
+# Common alternate executable name and package-manager launch forms.
+prefix_rule(
+    pattern = ["vc", "deploy", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production.",
+    match = ["vc deploy --prod"],
+)
+prefix_rule(
+    pattern = ["vc", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production.",
+    match = ["vc --prod"],
+)
+prefix_rule(
+    pattern = ["vc", ["promote", "rollback", "redeploy", "api"]],
+    decision = "prompt",
+    justification = "This Vercel command can change production state; require user approval.",
+    match = ["vc promote dpl_example", "vc rollback", "vc redeploy dpl_example", "vc api /v13/deployments"],
+)
+prefix_rule(
+    pattern = ["vc", "env", ["add", "rm", "pull", "update"]],
+    decision = "prompt",
+    justification = "Require user approval before changing or materializing Vercel environment variables.",
+    match = ["vc env add KEY production", "vc env rm KEY production", "vc env pull .env.local"],
+)
+prefix_rule(
+    pattern = ["vc", "alias", ["set", "rm"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel aliases.",
+    match = ["vc alias set deployment.example.com production.example.com", "vc alias rm production.example.com"],
+)
+prefix_rule(
+    pattern = ["vc", "domains", ["add", "rm", "move", "transfer"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel domain assignments.",
+    match = ["vc domains add example.com", "vc domains rm example.com", "vc domains move example.com team"],
+)
+
+prefix_rule(
+    pattern = ["npx", "vercel", ["deploy"] , "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via npx.",
+    match = ["npx vercel deploy --prod"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via npx.",
+    match = ["npx vercel --prod"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", ["promote", "rollback", "redeploy", "api"]],
+    decision = "prompt",
+    justification = "This Vercel command can change production state; require user approval.",
+    match = ["npx vercel promote dpl_example", "npx vercel rollback", "npx vercel redeploy dpl_example", "npx vercel api /v13/deployments"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "env", ["add", "rm", "pull", "update"]],
+    decision = "prompt",
+    justification = "Require user approval before changing or materializing Vercel environment variables.",
+    match = ["npx vercel env add KEY production", "npx vercel env rm KEY production", "npx vercel env pull .env.local"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "alias", ["set", "rm"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel aliases.",
+    match = ["npx vercel alias set deployment.example.com production.example.com", "npx vercel alias rm production.example.com"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "domains", ["add", "rm", "move", "transfer"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel domain assignments.",
+    match = ["npx vercel domains add example.com", "npx vercel domains rm example.com", "npx vercel domains move example.com team"],
+)
+
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "--", "deploy", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via npm exec.",
+    match = ["npm exec vercel -- deploy --prod"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via npm exec.",
+    match = ["npm exec vercel --prod"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "deploy", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via npm exec.",
+    match = ["npm exec vercel deploy --prod"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via npm exec.",
+    match = ["npm exec -- vercel --prod"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "deploy", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via npm exec.",
+    match = ["npm exec -- vercel deploy --prod"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "--", ["promote", "rollback", "redeploy", "api"]],
+    decision = "prompt",
+    justification = "This Vercel command can change production state; require user approval.",
+    match = ["npm exec vercel -- promote dpl_example", "npm exec vercel -- rollback"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", ["promote", "rollback", "redeploy", "api"]],
+    decision = "prompt",
+    justification = "This Vercel command can change production state; require user approval.",
+    match = ["npm exec vercel promote dpl_example", "npm exec vercel rollback", "npm exec vercel api /v13/deployments"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "env", ["add", "rm", "pull", "update"]],
+    decision = "prompt",
+    justification = "Require user approval before changing or materializing Vercel environment variables.",
+    match = ["npm exec vercel env add KEY production", "npm exec vercel env pull .env.local"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "alias", ["set", "rm"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel aliases.",
+    match = ["npm exec vercel alias set deployment.example.com production.example.com"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "domains", ["add", "rm", "move", "transfer"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel domain assignments.",
+    match = ["npm exec vercel domains add example.com"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", ["promote", "rollback", "redeploy", "api"]],
+    decision = "prompt",
+    justification = "This Vercel command can change production state; require user approval.",
+    match = ["npm exec -- vercel promote dpl_example", "npm exec -- vercel rollback"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "env", ["add", "rm", "pull", "update"]],
+    decision = "prompt",
+    justification = "Require user approval before changing or materializing Vercel environment variables.",
+    match = ["npm exec -- vercel env add KEY production", "npm exec -- vercel env pull .env.local"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "alias", ["set", "rm"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel aliases.",
+    match = ["npm exec -- vercel alias set deployment.example.com production.example.com"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "domains", ["add", "rm", "move", "transfer"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel domain assignments.",
+    match = ["npm exec -- vercel domains add example.com"],
+)
+
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "deploy", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via pnpm exec.",
+    match = ["pnpm exec vercel deploy --prod"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via pnpm exec.",
+    match = ["pnpm exec vercel --prod"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", ["promote", "rollback", "redeploy", "api"]],
+    decision = "prompt",
+    justification = "This Vercel command can change production state; require user approval.",
+    match = ["pnpm exec vercel promote dpl_example", "pnpm exec vercel rollback"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "env", ["add", "rm", "pull", "update"]],
+    decision = "prompt",
+    justification = "Require user approval before changing or materializing Vercel environment variables.",
+    match = ["pnpm exec vercel env add KEY production", "pnpm exec vercel env pull .env.local"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "alias", ["set", "rm"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel aliases.",
+    match = ["pnpm exec vercel alias set deployment.example.com production.example.com"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "domains", ["add", "rm", "move", "transfer"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel domain assignments.",
+    match = ["pnpm exec vercel domains add example.com"],
+)
+
+prefix_rule(
+    pattern = ["yarn", "vercel", "deploy", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via yarn.",
+    match = ["yarn vercel deploy --prod"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via yarn.",
+    match = ["yarn vercel --prod"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", ["promote", "rollback", "redeploy", "api"]],
+    decision = "prompt",
+    justification = "This Vercel command can change production state; require user approval.",
+    match = ["yarn vercel promote dpl_example", "yarn vercel rollback"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "env", ["add", "rm", "pull", "update"]],
+    decision = "prompt",
+    justification = "Require user approval before changing or materializing Vercel environment variables.",
+    match = ["yarn vercel env add KEY production", "yarn vercel env pull .env.local"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "alias", ["set", "rm"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel aliases.",
+    match = ["yarn vercel alias set deployment.example.com production.example.com"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "domains", ["add", "rm", "move", "transfer"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel domain assignments.",
+    match = ["yarn vercel domains add example.com"],
+)
+
+prefix_rule(
+    pattern = ["bunx", "vercel", "deploy", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via bunx.",
+    match = ["bunx vercel deploy --prod"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via bunx.",
+    match = ["bunx vercel --prod"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", ["promote", "rollback", "redeploy", "api"]],
+    decision = "prompt",
+    justification = "This Vercel command can change production state; require user approval.",
+    match = ["bunx vercel promote dpl_example", "bunx vercel rollback"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "env", ["add", "rm", "pull", "update"]],
+    decision = "prompt",
+    justification = "Require user approval before changing or materializing Vercel environment variables.",
+    match = ["bunx vercel env add KEY production", "bunx vercel env pull .env.local"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "alias", ["set", "rm"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel aliases.",
+    match = ["bunx vercel alias set deployment.example.com production.example.com"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "domains", ["add", "rm", "move", "transfer"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel domain assignments.",
+    match = ["bunx vercel domains add example.com"],
+)
+
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "deploy", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via bun x.",
+    match = ["bun x vercel deploy --prod"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "--prod"],
+    decision = "prompt",
+    justification = "Confirm with the user before deploying to Ekusid production via bun x.",
+    match = ["bun x vercel --prod"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", ["promote", "rollback", "redeploy", "api"]],
+    decision = "prompt",
+    justification = "This Vercel command can change production state; require user approval.",
+    match = ["bun x vercel promote dpl_example", "bun x vercel rollback"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "env", ["add", "rm", "pull", "update"]],
+    decision = "prompt",
+    justification = "Require user approval before changing or materializing Vercel environment variables.",
+    match = ["bun x vercel env add KEY production", "bun x vercel env pull .env.local"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "alias", ["set", "rm"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel aliases.",
+    match = ["bun x vercel alias set deployment.example.com production.example.com"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "domains", ["add", "rm", "move", "transfer"]],
+    decision = "prompt",
+    justification = "Require user approval before changing Vercel domain assignments.",
+    match = ["bun x vercel domains add example.com"],
+)
+
+# ---------------------------------------------------------------------------
+# Hardening added 2026-10-20 (broader coverage; the rules above are unchanged).
+#
+# prefix_rule matches the leading tokens of the command exactly, so these rules
+# enumerate: (1) every deploy form, (2) deploy/global flags placed right after
+# `vercel` (implicit deploy such as `vercel --yes --prod`), (3) state-changing
+# subcommands, and (4) the same for common launchers. Read-only `inspect`, `ls`,
+# `list`, `whoami`, `logs`, `help` and `env ls` are intentionally NOT matched.
+#
+# Known limits (cannot be expressed by prefix_rule, so NOT protected here):
+#   * bare `vercel` / `vercel <path>` (implicit deploy, no flag after `vercel`)
+#   * a flag with a value placed before a subcommand that is not in the
+#     --scope/--team/--cwd/--token list, and any path through `sh -c`, scripts,
+#     other launchers, the REST API (curl), or the Vercel dashboard
+#   * whether the Codex app actually loads this file is unverified
+# ---------------------------------------------------------------------------
+prefix_rule(
+    pattern = ["vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["vercel link"],
+)
+prefix_rule(
+    pattern = ["vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["vercel env add"],
+)
+prefix_rule(
+    pattern = ["vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["vercel alias set"],
+)
+prefix_rule(
+    pattern = ["vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["vercel domains add"],
+)
+prefix_rule(
+    pattern = ["vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["vercel dns add"],
+)
+prefix_rule(
+    pattern = ["vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["vercel project add"],
+)
+prefix_rule(
+    pattern = ["vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["vercel git connect"],
+)
+prefix_rule(
+    pattern = ["vc", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["vc deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["vc", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["vc --yes --prod"],
+)
+prefix_rule(
+    pattern = ["vc", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["vc --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["vc", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["vc link"],
+)
+prefix_rule(
+    pattern = ["vc", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["vc env add"],
+)
+prefix_rule(
+    pattern = ["vc", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["vc alias set"],
+)
+prefix_rule(
+    pattern = ["vc", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["vc domains add"],
+)
+prefix_rule(
+    pattern = ["vc", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["vc dns add"],
+)
+prefix_rule(
+    pattern = ["vc", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["vc certs issue"],
+)
+prefix_rule(
+    pattern = ["vc", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["vc project add"],
+)
+prefix_rule(
+    pattern = ["vc", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["vc git connect"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["npx vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["npx vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["npx vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["npx vercel link"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["npx vercel env add"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["npx vercel alias set"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["npx vercel domains add"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["npx vercel dns add"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["npx vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["npx vercel project add"],
+)
+prefix_rule(
+    pattern = ["npx", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["npx vercel git connect"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["npx -y vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["npx -y vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["npx -y vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["npx -y vercel link"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["npx -y vercel env add"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["npx -y vercel alias set"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["npx -y vercel domains add"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["npx -y vercel dns add"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["npx -y vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["npx -y vercel project add"],
+)
+prefix_rule(
+    pattern = ["npx", "-y", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["npx -y vercel git connect"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["npx --yes vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["npx --yes vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["npx --yes vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["npx --yes vercel link"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["npx --yes vercel env add"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["npx --yes vercel alias set"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["npx --yes vercel domains add"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["npx --yes vercel dns add"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["npx --yes vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["npx --yes vercel project add"],
+)
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["npx --yes vercel git connect"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["pnpm dlx vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["pnpm dlx vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["pnpm dlx vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["pnpm dlx vercel link"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["pnpm dlx vercel env add"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["pnpm dlx vercel alias set"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["pnpm dlx vercel domains add"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["pnpm dlx vercel dns add"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["pnpm dlx vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["pnpm dlx vercel project add"],
+)
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["pnpm dlx vercel git connect"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["pnpm exec vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["pnpm exec vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["pnpm exec vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["pnpm exec vercel link"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["pnpm exec vercel env add"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["pnpm exec vercel alias set"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["pnpm exec vercel domains add"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["pnpm exec vercel dns add"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["pnpm exec vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["pnpm exec vercel project add"],
+)
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["pnpm exec vercel git connect"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["yarn vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["yarn vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["yarn vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["yarn vercel link"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["yarn vercel env add"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["yarn vercel alias set"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["yarn vercel domains add"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["yarn vercel dns add"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["yarn vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["yarn vercel project add"],
+)
+prefix_rule(
+    pattern = ["yarn", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["yarn vercel git connect"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["yarn dlx vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["yarn dlx vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["yarn dlx vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["yarn dlx vercel link"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["yarn dlx vercel env add"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["yarn dlx vercel alias set"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["yarn dlx vercel domains add"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["yarn dlx vercel dns add"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["yarn dlx vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["yarn dlx vercel project add"],
+)
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["yarn dlx vercel git connect"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["bunx vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["bunx vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["bunx vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["bunx vercel link"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["bunx vercel env add"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["bunx vercel alias set"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["bunx vercel domains add"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["bunx vercel dns add"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["bunx vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["bunx vercel project add"],
+)
+prefix_rule(
+    pattern = ["bunx", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["bunx vercel git connect"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["bun x vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["bun x vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["bun x vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["bun x vercel link"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["bun x vercel env add"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["bun x vercel alias set"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["bun x vercel domains add"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["bun x vercel dns add"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["bun x vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["bun x vercel project add"],
+)
+prefix_rule(
+    pattern = ["bun", "x", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["bun x vercel git connect"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["npm exec vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["npm exec vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["npm exec vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["npm exec vercel link"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["npm exec vercel env add"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["npm exec vercel alias set"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["npm exec vercel domains add"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["npm exec vercel dns add"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["npm exec vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["npm exec vercel project add"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["npm exec vercel git connect"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "deploy"],
+    decision = "prompt",
+    justification = "Any Vercel deploy creates a deployment; require user approval.",
+    match = ["npm exec -- vercel deploy --yes --prod"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", ["--prod", "--production", "--yes", "-y", "--prebuilt", "--force", "-f", "--skip-domain", "--public", "--no-wait", "--target", "--archive", "--with-cache", "--logs", "--env", "-e", "--build-env", "-b", "--meta", "-m", "--regions"]],
+    decision = "prompt",
+    justification = "Implicit deploy flags directly after the executable (e.g. `vercel --yes --prod`); require user approval.",
+    match = ["npm exec -- vercel --yes --prod"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", ["--scope", "-S", "--team", "-T", "--cwd", "--token", "-t", "--local-config", "-A", "--global-config", "-Q", "--no-color"]],
+    decision = "prompt",
+    justification = "Global option before the subcommand hides the subcommand from the rules; require user approval.",
+    match = ["npm exec -- vercel --scope ekusid promote dpl_example"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", ["promote", "rollback", "redeploy", "api", "link", "unlink", "login", "logout", "switch", "remove", "rm", "build", "dev", "pull", "teams", "edge-config", "blob", "flags", "webhooks", "firewall", "redirects", "cache", "rolling-release", "integration", "install", "target"]],
+    decision = "prompt",
+    justification = "State-changing Vercel subcommand; require user approval.",
+    match = ["npm exec -- vercel link"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "env", ["add", "rm", "remove", "pull", "update"]],
+    decision = "prompt",
+    justification = "State-changing `env` operation; require user approval.",
+    match = ["npm exec -- vercel env add"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "alias", ["set", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `alias` operation; require user approval.",
+    match = ["npm exec -- vercel alias set"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "domains", ["add", "rm", "remove", "move", "transfer", "transfer-in", "buy"]],
+    decision = "prompt",
+    justification = "State-changing `domains` operation; require user approval.",
+    match = ["npm exec -- vercel domains add"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "dns", ["add", "rm", "remove", "import"]],
+    decision = "prompt",
+    justification = "State-changing `dns` operation; require user approval.",
+    match = ["npm exec -- vercel dns add"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "certs", ["issue", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `certs` operation; require user approval.",
+    match = ["npm exec -- vercel certs issue"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "project", ["add", "rm", "remove"]],
+    decision = "prompt",
+    justification = "State-changing `project` operation; require user approval.",
+    match = ["npm exec -- vercel project add"],
+)
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel", "git", ["connect", "disconnect"]],
+    decision = "prompt",
+    justification = "State-changing `git` operation; require user approval.",
+    match = ["npm exec -- vercel git connect"],
+)
+
+# ---------------------------------------------------------------------------
+# Catch-all added 2026-10-20 (safety over convenience, user-approved).
+#
+# Any command starting with `vercel` / `vc` (or a package-manager launcher
+# followed by `vercel`) requires approval. This is the only way prefix_rule can
+# cover implicit deploys such as bare `vercel` and `vercel <path>`.
+# Intended side effect: read-only commands (inspect, ls, list, whoami, logs,
+# help, env ls, project ls, ...) also require approval. When several rules match,
+# the strictest decision wins, so an "allow" rule could not exempt them anyway.
+#
+# Still NOT covered: `sh -c`/scripts/other launchers, direct REST API calls
+# (curl), the Vercel dashboard, and whether the Codex app loads this file at all.
+# ---------------------------------------------------------------------------
+
+prefix_rule(
+    pattern = ["vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["vercel inspect example", "vercel"],
+)
+
+prefix_rule(
+    pattern = ["vc"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["vc inspect example", "vc"],
+)
+
+prefix_rule(
+    pattern = ["npx", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["npx vercel inspect example", "npx vercel"],
+)
+
+prefix_rule(
+    pattern = ["npx", "-y", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["npx -y vercel inspect example", "npx -y vercel"],
+)
+
+prefix_rule(
+    pattern = ["npx", "--yes", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["npx --yes vercel inspect example", "npx --yes vercel"],
+)
+
+prefix_rule(
+    pattern = ["pnpm", "dlx", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["pnpm dlx vercel inspect example", "pnpm dlx vercel"],
+)
+
+prefix_rule(
+    pattern = ["pnpm", "exec", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["pnpm exec vercel inspect example", "pnpm exec vercel"],
+)
+
+prefix_rule(
+    pattern = ["yarn", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["yarn vercel inspect example", "yarn vercel"],
+)
+
+prefix_rule(
+    pattern = ["yarn", "dlx", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["yarn dlx vercel inspect example", "yarn dlx vercel"],
+)
+
+prefix_rule(
+    pattern = ["bunx", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["bunx vercel inspect example", "bunx vercel"],
+)
+
+prefix_rule(
+    pattern = ["bun", "x", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["bun x vercel inspect example", "bun x vercel"],
+)
+
+prefix_rule(
+    pattern = ["npm", "exec", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["npm exec vercel inspect example", "npm exec vercel"],
+)
+
+prefix_rule(
+    pattern = ["npm", "exec", "--", "vercel"],
+    decision = "prompt",
+    justification = "Any Vercel CLI command (including implicit deploys and read-only ones) requires user approval for Ekusid production safety.",
+    match = ["npm exec -- vercel inspect example", "npm exec -- vercel"],
+)
+
+# ---------------------------------------------------------------------------
+# Git push protection added 2026-10-21 (the Vercel rules above are unchanged).
+#
+# Purpose: stop destructive or ref-wide pushes to GitHub, including pushes of
+# local hidden refs (refs/codex/*). prefix_rule matches only the LEADING tokens,
+# so a flag placed after the branch name (`git push origin main --force`) is NOT
+# forbidden here; it is still caught by the catch-all `git push` -> prompt below.
+# The strictest matching decision wins (forbidden > prompt).
+#
+# Known limits (cannot be expressed by prefix_rule, so NOT protected here):
+#   * `/usr/bin/git`, `command git`, `env X=1 git ...`, `git -c k=v push ...`
+#     with arbitrary values, `gh`, `curl` to the GitHub API, aliases and scripts
+#   * `bash -lc` / `sh -c` wrappers: `codex execpolicy check` does not unwrap
+#     them; whether the Codex app evaluates the inner command is unverified
+#   * short combined flags (`-uf`) and `--force-with-lease=<ref>` (prompt only)
+#   * whether the Codex app actually loads this file is unverified
+# Read-only git commands (status, diff, log, fetch, ls-remote, remote -v) are
+# intentionally NOT matched.
+# ---------------------------------------------------------------------------
+
+# 1. Destructive or ref-wide flag right after `push`.
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease", "--mirror", "--delete", "-d", "--prune", "--all", "--tags", "--follow-tags"]],
+    decision = "forbidden",
+    justification = "Force, mirror, delete, prune, --all and --tags pushes are forbidden for Ekusid.",
+    match = [["git", "push", "--force"], ["git", "push", "-f", "origin", "main"], ["git", "push", "--mirror", "origin"], ["git", "push", "--all", "origin"], ["git", "push", "--tags", "origin"], ["git", "push", "--delete", "origin", "x"], ["git", "push", "--prune"], ["git", "push", "--force-with-lease", "origin", "main"], ["git", "push", "--follow-tags"]],
+    not_match = [["git", "push", "origin", "main"], ["git", "status"], ["git", "fetch"], ["git", "diff"], ["git", "log"]],
+)
+
+# 2. The same flags placed right after the remote name.
+prefix_rule(
+    pattern = ["git", "push", ["origin", "suumo-demo", "suumo-response-backup", "business-plan-backup"], ["--force", "-f", "--force-with-lease", "--mirror", "--delete", "-d", "--prune", "--all", "--tags", "--follow-tags"]],
+    decision = "forbidden",
+    justification = "Force, mirror, delete, prune, --all and --tags pushes are forbidden for Ekusid.",
+    match = [["git", "push", "origin", "--force"], ["git", "push", "origin", "--all"], ["git", "push", "origin", "--tags"], ["git", "push", "suumo-demo", "--mirror"]],
+    not_match = [["git", "push", "origin", "main"], ["git", "push", "origin", "claude/ekusid-handoff-2026-10-10"]],
+)
+
+# 3. Wildcard / force / delete refspecs right after the remote name.
+prefix_rule(
+    pattern = ["git", "push", ["origin", "suumo-demo", "suumo-response-backup", "business-plan-backup"], ["refs/*:refs/*", "+refs/*:refs/*", "+main", "+HEAD", "+claude/ekusid-handoff-2026-10-10", ":main", ":claude/ekusid-handoff-2026-10-10"]],
+    decision = "forbidden",
+    justification = "Wildcard, force or delete refspec pushes are forbidden for Ekusid (local refs/codex/* must never be sent).",
+    match = [["git", "push", "origin", "refs/*:refs/*"], ["git", "push", "origin", "+main"], ["git", "push", "origin", ":main"], ["git", "push", "origin", "+refs/*:refs/*"]],
+    not_match = [["git", "push", "origin", "main"]],
+)
+
+# 4. `git -C <this repo> push` with the same destructive flags.
+prefix_rule(
+    pattern = ["git", "-C", [".", "/Users/tachibanadaisuke/works/ekusid"], "push", ["--force", "-f", "--force-with-lease", "--mirror", "--delete", "-d", "--prune", "--all", "--tags", "--follow-tags"]],
+    decision = "forbidden",
+    justification = "Destructive git push via -C is forbidden for Ekusid.",
+    match = [["git", "-C", ".", "push", "--force"], ["git", "-C", "/Users/tachibanadaisuke/works/ekusid", "push", "--mirror"]],
+)
+
+prefix_rule(
+    pattern = ["git", "-C", [".", "/Users/tachibanadaisuke/works/ekusid"], "push", ["origin", "suumo-demo", "suumo-response-backup", "business-plan-backup"], ["--force", "-f", "--force-with-lease", "--mirror", "--delete", "-d", "--prune", "--all", "--tags", "--follow-tags", "refs/*:refs/*", "+refs/*:refs/*", "+main", "+HEAD", ":main"]],
+    decision = "forbidden",
+    justification = "Destructive git push via -C is forbidden for Ekusid.",
+    match = [["git", "-C", ".", "push", "origin", "--force"], ["git", "-C", ".", "push", "origin", "refs/*:refs/*"]],
+)
+
+# 5. Every other git push needs the user's approval.
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Any git push to GitHub needs the user's approval.",
+    match = [["git", "push"], ["git", "push", "origin", "claude/ekusid-handoff-2026-10-10"], ["git", "push", "-u", "origin", "HEAD"]],
+)
+
+# 6. Global git options can hide a push; ask first.
+prefix_rule(
+    pattern = ["git", "-C"],
+    decision = "prompt",
+    justification = "git -C can hide a push; ask the user first.",
+    match = [["git", "-C", "/tmp", "status"]],
+)
+
+prefix_rule(
+    pattern = ["git", "-c"],
+    decision = "prompt",
+    justification = "git -c can hide a push; ask the user first.",
+    match = [["git", "-c", "user.name=x", "push"]],
+)

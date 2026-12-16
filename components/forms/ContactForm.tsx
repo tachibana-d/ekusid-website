@@ -3,13 +3,14 @@
 import { useState, useRef } from "react";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { ArrowRight, Loader2 } from "lucide-react";
+import { trackEvent } from "@/components/analytics/GoogleAnalytics";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
 const inquiryTypes = [
   { value: "", label: "選択してください" },
-  { value: "dx-consulting", label: "DXコンサルティング" },
-  { value: "web-marketing", label: "Webマーケティング" },
+  { value: "codex-consulting", label: "AI・IT導入支援" },
+  { value: "marketing-support", label: "SNS集客支援" },
   { value: "other", label: "その他" },
 ];
 
@@ -24,6 +25,8 @@ export default function ContactForm() {
     message: "",
   });
   const privacyRef = useRef<HTMLInputElement>(null);
+  const submittingRef = useRef(false);
+  const leadSentRef = useRef(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -35,9 +38,28 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!privacyRef.current?.checked) return;
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setState("loading");
-    await new Promise((r) => setTimeout(r, 1200));
-    setState("success");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json().catch(() => null);
+      if (!data || data.success !== true) throw new Error("Unexpected response");
+      if (!leadSentRef.current) {
+        leadSentRef.current = true;
+        trackEvent("generate_lead");
+      }
+      setState("success");
+    } catch {
+      setState("error");
+    } finally {
+      submittingRef.current = false;
+    }
   };
 
   if (state === "success") {
@@ -48,12 +70,15 @@ export default function ContactForm() {
             <div className="w-6 h-6 rounded-full bg-emerald" />
           </div>
           <h2 className="text-2xl font-bold text-navy mb-3">
-            お問い合わせありがとうございます。
+            ご相談を受け付けました。
           </h2>
           <p className="text-text-gray leading-relaxed">
-            2営業日以内にご連絡いたします。
+            内容を確認のうえ、通常2営業日以内にご返信いたします。
             <br />
-            しばらくお待ちください。
+            返信が届かない場合は、迷惑メールフォルダもご確認ください。
+          </p>
+          <p className="mt-5 text-xs leading-relaxed text-text-gray">
+            お急ぎの場合は、<a href="mailto:tachibana_d@ekusid.com" className="text-navy underline hover:text-emerald transition-colors">tachibana_d@ekusid.com</a> までご連絡ください。
           </p>
         </div>
       </AnimatedSection>
@@ -77,6 +102,7 @@ export default function ContactForm() {
               value={form.name}
               onChange={handleChange}
               required
+              maxLength={50}
               placeholder="山田 太郎"
               className={inputBase}
             />
@@ -91,6 +117,7 @@ export default function ContactForm() {
               value={form.company}
               onChange={handleChange}
               required
+              maxLength={100}
               placeholder="株式会社〇〇"
               className={inputBase}
             />
@@ -155,6 +182,8 @@ export default function ContactForm() {
             value={form.message}
             onChange={handleChange}
             required
+            minLength={10}
+            maxLength={2000}
             rows={5}
             placeholder="現状の課題やご要望をご自由にお書きください。"
             className={inputBase}
@@ -180,6 +209,17 @@ export default function ContactForm() {
             に同意します
           </label>
         </div>
+
+        {state === "error" && (
+          <p
+            role="alert"
+            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700"
+          >
+            送信失敗：送信できませんでした。入力内容は保持されています。時間をおいて再度お試しいただくか、
+            <a href="mailto:tachibana_d@ekusid.com" className="underline">tachibana_d@ekusid.com</a>
+            までご連絡ください。
+          </p>
+        )}
 
         <button
           type="submit"

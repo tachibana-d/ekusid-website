@@ -1,8 +1,8 @@
-# 合同会社Ekusid コーポレートサイト 設計書 v1.0
+# 株式会社Ekusid コーポレートサイト 設計書 v1.0
 
 > 作成日: 2026-07-06  
 > 代表者: 橘 大輔  
-> 会社名: 合同会社Ekusid
+> 会社名: 株式会社Ekusid
 
 ---
 
@@ -480,7 +480,7 @@ Business Growth Through Technology.
 
 | 項目 | 内容 |
 |---|---|
-| 社名 | 合同会社Ekusid |
+| 社名 | 株式会社Ekusid |
 | 代表者 | 橘 大輔（Daisuke Tachibana） |
 | 事業内容 | DXコンサルティング、Webマーケティング |
 | 所在地 | ※別途記入 |
@@ -805,7 +805,7 @@ const stagger = {
 **TOPページ**
 
 ```html
-<title>合同会社Ekusid | 不動産×DX×Webマーケティングのプロフェッショナル</title>
+<title>株式会社Ekusid | 不動産×DX×Webマーケティングのプロフェッショナル</title>
 <meta name="description" content="Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。業務改善からAI活用、Webサイト制作・SEO・AIO対策まで一貫して支援します。" />
 ```
 
@@ -829,7 +829,7 @@ const stagger = {
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "合同会社Ekusid",
+  "name": "株式会社Ekusid",
   "url": "https://ekusid.co.jp",
   "description": "不動産×DX×Webマーケティングの専門企業",
   "founder": {
@@ -1146,14 +1146,14 @@ export async function POST(request: Request) {
 export const metadata = {
   metadataBase: new URL('https://ekusid.co.jp'),
   title: {
-    default: '合同会社Ekusid | 不動産×DX×Webマーケティング',
+    default: '株式会社Ekusid | 不動産×DX×Webマーケティング',
     template: '%s | Ekusid',
   },
   description: 'Ekusidは、不動産業界の知見とITを融合したDXパートナーです。',
   openGraph: {
     type: 'website',
     locale: 'ja_JP',
-    siteName: '合同会社Ekusid',
+    siteName: '株式会社Ekusid',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
@@ -1211,7 +1211,7 @@ Phase 3: AIエージェント対応
 
 | 項目 | 方針 |
 |---|---|
-| **会社** | 合同会社Ekusid / 代表: 橘 大輔 |
+| **会社** | 株式会社Ekusid / 代表: 橘 大輔 |
 | **ブランドポジション** | 不動産×DX×Webを三位一体で提供する唯一のパートナー |
 | **デザイン思想** | 余白・ミニマル・信頼・テクノロジーを体現するBtoB高級感 |
 | **カラー** | White 75% / Navy `#0F2747` / Emerald `#12B886` |

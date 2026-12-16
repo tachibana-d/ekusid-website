@@ -27,7 +27,7 @@ const sections = [
   },
   {
     title: "6. アクセス解析ツールについて",
-    body: "当社はGoogle Analyticsを使用してアクセス状況を分析しています。Google Analyticsはデータ収集のためCookieを使用しますが、個人を特定する情報は含まれません。",
+    body: "当社はGoogle Analytics 4（GA4）を使用してアクセス状況を分析しています。Google Analyticsはデータ収集のためCookieを使用しますが、氏名・メールアドレス・電話番号などの個人を特定する情報は収集・送信しません。収集したデータはGoogleのプライバシーポリシーに基づき管理されます。データ収集を希望されない場合は、ブラウザの設定でCookieを無効にするか、Googleアナリティクス オプトアウトアドオン（https://tools.google.com/dlpage/gaoptout）をご利用ください。",
   },
   {
     title: "7. 個人情報の開示・訂正・削除",
@@ -39,7 +39,7 @@ const sections = [
   },
   {
     title: "9. お問い合わせ",
-    body: "個人情報に関するお問い合わせは、以下の窓口までご連絡ください。\n\n株式会社Ekusid\n代表取締役：橘 大輔\nEmail：info@ekusid.co.jp（準備中）",
+    body: "個人情報に関するお問い合わせは、以下の窓口までご連絡ください。\n\n株式会社Ekusid\n代表取締役：橘 大輔\nEmail：tachibana_d@ekusid.com",
   },
 ];
 

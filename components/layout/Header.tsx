@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -42,29 +43,36 @@ export default function Header() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isTransparent
           ? "bg-transparent"
-          : "bg-white/97 backdrop-blur-sm border-b border-border-base shadow-sm"
+          : "bg-white/95 backdrop-blur-sm border-b border-border-base shadow-sm"
       }`}
     >
       <div className="container-base flex items-center justify-between h-16 lg:h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
+        <Link href="/" className="flex items-center gap-2.5 group" aria-label="Ekusid ホーム">
+          <Image
+            src="/ekusid-mark-official.png"
+            alt=""
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 -translate-y-px rounded-lg object-contain object-center"
+          />
           <span
-            className={`font-bold text-xl tracking-tight transition-colors duration-300 ${
+            className={`font-display text-xl font-semibold tracking-[0.08em] transition-colors duration-300 ${
               isTransparent ? "text-white" : "text-navy"
             }`}
           >
             Ekusid
           </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald group-hover:scale-150 transition-transform" />
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-10">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium transition-colors duration-200 hover:text-emerald ${
+              className={`text-[13px] font-medium tracking-[0.14em] transition-colors duration-200 hover:text-emerald ${
                 pathname.startsWith(link.href)
                   ? isTransparent ? "text-white" : "text-navy"
                   : isTransparent ? "text-white/70" : "text-text-gray"
@@ -75,13 +83,14 @@ export default function Header() {
           ))}
           <Link
             href="/contact"
-            className={`inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium rounded-btn transition-all duration-300 hover:-translate-y-0.5 ${
+            className={`group inline-flex items-center gap-2.5 pl-6 pr-4 py-2.5 text-sm font-medium rounded-full transition-all duration-300 ${
               isTransparent
                 ? "border border-white/60 text-white hover:bg-white hover:text-navy"
-                : "bg-navy text-white hover:bg-navy-light hover:shadow-btn"
+                : "bg-navy text-white hover:bg-navy-light"
             }`}
           >
-            お問い合わせ
+            無料相談
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald transition-transform duration-300 group-hover:translate-x-0.5" />
           </Link>
         </nav>
 
@@ -97,9 +106,9 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="lg:hidden bg-white border-t border-border-base">
-          <nav className="container-base py-6 flex flex-col gap-1">
-            {[...navLinks, { href: "/contact", label: "お問い合わせ" }].map((link) => (
+        <div className="lg:hidden max-h-[calc(100svh-4rem)] overflow-y-auto bg-white border-t border-border-base">
+          <nav className="container-base py-4 sm:py-6 flex flex-col gap-1">
+            {[...navLinks, { href: "/contact", label: "無料相談" }].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

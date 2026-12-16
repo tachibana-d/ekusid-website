@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/layout/SiteChrome";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -18,36 +18,36 @@ const noto = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ekusid.co.jp"),
+  metadataBase: new URL("https://ekusid.com"),
   title: {
-    default: "株式会社Ekusid | 不動産×DX×Webマーケティング",
+    default: "株式会社Ekusid | 不動産会社向けAI・IT導入支援・SNS集客支援",
     template: "%s | Ekusid",
   },
   description:
-    "Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。業務改善からAI活用、Webサイト制作・SEO・AIO対策まで一貫して支援します。",
+    "Ekusidは不動産会社の実務を理解し、AI・IT導入支援とSNS集客支援を行う会社です。業務効率化と集客を、導入から運用定着まで伴走します。",
   openGraph: {
     type: "website",
     locale: "ja_JP",
     siteName: "株式会社Ekusid",
-    url: "https://ekusid.co.jp",
-    title: "株式会社Ekusid | 不動産×DX×Webマーケティング",
+    url: "https://ekusid.com",
+    title: "株式会社Ekusid | 不動産会社向けAI・IT導入支援・SNS集客支援",
     description:
-      "Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。業務改善からAI活用、Webサイト制作・SEO・AIO対策まで一貫して支援します。",
+      "Ekusidは不動産会社の実務を理解し、AI・IT導入支援とSNS集客支援を行う会社です。業務効率化と集客を、導入から運用定着まで伴走します。",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/ogp-ekusid-v2-1200x630.png",
         width: 1200,
         height: 630,
-        alt: "株式会社Ekusid | 不動産×DX×Webマーケティング",
+        alt: "株式会社Ekusid | 不動産会社向けAI・IT導入支援・SNS集客支援",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "株式会社Ekusid | 不動産×DX×Webマーケティング",
+    title: "株式会社Ekusid | 不動産会社向けAI・IT導入支援・SNS集客支援",
     description:
-      "Ekusidは、不動産業界の知見とIT技術を融合したDXコンサルティング・Webマーケティング会社です。",
-    images: ["/opengraph-image"],
+      "Ekusidは、不動産会社の業務にAI・ITを組み込み、SNS集客から契約までの改善を支援します。",
+    images: ["/ogp-ekusid-v2-1200x630.png"],
   },
 };
 
@@ -59,9 +59,8 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body className={`${inter.variable} ${noto.variable} font-sans antialiased`}>
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <GoogleAnalytics />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

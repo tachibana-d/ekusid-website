@@ -1,86 +1,144 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BarChart3, Globe } from "lucide-react";
-import SectionLabel from "@/components/ui/SectionLabel";
-import { AnimatedSection, AnimatedGroup, AnimatedHoverCard } from "@/components/ui/AnimatedSection";
+import { SectionHead } from "@/components/ui/SectionLabel";
+import { ClipReveal, LineReveal, Parallax, Reveal, SlideReveal } from "@/components/ui/Motion";
 
 const services = [
   {
-    icon: BarChart3,
-    title: "DXコンサルティング",
-    lead: "業務の非効率、属人化、IT活用の遅れ——現場を理解したうえで最適な仕組みを設計します。",
-    items: ["業務フロー改善", "AI活用支援", "クラウド導入", "業務自動化"],
+    number: "01",
+    accent: "業務効率化・自動化",
+    title: "AI・IT導入支援",
+    lead: "不動産の現場にAI・ITを組み込み、メール整理や書類作成などの定型業務を自動化。導入から研修・運用定着まで伴走します。",
+    items: [
+      "物件情報メールの自動整理",
+      "Drive保存・AI分類",
+      "書類の照合・下書き作成",
+      "研修・運用定着",
+    ],
     href: "/services/dx-consulting",
-    accent: "業務改善から実装まで",
+    image: "/service-ai-photo.webp",
+    imageAlt: "AI・IT導入支援のイメージ",
+    imageRatio: "aspect-[1920/780]",
   },
   {
-    icon: Globe,
-    title: "Webマーケティング",
-    lead: "「見られているのに問い合わせが来ない」その状況を変えます。制作から集客、AI活用まで一貫してWebを成長資産へ。",
-    items: ["Webサイト制作", "SEO・AIO対策", "AI相談ページ導入", "CRO・LPO"],
+    number: "02",
+    accent: "Instagram・TikTok・動画",
+    title: "SNS集客支援",
+    lead: "Instagram・TikTokと物件紹介動画、Meta広告を組み合わせ、ポータルだけに頼らない集客の入口を作ります。",
+    items: [
+      "SNSの企画・運用支援",
+      "物件紹介動画の制作",
+      "Meta広告・エリア配信",
+      "HP・LINEへの導線設計",
+    ],
     href: "/services/web-marketing",
-    accent: "集客から改善まで",
+    image: "/service-sns-photo.webp",
+    imageAlt: "SNS集客支援のイメージ",
+    imageRatio: "aspect-[1920/640]",
+    platforms: [
+      { name: "Instagram", caption: "物件と会社の魅力を発信" },
+      { name: "TikTok", caption: "物件紹介動画で届ける" },
+      { name: "Meta広告", caption: "商圏エリアに絞って配信" },
+    ],
   },
 ];
 
 export default function Services() {
   return (
-    <section className="section-padding bg-bg-light">
+    <section className="bg-white py-28 lg:py-56 border-t border-border-base">
       <div className="container-base">
-        <div className="text-center mb-16">
-          <AnimatedSection>
-            <div className="flex justify-center">
-              <SectionLabel>Services</SectionLabel>
-            </div>
-          </AnimatedSection>
-          <AnimatedSection delay={0.1}>
-            <h2 className="text-4xl lg:text-5xl font-bold text-navy leading-tight tracking-tight mt-2">
-              課題の分析から、成果の実現まで。
-            </h2>
-          </AnimatedSection>
-        </div>
+        <SlideReveal>
+          <SectionHead en="Services" ja="サービス" className="mb-6" />
+        </SlideReveal>
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy leading-snug tracking-tight mb-20 lg:mb-28">
+          <LineReveal>業務にはAIを、集客にはSNSを。</LineReveal>
+        </h2>
 
-        <AnimatedGroup className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {services.map((service) => {
-            const Icon = service.icon;
-            return (
-              <AnimatedHoverCard
-                key={service.title}
-                className="group bg-white rounded-card p-8 lg:p-10 border border-border-base hover:border-emerald hover:shadow-card-hover transition-all duration-300 cursor-pointer"
-              >
-                <div className="flex items-start justify-between mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-navy/5 flex items-center justify-center group-hover:bg-emerald/10 transition-colors duration-300">
-                    <Icon size={22} className="text-navy group-hover:text-emerald transition-colors duration-300" />
-                  </div>
-                  <span className="text-[11px] font-medium text-text-gray tracking-wider bg-bg-light px-3 py-1 rounded-full">
-                    {service.accent}
-                  </span>
+        <div className="flex flex-col gap-24 lg:gap-36">
+          {services.map((service) => (
+            <article key={service.number}>
+              {/* Full-bleed panoramic photo at (near-)native ratio — edges stay intact */}
+              <Reveal y={52} className="mb-10 lg:mb-12">
+                <Link href={service.href} className="group block" aria-label={service.title}>
+                  <ClipReveal className={`relative ${service.imageRatio} w-screen max-w-none left-1/2 -translate-x-1/2`}>
+                    <Parallax amount={20} className="absolute inset-0">
+                      <div className="relative h-[108%] w-full -mt-[2%]">
+                        <Image
+                          src={service.image}
+                          alt={service.imageAlt}
+                          fill
+                          sizes="100vw"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    </Parallax>
+                  </ClipReveal>
+                </Link>
+              </Reveal>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+                <div>
+                  <Reveal delay={0.05}>
+                    <div className="flex items-center gap-3 mb-5">
+                      <span className="w-8 h-px bg-emerald" />
+                      <span className="font-display text-sm font-medium tracking-[0.2em] text-navy">
+                        Service {service.number}
+                      </span>
+                      <span className="text-[11px] font-medium text-emerald tracking-wider">
+                        {service.accent}
+                      </span>
+                    </div>
+                    <h3 className="text-2xl lg:text-[28px] font-bold text-navy leading-snug mb-4">
+                      {service.title}
+                    </h3>
+                    <p className="text-text-gray text-[15px] leading-[1.9] max-w-lg">{service.lead}</p>
+                  </Reveal>
                 </div>
 
-                <h3 className="text-xl font-bold text-navy mb-3">{service.title}</h3>
-                <p className="text-text-gray text-sm leading-relaxed mb-6">{service.lead}</p>
-
-                <ul className="space-y-2 mb-8">
-                  {service.items.map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-text-gray">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href={service.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-navy group-hover:text-emerald transition-colors duration-200"
-                >
-                  詳しく見る
-                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </AnimatedHoverCard>
-            );
-          })}
-        </AnimatedGroup>
+                <div>
+                  {"platforms" in service && service.platforms && (
+                    <Reveal delay={0.1}>
+                      <div className="grid grid-cols-3 gap-4 mb-8">
+                        {service.platforms.map((platform) => (
+                          <div key={platform.name} className="border-t-2 border-navy pt-3">
+                            <p className="font-display text-lg lg:text-[22px] font-semibold text-navy leading-tight">
+                              {platform.name}
+                            </p>
+                            <p className="text-[11px] text-text-gray mt-1.5 leading-relaxed">
+                              {platform.caption}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </Reveal>
+                  )}
+                  <Reveal delay={0.12}>
+                    <ul className="border-t border-border-base mb-8">
+                      {service.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-3 border-b border-border-base py-3 text-sm text-text-primary"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald shrink-0" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={service.href}
+                      className="group inline-flex items-center gap-3 pl-7 pr-5 py-3.5 bg-navy text-white text-sm font-medium rounded-full transition-colors duration-300 hover:bg-navy-light"
+                    >
+                      詳しく見る
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
+                  </Reveal>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -11,6 +11,7 @@
 
 # next.js
 /.next/
+/.next-dev/
 /out/
 
 # production
@@ -26,11 +27,27 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
 .env*.local
 
 # vercel
 .vercel
 
+# local build and generated artifacts
+/.codex-build/
+/output/
+/tmp/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local Claude Code personal settings
+.claude/settings.local.json
+
+# Private meeting notes - never commit to Git
+/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.md
+
+# Python generated files
+__pycache__/
+*.pyc

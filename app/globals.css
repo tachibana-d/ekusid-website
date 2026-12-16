@@ -46,16 +46,86 @@ body {
   overflow: hidden;
 }
 
+::selection {
+  background: #12b886;
+  color: #ffffff;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Outline-only display type, used for oversized background words */
+  .text-outline-white {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+    color: transparent;
+  }
+
+  .text-outline-navy {
+    -webkit-text-stroke: 1px rgba(15, 39, 71, 0.14);
+    color: transparent;
   }
 
   .container-base {
     @apply max-w-container mx-auto px-6 lg:px-20;
   }
 
+  /* Slow infinite marquee for the display-type strip under the hero */
+  @keyframes marquee-x {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee-track {
+    animation: marquee-x 36s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+
   .section-padding {
     @apply py-20 lg:py-32;
+  }
+
+  /* Light sweep that travels across the hero's emerald keyword */
+  @keyframes shimmer-x {
+    from {
+      background-position: 210% center;
+    }
+    to {
+      background-position: -110% center;
+    }
+  }
+
+  .text-shimmer-emerald {
+    background: linear-gradient(
+      100deg,
+      #12b886 25%,
+      #8ff5d2 42%,
+      #d9fff2 50%,
+      #8ff5d2 58%,
+      #12b886 75%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer-x 3.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text-shimmer-emerald {
+      animation: none;
+      background: none;
+      color: #12b886;
+    }
   }
 }

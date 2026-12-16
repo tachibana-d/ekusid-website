@@ -1,0 +1,117 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(vercel)",
+      "Bash(vercel deploy *)",
+      "Bash(vercel --prod *)",
+      "Bash(vercel --prebuilt *)",
+      "Bash(vercel promote *)",
+      "Bash(vercel rollback *)",
+      "Bash(vercel redeploy *)",
+      "Bash(vercel env *)",
+      "Bash(vercel api *)",
+      "Bash(vercel alias *)",
+      "Bash(vercel domains *)",
+      "Bash(vercel dns *)",
+      "Bash(vercel certs *)",
+      "Bash(vercel link *)",
+      "Bash(vercel pull *)",
+      "Bash(vercel build *)",
+      "Bash(vercel dev *)",
+      "Bash(vercel git *)",
+      "Bash(vercel project *)",
+      "Bash(vercel remove *)",
+      "Bash(vercel rm *)",
+      "Bash(vercel switch *)",
+      "Bash(vercel login *)",
+      "Bash(vercel logout *)",
+      "Bash(vc)",
+      "Bash(vc deploy *)",
+      "Bash(vc --prod *)",
+      "Bash(vc promote *)",
+      "Bash(vc rollback *)",
+      "Bash(vc env *)",
+      "Bash(vc api *)",
+      "Bash(npx vercel *)",
+      "Bash(npx -y vercel *)",
+      "Bash(npm exec vercel *)",
+      "Bash(pnpm dlx vercel *)",
+      "Bash(bunx vercel *)",
+      "Edit(.claude/settings.json)",
+      "Edit(.claude/hooks/**)",
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git -C * push)",
+      "Bash(git -C * push *)",
+      "Bash(git -c * push)",
+      "Bash(git -c * push *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f *)",
+      "Bash(git push --force-with-lease*)",
+      "Bash(git push * --force-with-lease*)",
+      "Bash(git push --delete *)",
+      "Bash(git push * --delete *)",
+      "Bash(git push -d *)",
+      "Bash(git push * -d *)",
+      "Bash(git push --mirror*)",
+      "Bash(git push * --mirror*)",
+      "Bash(git push * +*)",
+      "Bash(git push --all*)",
+      "Bash(git push * --all*)",
+      "Bash(git push --tags*)",
+      "Bash(git push * --tags*)",
+      "Bash(git push --follow-tags*)",
+      "Bash(git push * --follow-tags*)",
+      "Bash(git push --prune*)",
+      "Bash(git push * --prune*)",
+      "Bash(git -C * push*--force*)",
+      "Bash(git -C * push* -f *)",
+      "Bash(git -C * push*--mirror*)",
+      "Bash(git -C * push*--delete*)",
+      "Bash(git -C * push* -d *)",
+      "Bash(git -C * push*--all*)",
+      "Bash(git -C * push*--tags*)",
+      "Bash(git -C * push*--follow-tags*)",
+      "Bash(git -C * push*--prune*)",
+      "Bash(git -C * push* +*)",
+      "Bash(git -c * push*--force*)",
+      "Bash(git -c * push* -f *)",
+      "Bash(git -c * push*--mirror*)",
+      "Bash(git -c * push*--delete*)",
+      "Bash(git -c * push* -d *)",
+      "Bash(git -c * push*--all*)",
+      "Bash(git -c * push*--tags*)",
+      "Bash(git -c * push*--follow-tags*)",
+      "Bash(git -c * push*--prune*)",
+      "Bash(git -c * push* +*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/vercel-guard.py\" || printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Ekusid guard: the guard hook failed to run (python3 or script missing). Confirm before continuing.\"}}'",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/git-guard.py\" || printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Ekusid git guard: the guard hook failed to run (python3 or script missing). Confirm before continuing.\"}}'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

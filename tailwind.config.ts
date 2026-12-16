@@ -12,6 +12,7 @@ const config: Config = {
         navy: {
           DEFAULT: "#0F2747",
           light: "#1a3a6b",
+          deep: "#081426",
         },
         emerald: {
           DEFAULT: "#12B886",
@@ -24,6 +25,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-noto)", "var(--font-inter)", "sans-serif"],
+        display: ["var(--font-inter)", "var(--font-noto)", "sans-serif"],
       },
       maxWidth: {
         container: "1200px",

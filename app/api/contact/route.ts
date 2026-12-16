@@ -6,15 +6,29 @@ const contactSchema = z.object({
   company: z.string().min(1).max(100),
   email: z.string().email(),
   phone: z.string().optional(),
-  type: z.enum(["dx-consulting", "web-marketing", "other"]),
+  type: z.enum(["codex-consulting", "marketing-support", "other"]),
   message: z.string().min(10).max(2000),
 });
 
 const typeLabels: Record<string, string> = {
-  "dx-consulting": "DXコンサルティング",
-  "web-marketing": "Webマーケティング",
+  "codex-consulting": "Codex導入・活用コンサルティング",
+  "marketing-support": "集客・マーケティング支援",
   "other": "その他",
 };
+
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+// ヘッダーインジェクション対策（件名に改行などの制御文字を含めない）
+const singleLine = (value: string) => value.replace(/[\r\n\t]+/g, " ").trim();
+
+const DEFAULT_FROM = "onboarding@resend.dev";
+const DEFAULT_TO = "tachibana_d@ekusid.com";
 
 export async function POST(request: Request) {
   try {
@@ -28,7 +42,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const { name, company, email, phone, type, message } = parsed.data;
+    const { type } = parsed.data;
+    const name = escapeHtml(parsed.data.name);
+    const company = escapeHtml(parsed.data.company);
+    const email = escapeHtml(parsed.data.email);
+    const phone = parsed.data.phone ? escapeHtml(parsed.data.phone) : "";
+    const message = escapeHtml(parsed.data.message);
 
     if (!process.env.RESEND_API_KEY) {
       console.error("RESEND_API_KEY is not set");
@@ -37,11 +56,16 @@ export async function POST(request: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
 
-    await resend.emails.send({
-      from: "Ekusid お問い合わせ <onboarding@resend.dev>",
-      to: ["tachibana_d@ekusid.com"],
-      replyTo: email,
-      subject: `【お問い合わせ】${typeLabels[type]} - ${company} ${name}様`,
+    const fromAddress = process.env.CONTACT_FROM_EMAIL?.trim() || DEFAULT_FROM;
+    const toAddress = process.env.CONTACT_TO_EMAIL?.trim() || DEFAULT_TO;
+
+    const { data, error } = await resend.emails.send({
+      from: `Ekusid お問い合わせ <${fromAddress}>`,
+      to: [toAddress],
+      replyTo: parsed.data.email,
+      subject: singleLine(
+        `【お問い合わせ】${typeLabels[type]} - ${parsed.data.company} ${parsed.data.name}様`
+      ),
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #f9fafb; border-radius: 8px;">
           <div style="background: #0F2747; padding: 24px 32px; border-radius: 8px 8px 0 0;">
@@ -81,6 +105,12 @@ export async function POST(request: Request) {
         </div>
       `,
     });
+
+    if (error || !data?.id) {
+      // 詳細はサーバーログのみ。ブラウザには内部情報を返さない
+      console.error("Resend send failed:", error?.name, error?.message);
+      return Response.json({ error: "Failed to send email" }, { status: 502 });
+    }
 
     return Response.json({ success: true });
   } catch (error) {

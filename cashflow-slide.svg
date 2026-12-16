@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#ffffff"/>
+  <style>
+    .navy{fill:#10284a}.emerald{fill:#38b98a}.gray{fill:#647080}.light{fill:#f1f4f8}.pale{fill:#e6f7f1}.line{stroke:#d8e0ea;stroke-width:1}.jp{font-family:'Noto Sans JP','Hiragino Sans',Arial,sans-serif}.en{font-family:Inter,Arial,sans-serif}
+  </style>
+  <text x="70" y="42" class="emerald en" font-size="16" font-weight="700" letter-spacing="1.2">CASH FLOW PLAN</text>
+  <text x="70" y="96" class="navy jp" font-size="40" font-weight="800">月別資金繰り計画</text>
+  <rect x="70" y="122" width="1140" height="4" class="emerald"/>
+
+  <text x="70" y="164" class="navy jp" font-size="20" font-weight="700">資金の前提</text>
+  <rect x="70" y="181" width="1140" height="62" rx="2" class="pale"/>
+  <rect x="70" y="181" width="7" height="62" class="emerald"/>
+  <text x="94" y="207" class="navy jp" font-size="17" font-weight="700">自己資金 100万円 ＋ 融資 200万円</text>
+  <text x="94" y="230" class="gray jp" font-size="14">標準ケース／設立月から12か月　※税金・システム利用料等は別途条件により変動</text>
+
+  <text x="70" y="280" class="navy jp" font-size="20" font-weight="700">12か月の推移</text>
+  <rect x="70" y="296" width="690" height="252" class="light"/>
+  <text x="94" y="325" class="navy jp" font-size="15" font-weight="700">月末現金（万円）</text>
+  <text x="500" y="325" class="gray jp" font-size="13">M1 152.8万円 → M12 1,227.0万円</text>
+  <line x1="112" y1="492" x2="724" y2="492" class="line"/>
+  <line x1="112" y1="445" x2="724" y2="445" class="line"/>
+  <line x1="112" y1="398" x2="724" y2="398" class="line"/>
+  <line x1="112" y1="351" x2="724" y2="351" class="line"/>
+  <text x="84" y="496" class="gray en" font-size="11">0</text>
+  <text x="76" y="449" class="gray en" font-size="11">400</text>
+  <text x="76" y="402" class="gray en" font-size="11">800</text>
+  <text x="70" y="355" class="gray en" font-size="11">1,200</text>
+  <polyline points="120,474 173,477 226,480 279,478 332,455 385,462 438,451 491,437 544,417 597,398 650,373 703,348" fill="none" stroke="#10284a" stroke-width="4"/>
+  <g fill="#38b98a" stroke="#ffffff" stroke-width="2">
+    <circle cx="120" cy="474" r="5"/><circle cx="173" cy="477" r="5"/><circle cx="226" cy="480" r="5"/><circle cx="279" cy="466" r="5"/><circle cx="332" cy="450" r="5"/><circle cx="385" cy="419" r="5"/><circle cx="438" cy="405" r="5"/><circle cx="491" cy="380" r="5"/><circle cx="544" cy="344" r="5"/><circle cx="597" cy="324" r="5"/><circle cx="650" cy="298" r="5"/><circle cx="703" cy="274" r="5"/>
+  </g>
+  <g class="gray en" font-size="10" text-anchor="middle"><text x="120" y="515">M1</text><text x="173" y="515">M2</text><text x="226" y="515">M3</text><text x="279" y="515">M4</text><text x="332" y="515">M5</text><text x="385" y="515">M6</text><text x="438" y="515">M7</text><text x="491" y="515">M8</text><text x="544" y="515">M9</text><text x="597" y="515">M10</text><text x="650" y="515">M11</text><text x="703" y="515">M12</text></g>
+  <text x="112" y="537" class="gray jp" font-size="11">M3が底（100.6万円）</text>
+
+  <text x="792" y="325" class="navy jp" font-size="15" font-weight="700">経営上のポイント</text>
+  <rect x="792" y="344" width="418" height="48" class="navy"/><text x="816" y="375" class="jp" fill="#fff" font-size="16" font-weight="700">① M4から営業収支が黒字</text>
+  <rect x="792" y="404" width="418" height="48" class="emerald"/><text x="816" y="435" class="jp" fill="#fff" font-size="16" font-weight="700">② M3の現金残高が最小</text>
+  <rect x="792" y="464" width="418" height="48" class="navy"/><text x="816" y="495" class="jp" fill="#fff" font-size="16" font-weight="700">③ M12末に1,227万円を確保</text>
+  <text x="792" y="536" class="gray jp" font-size="13">月額顧問の積み上げにより、後半ほど</text>
+  <text x="792" y="557" class="gray jp" font-size="13">キャッシュフローの安定性が高まる計画。</text>
+
+  <rect x="70" y="588" width="1140" height="74" class="pale"/>
+  <rect x="70" y="588" width="7" height="74" class="emerald"/>
+  <text x="94" y="619" class="navy jp" font-size="17" font-weight="800">資金繰りの結論</text>
+  <text x="94" y="645" class="navy jp" font-size="15">創業初期の谷を融資で乗り越え、顧問契約の増加に合わせて安定的に手元資金を積み上げる。</text>
+</svg>
