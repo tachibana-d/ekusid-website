@@ -6,7 +6,7 @@ import SectionLabel, { SectionHead } from "@/components/ui/SectionLabel";
 import PageHero, { GhostText } from "@/components/ui/PageHero";
 import Marquee from "@/components/sections/Marquee";
 import ContactCta from "@/components/sections/ContactCta";
-import { Reveal, SlideReveal } from "@/components/ui/Motion";
+import { Drift, LineReveal, Parallax, Reveal, SlideReveal } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
   title: "サービス",
@@ -135,43 +135,55 @@ export default function ServicesPage() {
           {services.map((service) => (
             <Reveal key={service.title} delay={0.05}>
               <article
-                className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover"
+                className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card-hover"
               >
                 {/* Photo — fixed panel ratio matched to card 01 so all cards align */}
                 <div className="relative overflow-hidden">
                   <div className="relative aspect-[1920/780] w-full">
-                    <Image
-                      src={service.image}
-                      alt={service.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 1200px"
-                      className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] ${service.imagePosition}`}
-                    />
+                    <Parallax amount={20} className="absolute inset-0">
+                      <div className="relative h-full w-full">
+                        <Image
+                          src={service.image}
+                          alt={service.imageAlt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 1200px"
+                          className={`scale-[1.09] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.14] ${service.imagePosition}`}
+                        />
+                      </div>
+                    </Parallax>
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent" />
-                    <span className="font-display absolute bottom-5 left-6 text-6xl font-semibold leading-none text-white/85">
-                      {service.number}
-                    </span>
+                    <Drift amount={16} className="absolute bottom-5 left-6">
+                      <span className="font-display text-6xl font-semibold leading-none text-white/85">
+                        {service.number}
+                      </span>
+                    </Drift>
                   </div>
                 </div>
 
                 {/* Content */}
                 <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                  <h2 className="mb-2 text-2xl font-bold text-navy sm:text-3xl">{service.title}</h2>
-                  <p className="mb-4 text-sm font-medium text-emerald sm:text-base">{service.lead}</p>
-                  <p className="mb-7 text-sm leading-[1.9] text-text-gray">{service.body}</p>
+                  <h2 className="mb-2 text-2xl font-bold text-navy sm:text-3xl">
+                    <LineReveal>{service.title}</LineReveal>
+                  </h2>
+                  <Reveal delay={0.12} y={18}>
+                    <p className="mb-4 text-sm font-medium text-emerald sm:text-base">{service.lead}</p>
+                  </Reveal>
+                  <Reveal delay={0.2} y={18}>
+                    <p className="mb-7 text-sm leading-[1.9] text-text-gray">{service.body}</p>
+                  </Reveal>
 
                   <div className="mb-9 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-                    {service.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-lg bg-bg-light px-3 py-2 text-center text-xs font-medium text-navy"
-                      >
-                        {item}
-                      </span>
+                    {service.items.map((item, idx) => (
+                      <Reveal key={item} delay={0.28 + idx * 0.05} y={14}>
+                        <span className="block rounded-lg bg-bg-light px-3 py-2 text-center text-xs font-medium text-navy transition-colors duration-300 hover:bg-emerald/15">
+                          {item}
+                        </span>
+                      </Reveal>
                     ))}
                   </div>
 
-                  <div>
+                  <Reveal delay={0.6} y={16}>
+                    <div>
                     <Link
                       href={service.href}
                       className="group/btn inline-flex items-center gap-3 rounded-full bg-navy py-3.5 pl-7 pr-5 text-sm font-medium text-white transition-all duration-300 hover:bg-navy-light"
@@ -182,7 +194,8 @@ export default function ServicesPage() {
                         className="transition-transform duration-300 group-hover/btn:translate-x-1"
                       />
                     </Link>
-                  </div>
+                    </div>
+                  </Reveal>
                 </div>
               </article>
             </Reveal>
