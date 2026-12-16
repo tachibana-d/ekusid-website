@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import LineButton from "@/components/ui/LineButton";
 import Story, { StoryLink } from "./Story";
 import LineDemo from "./LineDemo";
 import styles from "./page.module.css";
@@ -44,9 +44,7 @@ export default function LineAiPage() {
               <br />
               次のご相談を受けられる窓口をつくります。
             </p>
-            <Link className={styles.cta} href="/contact">
-              30分の無料相談を申し込む　→
-            </Link>
+            <LineButton className={styles.cta} />
             <StoryLink />
           </div>
           <LineDemo />
@@ -105,14 +103,12 @@ export default function LineAiPage() {
         <div className={styles.label}>PRICE & CONTACT</div>
         <h2>どの街で何を届けますか？</h2>
         <p>
-          30分の無料相談で対象地域やお客様に届けたい情報をお聞かせください。
+          LINEの無料相談で対象地域やお客様に届けたい情報をお聞かせください。
           <br />
           アカウントの開設からAIの構築、運用支援まで、必要な内容に応じて個別にお見積もりします。
         </p>
-        <Link className={styles.cta} href="/contact">
-          30分の無料相談を申し込む　→
-        </Link>
-        <p>お問い合わせ内容に「地域密着型LINEサービス」とご記入ください。</p>
+        <LineButton className={styles.cta} />
+        <p>友だち追加後に「地域密着型LINEサービス」とトークでお送りください。</p>
       </section>
     </div>
   );

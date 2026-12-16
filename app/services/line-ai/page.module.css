@@ -13,8 +13,9 @@
   align-items: center;
   justify-content: space-between;
 }
-.cta {
-  display: inline-block;
+.page .cta {
+  vertical-align: middle;
+  font-size: 16px;
   background: #007c55;
   color: white;
   padding: 16px 29px;
@@ -23,7 +24,7 @@
   box-shadow: 0 5px 0 #00573b;
   transition: 0.2s;
 }
-.cta:hover {
+.page .cta:hover {
   background: #00583d;
   transform: translateY(-2px);
 }
@@ -164,7 +165,7 @@
 .menu button:hover {
   box-shadow: 0 0 0 2px #009164;
 }
-.page svg {
+.menu svg {
   display: block;
   width: 30px;
   margin: 0 auto 6px;
@@ -291,7 +292,7 @@
     font-size: min(8.6vw, 48px);
     margin: 16px 0;
   }
-  .cta {
+  .page .cta {
     font-size: 14px;
     padding: 14px 20px;
   }
