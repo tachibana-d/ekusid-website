@@ -6,7 +6,7 @@ import SectionLabel, { SectionHead } from "@/components/ui/SectionLabel";
 import PageHero, { GhostText } from "@/components/ui/PageHero";
 import Marquee from "@/components/sections/Marquee";
 import ContactCta from "@/components/sections/ContactCta";
-import { Parallax, Reveal, SlideReveal } from "@/components/ui/Motion";
+import { Reveal, SlideReveal } from "@/components/ui/Motion";
 
 export const metadata: Metadata = {
   title: "サービス",
@@ -41,6 +41,8 @@ const services = [
     ],
     href: "/services/dx-consulting",
     image: "/service-ai-photo.webp",
+    imageWidth: 1920,
+    imageHeight: 780,
     imageAlt: "オフィスでAI・IT活用に取り組む様子",
   },
   {
@@ -60,6 +62,8 @@ const services = [
     ],
     href: "/services/web-marketing",
     image: "/service-sns-photo.webp",
+    imageWidth: 1920,
+    imageHeight: 640,
     imageAlt: "SNS向けの物件紹介コンテンツを制作する様子",
   },
   {
@@ -79,6 +83,8 @@ const services = [
     ],
     href: "/services/line-ai",
     image: "/videos/line-ai.webp",
+    imageWidth: 1280,
+    imageHeight: 720,
     imageAlt: "暮らしの中で家族が笑顔で過ごす様子",
   },
 ];
@@ -126,27 +132,34 @@ export default function ServicesPage() {
           {services.map((service, i) => (
             <Reveal key={service.title} delay={0.05}>
               <article className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover lg:grid-cols-2">
-                {/* Photo */}
+                {/* Photo — whole image visible, blurred backdrop fills the panel */}
                 <div
-                  className={`relative aspect-video overflow-hidden lg:aspect-auto lg:min-h-[440px] ${
+                  className={`relative flex items-center overflow-hidden bg-navy-deep lg:min-h-[440px] ${
                     i % 2 === 1 ? "lg:order-2" : ""
                   }`}
                 >
-                  <Parallax amount={24} className="absolute inset-0">
-                    <div className="relative -mt-[4%] h-[115%] w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-                      <Image
-                        src={service.image}
-                        alt={service.imageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </Parallax>
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent" />
-                  <span className="font-display absolute bottom-5 left-6 text-6xl font-semibold leading-none text-white/85">
-                    {service.number}
-                  </span>
+                  <Image
+                    src={service.image}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="scale-110 object-cover opacity-50 blur-2xl"
+                  />
+                  <div className="relative w-full">
+                    <Image
+                      src={service.image}
+                      alt={service.imageAlt}
+                      width={service.imageWidth}
+                      height={service.imageHeight}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent" />
+                    <span className="font-display absolute bottom-5 left-6 text-6xl font-semibold leading-none text-white/85">
+                      {service.number}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Content */}
