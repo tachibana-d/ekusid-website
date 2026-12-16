@@ -44,6 +44,7 @@ const services = [
     imageWidth: 1920,
     imageHeight: 780,
     imageAlt: "オフィスでAI・IT活用に取り組む様子",
+    imagePosition: "object-center",
   },
   {
     number: "02",
@@ -65,6 +66,7 @@ const services = [
     imageWidth: 1920,
     imageHeight: 640,
     imageAlt: "SNS向けの物件紹介コンテンツを制作する様子",
+    imagePosition: "object-center",
   },
   {
     number: "03",
@@ -86,6 +88,7 @@ const services = [
     imageWidth: 1280,
     imageHeight: 720,
     imageAlt: "暮らしの中で家族が笑顔で過ごす様子",
+    imagePosition: "object-[center_28%]",
   },
 ];
 
@@ -134,16 +137,15 @@ export default function ServicesPage() {
               <article
                 className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover"
               >
-                {/* Photo — whole image visible, blurred backdrop fills the panel */}
+                {/* Photo — fixed panel ratio matched to card 01 so all cards align */}
                 <div className="relative overflow-hidden">
-                  <div className="relative w-full">
+                  <div className="relative aspect-[1920/780] w-full">
                     <Image
                       src={service.image}
                       alt={service.imageAlt}
-                      width={service.imageWidth}
-                      height={service.imageHeight}
+                      fill
                       sizes="(max-width: 1024px) 100vw, 1200px"
-                      className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                      className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] ${service.imagePosition}`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent" />
                     <span className="font-display absolute bottom-5 left-6 text-6xl font-semibold leading-none text-white/85">
