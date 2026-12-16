@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { LINE_ADD_URL } from "@/components/ui/LineButton";
 import { X } from "lucide-react";
 
 const MESSAGES = [
@@ -17,6 +18,7 @@ const DISMISS_KEY = "ekusid-mascot-dismissed";
 
 export default function MascotWidget() {
   const pathname = usePathname();
+  const isLinePage = pathname === "/services/line-ai";
   const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -32,10 +34,10 @@ export default function MascotWidget() {
   }, []);
 
   useEffect(() => {
-    if (!visible || dismissed) return;
+    if (!visible || dismissed || isLinePage) return;
     const id = setInterval(() => setMsgIndex((i) => (i + 1) % MESSAGES.length), 4500);
     return () => clearInterval(id);
-  }, [visible, dismissed]);
+  }, [visible, dismissed, isLinePage]);
 
   if (pathname === "/contact" || dismissed) return null;
 
@@ -64,9 +66,11 @@ export default function MascotWidget() {
               <X size={13} />
             </button>
             <Link
-              href="/contact"
-              onClick={() => sessionStorage.setItem("ekusid-force-top", "1")}
-              aria-label="お問い合わせページへ（案内役のエクシィ）"
+              href={isLinePage ? LINE_ADD_URL : "/contact"}
+              target={isLinePage ? "_blank" : undefined}
+              rel={isLinePage ? "noopener noreferrer" : undefined}
+              onClick={isLinePage ? undefined : () => sessionStorage.setItem("ekusid-force-top", "1")}
+              aria-label={isLinePage ? "LINEで相談（案内役のエクシィ）" : "お問い合わせページへ（案内役のエクシィ）"}
               className="group flex flex-col items-end gap-2"
             >
               <span className="relative block max-w-[132px] rounded-lg rounded-br-md border border-[#0F2747]/10 bg-white px-2 py-1 text-[10px] font-medium leading-snug text-[#0F2747] shadow-md">
@@ -79,7 +83,7 @@ export default function MascotWidget() {
                     transition={{ duration: 0.25 }}
                     className="block"
                   >
-                    {MESSAGES[msgIndex]}
+                    {isLinePage ? "LINEでお気軽にご相談ください" : MESSAGES[msgIndex]}
                   </motion.span>
                 </AnimatePresence>
               </span>

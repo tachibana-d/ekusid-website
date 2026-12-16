@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { LINE_ADD_URL } from "@/components/ui/LineButton";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -24,6 +25,9 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
+  const consultation = pathname === "/services/line-ai"
+    ? { href: LINE_ADD_URL, label: "LINEで相談", target: "_blank", rel: "noopener noreferrer" }
+    : { href: "/contact", label: "無料相談" };
   const isDarkHero = DARK_HERO_PATHS.includes(pathname);
   const isTransparent = !scrolled && isDarkHero;
 
@@ -82,14 +86,16 @@ export default function Header() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href={consultation.href}
+            target={consultation.target}
+            rel={consultation.rel}
             className={`group inline-flex items-center gap-2.5 pl-6 pr-4 py-2.5 text-sm font-medium rounded-full transition-all duration-300 ${
               isTransparent
                 ? "border border-white/60 text-white hover:bg-white hover:text-navy"
                 : "bg-navy text-white hover:bg-navy-light"
             }`}
           >
-            無料相談
+            {consultation.label}
             <span className="w-1.5 h-1.5 rounded-full bg-emerald transition-transform duration-300 group-hover:translate-x-0.5" />
           </Link>
         </nav>
@@ -108,14 +114,14 @@ export default function Header() {
       {menuOpen && (
         <div className="lg:hidden max-h-[calc(100svh-4rem)] overflow-y-auto bg-white border-t border-border-base">
           <nav className="container-base py-4 sm:py-6 flex flex-col gap-1">
-            {[...navLinks, { href: "/contact", label: "無料相談" }].map((link) => (
+            {[...navLinks, consultation].map(({ label, ...link }) => (
               <Link
                 key={link.href}
-                href={link.href}
+                {...link}
                 className="text-navy font-medium py-3 px-2 border-b border-border-base last:border-0 hover:text-emerald transition-colors"
                 onClick={() => setMenuOpen(false)}
               >
-                {link.label}
+                {label}
               </Link>
             ))}
           </nav>
