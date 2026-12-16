@@ -129,34 +129,20 @@ export default function ServicesPage() {
           </SlideReveal>
         </div>
         <div className="container-base space-y-10 lg:space-y-16">
-          {services.map((service, i) => (
+          {services.map((service) => (
             <Reveal key={service.title} delay={0.05}>
               <article
-                className={`group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover ${
-                  i % 2 === 1 ? "lg:grid-cols-[5fr_7fr]" : "lg:grid-cols-[7fr_5fr]"
-                }`}
+                className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover"
               >
                 {/* Photo — whole image visible, blurred backdrop fills the panel */}
-                <div
-                  className={`relative flex items-center overflow-hidden bg-bg-light lg:min-h-[440px] ${
-                    i % 2 === 1 ? "lg:order-2" : ""
-                  }`}
-                >
-                  <Image
-                    src={service.image}
-                    alt=""
-                    aria-hidden="true"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="scale-110 object-cover opacity-55 blur-2xl brightness-125 saturate-150"
-                  />
+                <div className="relative overflow-hidden">
                   <div className="relative w-full">
                     <Image
                       src={service.image}
                       alt={service.imageAlt}
                       width={service.imageWidth}
                       height={service.imageHeight}
-                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      sizes="(max-width: 1024px) 100vw, 1200px"
                       className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent" />
