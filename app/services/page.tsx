@@ -133,26 +133,29 @@ export default function ServicesPage() {
         </div>
         <div className="container-base space-y-10 lg:space-y-16">
           {services.map((service) => (
-            <Reveal key={service.title} delay={0.05}>
+            <Reveal key={service.title} delay={0.05} y={72}>
               <article
-                className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card-hover"
+                className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-all duration-500 hover:-translate-y-2.5 hover:shadow-card-hover"
               >
                 {/* Photo — fixed panel ratio matched to card 01 so all cards align */}
                 <div className="relative overflow-hidden">
                   <div className="relative aspect-[1920/780] w-full">
-                    <Parallax amount={20} className="absolute inset-0">
+                    <Parallax amount={44} className="absolute inset-0">
                       <div className="relative h-full w-full">
                         <Image
                           src={service.image}
                           alt={service.imageAlt}
                           fill
                           sizes="(max-width: 1024px) 100vw, 1200px"
-                          className={`scale-[1.09] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.14] ${service.imagePosition}`}
+                          className={`scale-[1.18] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.25] ${service.imagePosition}`}
                         />
                       </div>
                     </Parallax>
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent" />
-                    <Drift amount={16} className="absolute bottom-5 left-6">
+                    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                      <div className="absolute inset-y-0 -left-1/2 w-1/2 -skew-x-[18deg] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[320%]" />
+                    </div>
+                    <Drift amount={42} className="absolute bottom-5 left-6">
                       <span className="font-display text-6xl font-semibold leading-none text-white/85">
                         {service.number}
                       </span>
@@ -165,16 +168,16 @@ export default function ServicesPage() {
                   <h2 className="mb-2 text-2xl font-bold text-navy sm:text-3xl">
                     <LineReveal>{service.title}</LineReveal>
                   </h2>
-                  <Reveal delay={0.12} y={18}>
+                  <Reveal delay={0.12} y={30}>
                     <p className="mb-4 text-sm font-medium text-emerald sm:text-base">{service.lead}</p>
                   </Reveal>
-                  <Reveal delay={0.2} y={18}>
+                  <Reveal delay={0.2} y={30}>
                     <p className="mb-7 text-sm leading-[1.9] text-text-gray">{service.body}</p>
                   </Reveal>
 
                   <div className="mb-9 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
                     {service.items.map((item, idx) => (
-                      <Reveal key={item} delay={0.28 + idx * 0.05} y={14}>
+                      <Reveal key={item} delay={0.28 + idx * 0.08} y={26}>
                         <span className="block rounded-lg bg-bg-light px-3 py-2 text-center text-xs font-medium text-navy transition-colors duration-300 hover:bg-emerald/15">
                           {item}
                         </span>
@@ -182,7 +185,7 @@ export default function ServicesPage() {
                     ))}
                   </div>
 
-                  <Reveal delay={0.6} y={16}>
+                  <Reveal delay={0.85} y={24}>
                     <div>
                     <Link
                       href={service.href}
