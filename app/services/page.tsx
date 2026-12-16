@@ -62,6 +62,25 @@ const services = [
     image: "/service-sns-photo.webp",
     imageAlt: "SNS向けの物件紹介コンテンツを制作する様子",
   },
+  {
+    number: "03",
+    title: "地域密着型LINEサービス",
+    lead: "成約後も、街の話題でお客様とつながる。",
+    body: "LINE公式アカウントで地域の暮らしに役立つ情報を配信し、住み替えやリフォームの相談にはAIが一次対応。アカウント開設から地域情報を扱うAIの構築、運用改善まで支援します。",
+    items: [
+      "LINE公式アカウント開設",
+      "友だち登録の案内設計",
+      "地域情報の配信",
+      "防災・暮らしのお知らせ",
+      "住まいの相談メニュー",
+      "AI一次対応",
+      "配信テーマの改善",
+      "運用改善支援",
+    ],
+    href: "/services/line-ai",
+    image: "/videos/line-ai.webp",
+    imageAlt: "暮らしの中で家族が笑顔で過ごす様子",
+  },
 ];
 
 const steps = [
@@ -163,18 +182,6 @@ export default function ServicesPage() {
               </article>
             </Reveal>
           ))}
-          <Link
-            href="/services/line-ai"
-            className="flex items-center justify-between gap-4 rounded-card bg-navy p-6 text-white transition-colors hover:bg-navy-light md:p-10"
-          >
-            <span>
-              <span className="block text-sm text-emerald">地域密着 × LINE × AI</span>
-              <span className="mt-2 block text-xl font-bold md:text-2xl">
-                成約後もお客様とつながる地域密着型LINEサービス
-              </span>
-            </span>
-            <ArrowRight className="shrink-0" aria-hidden="true" />
-          </Link>
         </div>
       </section>
 
