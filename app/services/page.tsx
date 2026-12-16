@@ -131,7 +131,11 @@ export default function ServicesPage() {
         <div className="container-base space-y-10 lg:space-y-16">
           {services.map((service, i) => (
             <Reveal key={service.title} delay={0.05}>
-              <article className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover lg:grid-cols-2">
+              <article
+                className={`group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover ${
+                  i % 2 === 1 ? "lg:grid-cols-[5fr_7fr]" : "lg:grid-cols-[7fr_5fr]"
+                }`}
+              >
                 {/* Photo — whole image visible, blurred backdrop fills the panel */}
                 <div
                   className={`relative flex items-center overflow-hidden bg-bg-light lg:min-h-[440px] ${
