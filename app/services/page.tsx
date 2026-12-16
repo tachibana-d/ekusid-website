@@ -163,6 +163,18 @@ export default function ServicesPage() {
               </article>
             </Reveal>
           ))}
+          <Link
+            href="/services/line-ai"
+            className="flex items-center justify-between gap-4 rounded-card bg-navy p-6 text-white transition-colors hover:bg-navy-light md:p-10"
+          >
+            <span>
+              <span className="block text-sm text-emerald">地域密着 × LINE × AI</span>
+              <span className="mt-2 block text-xl font-bold md:text-2xl">
+                成約後もお客様とつながる地域密着型LINEサービス
+              </span>
+            </span>
+            <ArrowRight className="shrink-0" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

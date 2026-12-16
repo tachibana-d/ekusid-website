@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360">
+<defs>
+<g id="tree"><ellipse cy="-44" rx="21" ry="38" fill="currentColor"/><path d="M0 0V-59m0 25 10-12M0-23l-11-12" stroke="#286159" stroke-width="3" fill="none"/></g>
+<g id="home">
+<path fill="#fffdf0" d="M0 0v-68l49-44 49 44V0"/>
+<path fill="#c4e5da" d="M98 0v-68h57V0"/>
+<path fill="currentColor" d="M-9-66l58-53h64l52 53H93L49-107 4-66"/>
+<path fill="#37706c" d="M39 0v-38h20V0M39-79h20v18H39zM11-37h16v20H11zM71-37h16v20H71zM110-48h12v19h-12zM134-48h12v19h-12z"/>
+</g>
+<g id="shop"><path fill="#ffe6af" d="M0 0v-136h125V0"/><path fill="#39736a" d="M12-110h24v33H12zM51-110h24v33H51zM90-110h24v33H90zM13-49h62v42H13zM87 0v-49h25V0"/><path stroke="#fff" stroke-width="3" d="M43-50v44M12-35h60"/><path stroke="#216152" stroke-width="7" d="M-5-136h135"/><path stroke="#ff865c" stroke-width="23" d="M-4-58h134"/><path stroke="#fff6de" stroke-width="23" stroke-dasharray="13 14" d="M8-58h120"/></g>
+</defs>
+<path fill="#d4efe1" d="M0 141Q117 92 318 219T760 200Q926 95 1112 132T1440 60V360H0"/>
+<path fill="#a8dfc7" d="M0 211Q220 150 469 272T998 211T1440 148V360H0"/>
+<use href="#shop" transform="translate(-24 317) scale(1.32)"/><use href="#tree" transform="translate(147 323) scale(1.55)" color="#49ba8a"/>
+<use href="#home" transform="translate(197 316) scale(.83)" color="#359384"/>
+<use href="#tree" transform="translate(334 321)" color="#72c894"/><use href="#tree" transform="translate(370 320) scale(.72)" color="#33947a"/>
+<use href="#home" transform="translate(485 320) scale(.62)" color="#ec976b"/>
+<use href="#tree" transform="translate(620 325) scale(1.15)" color="#36ab84"/>
+<use href="#shop" transform="translate(669 320) scale(.82)"/>
+<use href="#tree" transform="translate(803 325) scale(1.9)" color="#68c68b"/>
+<use href="#home" transform="translate(1173 315) scale(1.34)" color="#f58d60"/>
+<use href="#tree" transform="translate(1396 325) scale(2.55)" color="#42b187"/>
+<path fill="#70c79d" d="M0 308q220 28 540 4t900 0v48H0"/>
+<path fill="#fff" d="M0 332q520-29 840 0t600-5v33H0"/>
+</svg>
