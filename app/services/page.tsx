@@ -134,7 +134,7 @@ export default function ServicesPage() {
               <article className="group grid grid-cols-1 overflow-hidden rounded-card border border-border-base bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover lg:grid-cols-2">
                 {/* Photo — whole image visible, blurred backdrop fills the panel */}
                 <div
-                  className={`relative flex items-center overflow-hidden bg-navy-deep lg:min-h-[440px] ${
+                  className={`relative flex items-center overflow-hidden bg-bg-light lg:min-h-[440px] ${
                     i % 2 === 1 ? "lg:order-2" : ""
                   }`}
                 >
@@ -144,7 +144,7 @@ export default function ServicesPage() {
                     aria-hidden="true"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="scale-110 object-cover opacity-50 blur-2xl"
+                    className="scale-110 object-cover opacity-55 blur-2xl brightness-125 saturate-150"
                   />
                   <div className="relative w-full">
                     <Image
