@@ -26,6 +26,7 @@ type Section = {
 export const posts: Post[] = [
   {
     slug: "year-end-inquiry-response",
+    image: "/blog/year-end-inquiry-response.webp",
     category: "DX・業務改善",
     title: "年末年始の反響対応、休む前に決めること｜一次返信・自動返信・年明けの追客",
     excerpt:
